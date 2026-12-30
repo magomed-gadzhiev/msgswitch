@@ -487,6 +487,9 @@ func payloadString(payload map[string]any, field string) (string, error) {
 // Сравнение — constant time. query-auth ищет параметр в query И в теле
 // (SMSC.ru пересылает параметры URL обработчика в POST-форме).
 func checkWebhookAuth(r *http.Request, a *authConfig) error {
+	if a == nil {
+		return errors.New("webhook auth не настроена (dlr.auth) — доступ запрещён")
+	}
 	switch a.Type {
 	case "bearer":
 		auth := r.Header.Get("Authorization")

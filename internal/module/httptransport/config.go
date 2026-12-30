@@ -148,6 +148,9 @@ func (d *dlrConfig) validate() error {
 	if d == nil {
 		return fmt.Errorf("dlr-секция не настроена — вебхук для провайдера отклоняется")
 	}
+	if d.Auth == nil {
+		return fmt.Errorf("dlr.auth обязательна: вебхук без секрета отклоняется (fail closed)")
+	}
 	if err := d.Auth.validate("dlr.auth"); err != nil {
 		return err
 	}
