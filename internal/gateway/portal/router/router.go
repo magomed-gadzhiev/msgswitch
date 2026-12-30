@@ -618,6 +618,20 @@ func RegisterMaxMessengerWebhookRoute(router *mux.Router, handler http.HandlerFu
 	router.HandleFunc("/webhooks/cascade/max_messenger", handler).Methods("POST")
 }
 
+// RegisterTelegramWebhookRoute добавляет маршрут webhook для Telegram Bot API
+// (updates с подтверждением доставки; auth — X-Telegram-Bot-Api-Secret-Token —
+// проверяется в хендлере)
+func RegisterTelegramWebhookRoute(router *mux.Router, handler http.HandlerFunc) {
+	router.HandleFunc("/webhooks/cascade/telegram", handler).Methods("POST")
+}
+
+// RegisterWhatsAppWebhookRoute добавляет маршрут webhook для WhatsApp Cloud API
+// (статусы доставки; auth — X-Hub-Signature-256 проверяется в хендлере; GET —
+// handshake подписки Meta с verify_token)
+func RegisterWhatsAppWebhookRoute(router *mux.Router, handler http.HandlerFunc) {
+	router.HandleFunc("/webhooks/cascade/whatsapp", handler).Methods("POST", "GET")
+}
+
 // RegisterAggregatorQuotaRoutes добавляет маршруты просмотра квоты для агрегаторов
 func RegisterAggregatorQuotaRoutes(
 	router *mux.Router,

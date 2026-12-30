@@ -25,6 +25,8 @@ import (
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/flashcall"
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/maxmessenger"
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/sms"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/telegram"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/whatsapp"
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 	cascadegrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/grpc"
 	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
@@ -133,6 +135,8 @@ func main() {
 		{domain.ChannelSMS.String(), func() (channel.Sender, error) { return sms.NewAdapter(cascadeProducer), nil }},
 		{domain.ChannelFlashCall.String(), func() (channel.Sender, error) { return flashcall.NewAdapter(logger), nil }},
 		{domain.ChannelMaxMessenger.String(), func() (channel.Sender, error) { return maxmessenger.NewAdapter(logger, maxMessengerMetrics), nil }},
+		{telegram.Name, func() (channel.Sender, error) { return telegram.NewAdapter(logger), nil }},
+		{whatsapp.Name, func() (channel.Sender, error) { return whatsapp.NewAdapter(logger), nil }},
 	} {
 		if err := channelRegistry.Register(reg.channelType, reg.factory); err != nil {
 			logger.Fatal().Err(err).Str("channel_type", reg.channelType).Msg("ошибка регистрации канала в реестре")
