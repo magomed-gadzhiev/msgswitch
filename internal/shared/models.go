@@ -149,6 +149,9 @@ type Provider struct {
 	SystemID         string    `json:"system_id" db:"system_id"`
 	Password         string    `json:"password" db:"password"`
 	SystemType       string    `json:"system_type" db:"system_type"`
+	// Transport — имя транспорта из реестра модулей провайдеров
+	// (pkg/module/provider; ADR-0005 Д2, миграция 000146). Дефолт DDL — 'smpp'.
+	Transport        string    `json:"transport" db:"transport"`
 	BindType         string    `json:"bind_type" db:"bind_type"` // transceiver, transmitter, receiver
 	BindTON          int       `json:"bind_ton" db:"bind_ton"`
 	BindNPI          int       `json:"bind_npi" db:"bind_npi"`
