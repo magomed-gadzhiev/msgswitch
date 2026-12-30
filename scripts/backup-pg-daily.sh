@@ -1,9 +1,9 @@
 #!/bin/bash
-# Daily pg_basebackup для prod. Запускается cron'ом из host crontab
-# (см. docs/ops/prod-cutover-runbook.md Pre-cutover для setup).
+# Daily pg_basebackup для prod. Запускается cron'ом из host crontab.
 set -euo pipefail
 
-cd /opt/sms
+SMS_DIR="${SMS_DIR:-/opt/sms}"
+cd "$SMS_DIR"
 
 BACKUP_DIR="/var/backups/sms-pg"
 RETENTION_DAYS=${PG_BACKUP_RETENTION_DAYS:-7}

@@ -5,7 +5,8 @@
 # Запускается cron'ом (weekly, sunday).
 set -euo pipefail
 
-cd /opt/sms
+SMS_DIR="${SMS_DIR:-/opt/sms}"
+cd "$SMS_DIR"
 
 BACKUP_DIR="/var/backups/sms-pg"
 LATEST=$(ls -t "$BACKUP_DIR"/daily-*.tar.gz 2>/dev/null | head -1)

@@ -7,7 +7,8 @@
 # one-liners that used to live directly in the Makefile.
 #
 # WARNING: demo_seed.sql OVERWRITES the portal admin password to Admin123!
-# Never run against a stand with real users. (Documented in test/load/README.md.)
+# Never run against a stand with real users.
+# (Documented in docs/legacy/ru/test/load/README.md until the new demo docs land.)
 #
 # Usage: scripts/demo-seed.sh [--clean]
 #   --clean  apply only demo_cleanup.sql
@@ -92,4 +93,4 @@ if [ "$ADMIN" != "1" ]; then
 fi
 
 echo ""
-echo "demo-seed: OK (admin password is now Admin123! — see test/load/README.md)"
+echo "demo-seed: OK (admin password is now Admin123! — see docs/legacy/ru/test/load/README.md)"

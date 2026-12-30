@@ -2,12 +2,14 @@
 # Production deploy procedure.
 # Usage:
 #   ./scripts/deploy-prod.sh                  # full stack
-#   ./scripts/deploy-prod.sh --service worker # один service
+#   ./scripts/deploy-prod.sh --service portal-gateway # один service
 #
-# Запускается из /opt/sms на prod-host через ssh.
+# Запускается на prod-host внутри checkout'а (по умолчанию /opt/sms;
+# переопределяется переменной SMS_DIR).
 set -euo pipefail
 
-cd /opt/sms
+SMS_DIR="${SMS_DIR:-/opt/sms}"
+cd "$SMS_DIR"
 
 # Pre-flight checks.
 echo "=== Pre-flight ==="
@@ -46,7 +48,7 @@ echo "Previous ref: $PREV_REF (saved for rollback)"
 echo ""
 echo "=== Git pull ==="
 git fetch origin
-TARGET_REF=${DEPLOY_REF:-$(git rev-parse origin/master)}
+TARGET_REF=${DEPLOY_REF:-$(git rev-parse origin/main)}
 git checkout "$TARGET_REF"
 echo "Deploying ref: $TARGET_REF"
 
@@ -54,7 +56,7 @@ echo "Deploying ref: $TARGET_REF"
 echo ""
 echo "=== Migrations ==="
 docker run --rm \
-    -v /opt/sms/migrations:/migrations \
+    -v "$SMS_DIR/migrations":/migrations \
     --network deployments_smpp-network \
     migrate/migrate \
     -path /migrations \

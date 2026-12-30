@@ -48,7 +48,7 @@ fi
 # Проверка доступности PostgreSQL
 if ! docker ps --format "{{.Names}}" | grep -q "postgres"; then
     echo "Ошибка: PostgreSQL контейнер не запущен"
-    echo "Запустите сервисы: ./scripts/start.sh"
+    echo "Запустите сервисы: docker compose -f deployments/docker-compose.yml --env-file deployments/.env up -d"
     exit 1
 fi
 

@@ -50,7 +50,7 @@ test-e2e:
 # Демо-данные на локальном стенде (deployments, контейнер postgres).
 # Полный цикл с пре/пост-условиями: очистка -> demo_seed.sql -> demo_data.sql
 # -> flush Redis. ВНИМАНИЕ: demo_seed перезаписывает пароль portal-admin
-# (см. test/load/README.md).
+# (см. docs/legacy/ru/test/load/README.md).
 demo-seed:
 	bash scripts/demo-seed.sh
 	@docker exec redis redis-cli --no-auth-warning \

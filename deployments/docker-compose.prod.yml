@@ -113,12 +113,6 @@ services:
   portal-frontend:
     ports: !reset []
 
-  # worker: добавляем LOG_LEVEL override в prod (env-only, без изменения ports —
-  # worker в base нет published portов).
-  worker:
-    environment:
-      LOG_LEVEL: ${LOG_LEVEL:-info}
-
   # === Infrastructure (DB, Kafka, Redis) ===
   kafka:
     ports: !reset []
