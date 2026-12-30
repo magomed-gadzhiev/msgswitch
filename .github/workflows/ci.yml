@@ -114,6 +114,7 @@ jobs:
           cat > deployments/.env <<'EOF'
           POSTGRES_PASSWORD=ci-functional
           REDIS_PASSWORD=ci-functional
+          JWT_SECRET=ci-functional
           EOF
           docker compose -f deployments/docker-compose.yml up -d --build postgres redis zookeeper kafka
 
