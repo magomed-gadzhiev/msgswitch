@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine
+FROM golang:1.27-alpine
 
 # Pinned tool versions, чтобы regen был воспроизводим.
 # Эти версии должны совпадать с теми, что в шапках api/proto/{auth,client}v1/*.pb.go:
