@@ -11,12 +11,12 @@ and are unmaintained; Russian remains the language of the product UI.
 | Path | What it is |
 |---|---|
 | [`../README.md`](../README.md) | Project overview and quick start |
+| [`getting-started/demo.md`](getting-started/demo.md) | The 10-minute demo tour (tutorial) |
+| [`how-to/`](how-to/) | Task-oriented guides (production deploy, operating — landing in upcoming waves) |
+| [`reference/ports.md`](reference/ports.md) · [`reference/env-vars.md`](reference/env-vars.md) | Ports and configuration reference |
+| [`explanation/architecture.md`](explanation/architecture.md) | How the platform works |
 | [`../CONTEXT.md`](../CONTEXT.md) | Ubiquitous language (domain glossary) |
 | [`adr/`](adr/) | Architecture decision records |
-| `getting-started/`, `how-to/`, `reference/`, `explanation/` | Structured guides (landing in upcoming documentation waves) |
+| [`research/`](research/) | Research notes with primary sources |
 | [`development/releasing.md`](development/releasing.md) | How releases are cut |
 | [`legacy/ru/`](legacy/ru/README.md) | Legacy Russian documentation (unmaintained) |
-
-Full user, operator, and contributor documentation is being rebuilt in
-English; until those waves land, the legacy directory is the most
-complete — but stale — reference.

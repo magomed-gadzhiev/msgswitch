@@ -5,20 +5,29 @@ order: 2
 
 # Authentication
 
-All API requests require an API key passed in the `Authorization` header.
+## Client API — API keys
 
-## API Keys
-
-Generate keys in the portal: **Settings → API Keys**.
+Every `/api/v1/*` request is authenticated with an API key:
 
 ```bash
-Authorization: Bearer YOUR_API_KEY
+curl -H "X-API-Key: YOUR_API_KEY" $BASE/api/v1/sms/history?limit=10
 ```
 
-## Rate Limits
+- Keys are created in the portal (**Интеграции → API-ключи**) and are shown
+  in full exactly once.
+- A key belongs to your user and inherits your client (tenant); messages
+  you send are billed to that client's account.
+- Scopes (`messages:send`, `messages:read`, `messages:delete`) restrict what
+  a key may do.
+- `Authorization: Bearer <jwt>` is also accepted for portal sessions.
 
-| Plan | Requests/second |
-|------|----------------|
-| Starter | 10 |
-| Business | 100 |
-| Enterprise | Custom |
+## Portal — sessions
+
+The portal itself uses cookie sessions (login via `/portal/v1/auth/login`
+with `{"email": "…", "password": "…"}`); CSRF protection applies to
+state-changing portal requests.
+
+## Keep keys secret
+
+Never put API keys in client-side code, repositories, or screenshots. If a
+key leaks, revoke it under **Интеграции → API-ключи** and create a new one.
