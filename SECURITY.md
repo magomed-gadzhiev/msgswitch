@@ -37,3 +37,18 @@ IPs, or provider account details — in code, docs, fixtures, logs, or
 screenshots. Use the example files as templates and provide real values via
 environment variables or a secret manager. The Compose files fail fast on
 missing secrets (`${VAR:?}`) instead of shipping defaults; keep it that way.
+
+### Committed provider credentials (migration 000076)
+
+Real I-Digital provider credentials were committed in migration
+`000076_add_idigital_provider.up.sql` (pre-2026-12-30 history). The file now
+seeds inert placeholders (`idigital-rotated` /
+`REDACTED-rotate-with-provider`), but the values remain in git history.
+Rotation with the upstream provider is a human action and has to be done out
+of band.
+
+- Fresh installs now get the inert placeholders.
+- Stands that already applied migration 000076 need re-provisioning, or
+  `golang-migrate force` plus a manual `UPDATE` of the provider row — the
+  checksum of the applied migration changed, so plain `migrate up` will
+  report a dirty state.

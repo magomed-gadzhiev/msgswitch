@@ -8,7 +8,7 @@ INSERT INTO providers (
 ) VALUES (
     uuid_generate_v4(),
     'Provider-I-Digital',
-    'smpp.i-dgtl.ru', 2775, 'ip_sharip_smpp', 'en9Fahwi',
+    'smpp.i-dgtl.ru', 2775, 'idigital-rotated', 'REDACTED-rotate-with-provider',
     'CMT', 'transceiver',
     0, 0, 0, 0,
     '', 5,
