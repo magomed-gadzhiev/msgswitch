@@ -17,6 +17,7 @@ import (
 	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
 	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 	"github.com/magomed-gadzhiev/msgswitch/internal/smsc"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/provider"
 )
 
 // ---------------------------------------------------------------------------
@@ -131,17 +132,16 @@ func TestBuildDLRMessage_NilSubmittedAt(t *testing.T) {
 }
 
 // ---------------------------------------------------------------------------
-// routedToSharedMessage
+// routedToProviderMessage
 // ---------------------------------------------------------------------------
 
-func TestRoutedToSharedMessage_AllFields(t *testing.T) {
+func TestRoutedToProviderMessage_AllFields(t *testing.T) {
 	t.Parallel()
 
 	clientID := uuid.New()
 	providerID := uuid.New()
 	fallbackID := uuid.New()
 	routeID := uuid.New()
-	createdAt := time.Now().Add(-time.Hour)
 
 	rm := &pipeline.RoutedMessage{
 		SchemaVersion:      1,
@@ -157,48 +157,39 @@ func TestRoutedToSharedMessage_AllFields(t *testing.T) {
 		RetryCount:         1,
 		MaxRetries:         5,
 		RoutedAt:           time.Now(),
-		CreatedAt:          createdAt,
+		CreatedAt:          time.Now().Add(-time.Hour),
 		Metadata:           map[string]interface{}{"key": "val"},
 	}
 
-	msg := routedToSharedMessage(rm)
+	msg := routedToProviderMessage(rm)
 
-	assert.Equal(t, rm.MessageID, msg.ID)
+	assert.Equal(t, rm.MessageID.String(), msg.ID)
+	assert.Equal(t, clientID.String(), msg.ClientID)
 	assert.Equal(t, rm.Source, msg.Source)
 	assert.Equal(t, rm.Destination, msg.Destination)
 	assert.Equal(t, rm.Text, msg.Text)
-	assert.Equal(t, rm.ClientID, msg.ClientID)
-	assert.Equal(t, &rm.ProviderID, msg.ProviderID)
-	assert.Equal(t, rm.RouteID, msg.RouteID)
 	assert.Equal(t, rm.Priority, msg.PriorityFlag)
-	assert.Equal(t, rm.RetryCount, msg.RetryCount)
-	assert.Equal(t, rm.MaxRetries, msg.MaxRetries)
-	assert.Equal(t, rm.CreatedAt, msg.CreatedAt)
 }
 
-func TestRoutedToSharedMessage_NilOptionalFields(t *testing.T) {
+func TestRoutedToProviderMessage_NilOptionalFields(t *testing.T) {
 	t.Parallel()
 
 	rm := &pipeline.RoutedMessage{
 		SchemaVersion: 1,
 		MessageID:     uuid.New(),
 		Source:        "Src",
-		Destination:   "+79001234567",
+		Destination:   "+79009990000",
 		Text:          "Hi",
 		ProviderID:    uuid.New(),
 		// ClientID, FallbackProviderID, RouteID are nil
 	}
 
-	msg := routedToSharedMessage(rm)
+	msg := routedToProviderMessage(rm)
 
-	assert.Nil(t, msg.ClientID)
-	assert.Nil(t, msg.RouteID)
-	// ProviderID is always set from rm.ProviderID
-	require.NotNil(t, msg.ProviderID)
-	assert.Equal(t, rm.ProviderID, *msg.ProviderID)
+	assert.Empty(t, msg.ClientID, "nil ClientID даёт пустую строку в SPI-сообщении")
 }
 
-func TestRoutedToSharedMessage_ZeroValues(t *testing.T) {
+func TestRoutedToProviderMessage_ZeroValues(t *testing.T) {
 	t.Parallel()
 
 	rm := &pipeline.RoutedMessage{
@@ -208,31 +199,78 @@ func TestRoutedToSharedMessage_ZeroValues(t *testing.T) {
 		// All other fields are zero values
 	}
 
-	msg := routedToSharedMessage(rm)
+	msg := routedToProviderMessage(rm)
 
 	assert.Empty(t, msg.Source)
 	assert.Empty(t, msg.Destination)
 	assert.Empty(t, msg.Text)
 	assert.Equal(t, 0, msg.PriorityFlag)
-	assert.Equal(t, 0, msg.RetryCount)
-	assert.Equal(t, 0, msg.MaxRetries)
-	assert.True(t, msg.CreatedAt.IsZero())
 }
 
-func TestRoutedToSharedMessage_ProviderIDIsPointer(t *testing.T) {
+// ---------------------------------------------------------------------------
+// transportFor — выбор транспорта из реестра по providers.transport с
+// совместимостью по system_type (ADR-0005 Д2, миграция 000146).
+// ---------------------------------------------------------------------------
+
+// fakeTransport с именем — для проверки диспетчера stage.
+type namedTransport struct {
+	name string
+}
+
+func (f *namedTransport) Submit(_ context.Context, _ *provider.Message, _ provider.Config) (provider.SubmitResult, error) {
+	return provider.SubmitResult{ProviderMessageID: f.name}, nil
+}
+
+func newTestTransports() *provider.Registry {
+	reg := provider.NewRegistry()
+	_ = reg.Register(provider.TransportSMPP, func() (provider.Transport, error) {
+		return &namedTransport{name: "smpp-impl"}, nil
+	})
+	_ = reg.Register(provider.TransportSimulator, func() (provider.Transport, error) {
+		return &namedTransport{name: "simulator-impl"}, nil
+	})
+	_ = reg.Register("http_generic", func() (provider.Transport, error) {
+		return &namedTransport{name: "http-impl"}, nil
+	})
+	return reg
+}
+
+func TestStage_TransportFor_ResolvesByTransportField(t *testing.T) {
 	t.Parallel()
 
-	providerID := uuid.New()
-	rm := &pipeline.RoutedMessage{
-		MessageID:  uuid.New(),
-		ProviderID: providerID,
+	stage := &Stage{transports: newTestTransports()}
+
+	cases := []struct {
+		name string
+		p    *shared.Provider
+		want string
+	}{
+		{"transport=smpp", &shared.Provider{ID: uuid.New(), Transport: provider.TransportSMPP, SystemType: "CMT"}, "smpp-impl"},
+		{"transport=simulator независимо от system_type", &shared.Provider{ID: uuid.New(), Transport: provider.TransportSimulator, SystemType: "CMT"}, "simulator-impl"},
+		{"compat: system_type SIMULATOR с дефолтным smpp", &shared.Provider{ID: uuid.New(), Transport: provider.TransportSMPP, SystemType: "SIMULATOR"}, "simulator-impl"},
+		{"compat: пустой transport + SIMULATOR", &shared.Provider{ID: uuid.New(), SystemType: "SIMULATOR"}, "simulator-impl"},
+		{"неизвестный транспорт резолвится в реестр", &shared.Provider{ID: uuid.New(), Transport: "http_generic"}, "http-impl"},
 	}
+	for _, tc := range cases {
+		tc := tc
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			_, tr, err := stage.transportFor(tc.p)
+			require.NoError(t, err)
+			res, subErr := tr.Submit(context.Background(), &provider.Message{}, provider.Config{})
+			require.NoError(t, subErr)
+			assert.Equal(t, tc.want, res.ProviderMessageID)
+		})
+	}
+}
 
-	msg := routedToSharedMessage(rm)
+func TestStage_TransportFor_UnknownTransportErrors(t *testing.T) {
+	t.Parallel()
 
-	// shared.Message has ProviderID as *uuid.UUID
-	require.NotNil(t, msg.ProviderID)
-	assert.Equal(t, providerID, *msg.ProviderID)
+	stage := &Stage{transports: newTestTransports()}
+	name, _, err := stage.transportFor(&shared.Provider{ID: uuid.New(), Transport: "carrier_pigeon"})
+	require.Error(t, err, "незарегистрированный транспорт должен дать ошибку — она уйдёт в sendErr/failed-путь")
+	assert.Equal(t, "carrier_pigeon", name, "имя транспорта возвращается для трейса")
 }
 
 // ---------------------------------------------------------------------------
@@ -284,10 +322,11 @@ func TestRoutedMessage_RoundTrip(t *testing.T) {
 	assert.Equal(t, rm.RetryCount, decoded.RetryCount)
 	assert.Equal(t, rm.MaxRetries, decoded.MaxRetries)
 
-	// Verify routedToSharedMessage produces correct output
-	msg := routedToSharedMessage(decoded)
-	assert.Equal(t, decoded.MessageID, msg.ID)
-	assert.Equal(t, decoded.ProviderID, *msg.ProviderID)
+	// Verify routedToProviderMessage produces correct output
+	require.NotNil(t, decoded.ClientID)
+	msg := routedToProviderMessage(decoded)
+	assert.Equal(t, decoded.MessageID.String(), msg.ID)
+	assert.Equal(t, decoded.ClientID.String(), msg.ClientID)
 }
 
 func TestRoutedMessage_DeserializeInvalid(t *testing.T) {
