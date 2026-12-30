@@ -26,7 +26,7 @@ COMPOSE=(docker compose -p "$PROJECT"
          -f docker-compose.yml -f docker-compose.demo.yml
          --env-file "$ENV_FILE")
 
-DEMO_MSG_COUNT="${DEMO_MSG_COUNT:-$(grep -E '^DEMO_MSG_COUNT=' "$ENV_FILE" | cut -d= -f2-)}"
+DEMO_MSG_COUNT="${DEMO_MSG_COUNT:-$(grep -E '^DEMO_MSG_COUNT=' "$ENV_FILE" | cut -d= -f2- | tail -n 1)}"
 DEMO_MSG_COUNT="${DEMO_MSG_COUNT:-75000}"
 
 echo "==> demo stack: project=$PROJECT"
