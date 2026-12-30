@@ -6,8 +6,8 @@ WORKDIR /app
 RUN apk add --no-cache git make protobuf protobuf-dev
 
 # Install protoc plugins
-RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-RUN go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.11
+RUN go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.1
 
 # Copy go mod files
 COPY go.mod go.sum ./

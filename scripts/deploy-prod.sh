@@ -52,16 +52,10 @@ TARGET_REF=${DEPLOY_REF:-$(git rev-parse origin/main)}
 git checkout "$TARGET_REF"
 echo "Deploying ref: $TARGET_REF"
 
-# Apply migrations.
+# Apply migrations via the shared runner (reads .env.prod for the DSN).
 echo ""
 echo "=== Migrations ==="
-docker run --rm \
-    -v "$SMS_DIR/migrations":/migrations \
-    --network deployments_smpp-network \
-    migrate/migrate \
-    -path /migrations \
-    -database "postgres://smpp:${POSTGRES_PASSWORD}@postgres:5432/smpp_db?sslmode=disable" \
-    up
+./scripts/migrate.sh up
 
 # Pre-pull base images: caddy, postgres, redis, kafka, alpine helpers.
 # Цель — отделить slow-pull от build phase, чтобы фокус оператора был

@@ -58,6 +58,16 @@ DECLARE
     v_field_id UUID;
     v_meta JSONB;
 BEGIN
+    -- Fresh-install guard: without Directus (tables absent) this migration
+    -- is a no-op — a fresh database applies migrations linearly without
+    -- Directus running. With Directus present, behaviour is unchanged.
+    IF NOT EXISTS (
+        SELECT FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'directus_fields'
+    ) THEN
+        RETURN;
+    END IF;
+
     -- Получаем ID поля
     SELECT id INTO v_field_id
     FROM directus_fields
@@ -109,6 +119,14 @@ CREATE OR REPLACE FUNCTION setup_directus_relation(
 DECLARE
     v_relation_id UUID;
 BEGIN
+    -- Fresh-install guard: see setup_directus_field above.
+    IF NOT EXISTS (
+        SELECT FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'directus_relations'
+    ) THEN
+        RETURN;
+    END IF;
+
     -- Проверяем, существует ли уже relationship
     SELECT id INTO v_relation_id
     FROM directus_relations
@@ -179,6 +197,13 @@ END $$;
 -- Настройка коллекции clients
 DO $$
 BEGIN
+    IF NOT EXISTS (
+        SELECT FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'directus_fields'
+    ) THEN
+        RETURN; -- fresh install without Directus: nothing to configure
+    END IF;
+
     -- Скрыть secret
     PERFORM setup_directus_field(
         'clients',
@@ -319,6 +344,13 @@ END $$;
 -- Настройка коллекции transactions
 DO $$
 BEGIN
+    IF NOT EXISTS (
+        SELECT FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'directus_fields'
+    ) THEN
+        RETURN; -- fresh install without Directus: nothing to configure
+    END IF;
+
     -- Настроить client_id как relationship с clients
     PERFORM setup_directus_relation('transactions', 'client_id', 'clients', 'CASCADE');
     
@@ -476,6 +508,13 @@ END $$;
 -- Настройка коллекции client_configs (если существует)
 DO $$
 BEGIN
+    IF NOT EXISTS (
+        SELECT FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'directus_collections'
+    ) THEN
+        RETURN; -- fresh install without Directus: nothing to configure
+    END IF;
+
     IF EXISTS (
         SELECT FROM directus_collections WHERE collection = 'client_configs'
     ) THEN
