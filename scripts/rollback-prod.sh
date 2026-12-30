@@ -7,7 +7,8 @@
 # С <snapshot_dir> — full DB restore from snapshot (DESTRUCTIVE).
 set -euo pipefail
 
-cd /opt/sms
+SMS_DIR="${SMS_DIR:-/opt/sms}"
+cd "$SMS_DIR"
 
 PREV_REF=${1:?previous git ref required}
 SNAPSHOT_DIR=${2:-}

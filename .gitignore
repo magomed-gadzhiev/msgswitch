@@ -139,3 +139,8 @@ docs/superpowers/
 docs/ops/prod-*.md
 *.docx
 *.png
+# Documentation screenshots are tracked (wave-3 docs)
+!docs/assets/**/*.png
+
+# Local scratch / archive area (never commit)
+/.scratch/

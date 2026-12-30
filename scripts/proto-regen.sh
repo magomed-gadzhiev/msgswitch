@@ -7,7 +7,7 @@
 #   ./scripts/proto-regen.sh --build           # пересобрать Docker-образ (после изменения Dockerfile)
 #
 # Targeted regen: только файлы из TARGETS массива. Все 21 .proto зарегистрированы
-# (proto-нормализация 2026-05-02, см. docs/audit-followups-progress.md).
+# (proto-нормализация 2026-05-02).
 #
 # Каждый target — это запись `name|proto_relative_file|proto_path_arg|out_dir`:
 #   name              — короткое имя для CLI-аргумента и логов
@@ -17,9 +17,7 @@
 #   out_dir           — куда писать .pb.go (paths=source_relative)
 #
 # ВАЖНО: proto_path_arg для каждого target подобран так, чтобы получить
-# идемпотентный regen без подкаталогов в output. См. секцию open observations
-# в docs/audit-followups-progress.md о том, почему текущие headers .pb.go
-# не воспроизводятся стандартным protoc.
+# идемпотентный regen без подкаталогов в output.
 
 set -euo pipefail
 

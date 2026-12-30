@@ -7,7 +7,7 @@
 #   DATABASE_URL=postgres://smpp:smpp@postgres:5432/smpp_db?sslmode=disable \
 #     scripts/run-backfill-april.sh
 set -euo pipefail
-exec /opt/sms/bin/network-stats-backfill \
+exec "${SMS_DIR:-/opt/sms}/bin/network-stats-backfill" \
   --from 2026-04-01T00:00:00Z \
   --to now \
   --truncate \

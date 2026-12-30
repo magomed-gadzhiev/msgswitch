@@ -1,18 +1,4 @@
 services:
-  # Investor presentation — static SPA served by nginx.
-  # Edit docs/investors/web/index.html and refresh browser; no rebuild needed.
-  # Public on http://<server-ip>:8090/
-  investor-deck:
-    image: nginx:1.27-alpine
-    container_name: investor-deck
-    restart: unless-stopped
-    ports:
-      - "8090:80"
-    volumes:
-      - ../docs/investors/web:/usr/share/nginx/html:ro
-    networks:
-      - smpp-network
-
   # HAProxy Load Balancer
   haproxy:
     image: haproxy:2.8-alpine
@@ -1281,9 +1267,14 @@ services:
   # PgBouncer connection pooler
   pgbouncer:
     image: edoburu/pgbouncer:v1.23.1-p3
+    # The image entrypoint generates /etc/pgbouncer/userlist.txt from these
+    # (md5(password+user) — matches auth_type=md5 in pgbouncer.ini), so no
+    # credential material is tracked in git.
+    environment:
+      - DB_USER=smpp
+      - DB_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
     volumes:
       - ./configs/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
-      - ./configs/pgbouncer_userlist.txt:/etc/pgbouncer/userlist.txt:ro
     ports:
       - "6432:6432"
     depends_on:

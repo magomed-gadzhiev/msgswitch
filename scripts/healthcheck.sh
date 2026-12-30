@@ -1,7 +1,7 @@
 #!/bin/bash
 # Health check для всех критических prod-сервисов.
 # Возвращает 0 если все ок, 1 если хотя бы один сервис не отвечает за timeout.
-# Запускается из /opt/sms (working directory).
+# Запускается из корня checkout'а на prod-host (SMS_DIR, по умолчанию /opt/sms).
 set -uo pipefail  # без -e — мы хотим check'нуть все, не fail-fast
 
 TIMEOUT=${HEALTHCHECK_TIMEOUT:-30}  # секунды на каждый сервис
@@ -19,7 +19,7 @@ fi
 declare -A CHECKS=(
     ["postgres"]="$COMPOSE exec -T postgres pg_isready -U smpp -d smpp_db"
     ["redis"]="$COMPOSE exec -T redis sh -c 'redis-cli -a \"\$REDIS_PASSWORD\" ping' | grep -q PONG"
-    ["worker-up"]="$COMPOSE ps worker | grep -q 'Up'"
+    ["pipeline-router-up"]="$COMPOSE ps pipeline-router | grep -q 'Up'"
     ["client-gateway"]="curl -fsS --max-time 5 http://localhost:8080/health"
     ["admin-gateway"]="curl -fsS --max-time 5 http://localhost:8081/health"
     ["portal-gateway"]="curl -fsS --max-time 5 http://localhost:8082/health"
