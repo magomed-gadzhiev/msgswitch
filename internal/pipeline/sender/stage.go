@@ -497,14 +497,7 @@ func (s *Stage) processMessage(ctx context.Context, msg *sarama.ConsumerMessage,
 		usedConnID = res.ConnectionID
 	}
 
-	if errors.Is(sendErr, provider.ErrProviderUnavailable) {
-		trace.Log(s.logger, traceID, routedMsg.MessageID.String(), "sender.connect", "unreachable").
-			Err(sendErr).
-			Str("provider_id", routedMsg.ProviderID.String()).
-			Str("provider_name", providerRow.Name).
-			Msg("SMPP connection unavailable — surfacing as failed send")
-		monitoring.PipelineMessagesProcessed.WithLabelValues("sender", "provider_unreachable").Inc()
-	}
+	s.reportProviderUnavailable(traceID, routedMsg.MessageID.String(), routedMsg.ProviderID.String(), providerRow.Name, sendErr)
 
 	usedProviderID := routedMsg.ProviderID
 
@@ -822,6 +815,25 @@ func buildDLRMessage(ctx context.Context, repo dlrMessageLookup, data *smsc.Deli
 		dlrMsg.SubmitDate = msg.SubmittedAt
 	}
 	return dlrMsg, true
+}
+
+// reportProviderUnavailable классифицирует ошибку отправки как недоступность
+// провайдера (provider.UnavailableError / ErrProviderUnavailable): пишет
+// трейс-событие и инкрементирует метрику provider_unreachable. Вынесено из
+// processMessage отдельно, чтобы ветка ErrProviderUnavailable была покрыта
+// юнит-тестом без Kafka/DB (хвост ревью фундамента (в)). Возвращает true,
+// если ошибка классифицирована как недоступность.
+func (s *Stage) reportProviderUnavailable(traceID, messageID, providerID, providerName string, sendErr error) bool {
+	if !errors.Is(sendErr, provider.ErrProviderUnavailable) {
+		return false
+	}
+	trace.Log(s.logger, traceID, messageID, "sender.connect", "unreachable").
+		Err(sendErr).
+		Str("provider_id", providerID).
+		Str("provider_name", providerName).
+		Msg("provider connection unavailable — surfacing as failed send")
+	monitoring.PipelineMessagesProcessed.WithLabelValues("sender", "provider_unreachable").Inc()
+	return true
 }
 
 // transportFor выбирает транспорт провайдера из реестра по providers.transport
