@@ -2,6 +2,7 @@ package sender
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -15,29 +16,32 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	tarificationv1 "github.com/smpp-server/smpp-server/api/proto/tarificationv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/pipeline"
-	"github.com/smpp-server/smpp-server/internal/pipeline/backpressure"
-	"github.com/smpp-server/smpp-server/internal/pipeline/limits"
-	"github.com/smpp-server/smpp-server/internal/pipeline/trace"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/messagestatus"
-	"github.com/smpp-server/smpp-server/internal/smsc"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	tarificationv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline/backpressure"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline/limits"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline/trace"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/messagestatus"
+	"github.com/magomed-gadzhiev/msgswitch/internal/smsc"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/provider"
 )
 
-// Stage — pipeline stage для отправки сообщений через SMPP.
+// Stage — pipeline stage для отправки сообщений провайдерам.
 // Потребляет RoutedMessage из sms.routed, применяет двухуровневый backpressure,
-// тарифицирует сообщение, отправляет через SenderFactory (SMPP/Stub), публикует SentMessage в sms.sent.
+// тарифицирует сообщение, отправляет через транспорт из реестра
+// pkg/module/provider (ADR-0005 Д2; выбор по providers.transport), публикует
+// SentMessage в sms.sent.
 type Stage struct {
 	consumer           *queue.BatchConsumer
 	producer           *queue.AsyncProducer
 	pool               *smsc.Pool
-	senderFactory      *smsc.SenderFactory
+	transports         *provider.Registry
 	bpManager          *backpressure.Manager
 	providerRepo       *storage.ProviderRepository
 	limitResolver      *limits.CachedLimitResolver
@@ -53,8 +57,18 @@ type Stage struct {
 	testPublisher messagePublisher
 }
 
-// NewStage создает новый Sender stage pipeline.
-func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, error) {
+// NewStage создает новый Sender stage pipeline. Пул SMPP-соединений,
+// Kafka producer и реестр транспортов (с зарегистрированными фабриками)
+// создаются на композиционном корне (cmd/pipeline-worker/main.go) и
+// передаются сюда.
+func NewStage(
+	cfg *config.Config,
+	db *storage.DB,
+	rdb *redis.Client,
+	pool *smsc.Pool,
+	producer *queue.AsyncProducer,
+	transports *provider.Registry,
+) (*Stage, error) {
 	consumer, err := queue.NewBatchConsumer(
 		&cfg.Kafka,
 		"pipeline-sender",
@@ -63,16 +77,10 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 		cfg.Pipeline.BatchTimeout,
 	)
 	if err != nil {
+		producer.Close()
+		pool.Close()
 		return nil, fmt.Errorf("ошибка создания batch consumer: %w", err)
 	}
-
-	producer, err := queue.NewAsyncProducer(&cfg.Kafka)
-	if err != nil {
-		consumer.Close()
-		return nil, fmt.Errorf("ошибка создания async producer: %w", err)
-	}
-
-	pool := smsc.NewPool(&cfg.Worker)
 
 	// messageRepo нужен для резолва internal message UUID по SMPP message_id
 	// провайдера. Без этого DLRMessage.MessageID остаётся uuid.Nil и HandleDLR
@@ -81,9 +89,13 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 	// docs/superpowers/plans/2026-04-21-fix-dlr-webhook-delivery.md).
 	dlrMessageRepo := storage.NewMessageRepository(db)
 
-	// Устанавливаем DLR callback для обработки deliver_sm от провайдеров
+	// DLR-путь: buildDLRMessage сопоставляет provider message id с внутренним
+	// сообщением (dlrMessageLookup) и публикует в sms.dlr. Коллбек получают
+	// все транспорта с приёмом DLR; неудачный lookup — skip publish.
+	// Транспорта строим eagerly: ошибки фабрик падают на старте, DLR-коллбеки
+	// регистрируются до Connect.
 	dlrTopic := cfg.Kafka.TopicDLR
-	pool.SetDLRCallback(func(data *smsc.DeliverSMData) {
+	publishDLR := func(data *smsc.DeliverSMData) {
 		lookupCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
 		dlrMsg, ok := buildDLRMessage(lookupCtx, dlrMessageRepo, data, time.Now())
@@ -101,7 +113,22 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 		} else {
 			log.Error().Err(serErr).Msg("ошибка сериализации DLR")
 		}
-	})
+	}
+	for _, transportName := range transports.Names() {
+		tr, trErr := transports.Get(transportName)
+		if trErr != nil {
+			consumer.Close()
+			producer.Close()
+			pool.Close()
+			return nil, fmt.Errorf("построение транспорта %s: %w", transportName, trErr)
+		}
+		if rcvr, ok := tr.(provider.DLRReceiver); ok {
+			rcvr.SetDLRCallback(func(e provider.DLR) {
+				data := smsc.DeliverSMDataFromDLR(e)
+				publishDLR(&data)
+			})
+		}
+	}
 
 	bpManager := backpressure.NewManager()
 	providerRepo := storage.NewProviderRepository(db)
@@ -114,6 +141,7 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 	if err != nil {
 		consumer.Close()
 		producer.Close()
+		pool.Close()
 		return nil, fmt.Errorf("ошибка загрузки активных провайдеров: %w", err)
 	}
 
@@ -123,14 +151,30 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 			connsCount = 1
 		}
 
-		for i := 0; i < connsCount; i++ {
-			if _, connErr := pool.ConnectAsync(context.Background(), p, cfg.Pipeline.SMPPWindowSize); connErr != nil {
-				logger.Error().
-					Err(connErr).
-					Str("provider_id", p.ID.String()).
-					Str("provider_name", p.Name).
-					Int("connection", i+1).
-					Msg("ошибка async подключения к провайдеру")
+		// Подключение через транспорт провайдера (providers.transport,
+		// system_type — совместимость). Незарегистрированный транспорт —
+		// misconfiguration: логируем и пропускаем подключение, backpressure
+		// и метрика считаются как раньше.
+		transportName := smsc.ResolveTransport(p)
+		tr, trErr := transports.Get(transportName)
+		if trErr != nil {
+			logger.Error().
+				Err(trErr).
+				Str("provider_id", p.ID.String()).
+				Str("provider_name", p.Name).
+				Str("transport", transportName).
+				Msg("транспорт провайдера не зарегистрирован — подключение пропущено")
+		} else if connector, ok := tr.(provider.Connector); ok {
+			pcfg := providerConfigFromShared(p)
+			for i := 0; i < connsCount; i++ {
+				if connErr := connector.Connect(context.Background(), pcfg, cfg.Pipeline.SMPPWindowSize); connErr != nil {
+					logger.Error().
+						Err(connErr).
+						Str("provider_id", p.ID.String()).
+						Str("provider_name", p.Name).
+						Int("connection", i+1).
+						Msg("ошибка async подключения к провайдеру")
+				}
 			}
 		}
 
@@ -140,6 +184,7 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 		logger.Info().
 			Str("provider_id", p.ID.String()).
 			Str("provider_name", p.Name).
+			Str("transport", transportName).
 			Int("connections", connsCount).
 			Int("throughput_per_sec", p.ThroughputPerSec).
 			Msg("провайдер подключён и зарегистрирован в backpressure")
@@ -164,11 +209,8 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 		}
 	}
 
-	// SenderFactory: SMPP vs Stub dispatch
-	stubConfigRepo := storage.NewStubConfigRepository(db)
-	stubSender := smsc.NewStubSender(stubConfigRepo, producer, cfg.Kafka.TopicDLR)
-	smppSender := smsc.NewSender(pool)
-	senderFactory := smsc.NewSenderFactory(smppSender, stubSender)
+	// Транспорта зарегистрированы и построены выше; фабрики (smpp/simulator)
+	// подключены на композиционном корне.
 
 	// Подключение к billing-service gRPC
 	var billingClient billingv1.BillingServiceClient
@@ -239,7 +281,7 @@ func NewStage(cfg *config.Config, db *storage.DB, rdb *redis.Client) (*Stage, er
 		consumer:           consumer,
 		producer:           producer,
 		pool:               pool,
-		senderFactory:      senderFactory,
+		transports:         transports,
 		bpManager:          bpManager,
 		providerRepo:       providerRepo,
 		limitResolver:      limitResolver,
@@ -411,59 +453,59 @@ func (s *Stage) processMessage(ctx context.Context, msg *sarama.ConsumerMessage,
 		return fmt.Errorf("backpressure: провайдер %s throttled", routedMsg.ProviderID)
 	}
 
-	// 4. Получаем провайдера из БД.
-	provider, err := s.providerRepo.GetByID(ctx, routedMsg.ProviderID)
+	// 4. Получаем провайдера из БД. Имя providerRow — чтобы не затенять
+	// пакет pkg/module/provider.
+	providerRow, err := s.providerRepo.GetByID(ctx, routedMsg.ProviderID)
 	if err != nil {
 		return fmt.Errorf("получение провайдера %s: %w", routedMsg.ProviderID, err)
 	}
 
-	// 5. Получаем соединение (nil для stub-провайдеров).
-	// Если провайдер active=true в БД, но SMPP backend unreachable —
-	// treat as sendErr (не early-return): проходим через refund/failover блоки
-	// и публикуем SentMessage{status=failed} в общем потоке ниже.
+	// 5-6. Выбор транспорта по providers.transport (system_type — совместимость,
+	// см. smsc.ResolveTransport) и отправка через SPI pkg/module/provider.
+	// Соединение приобретает сам транспорт: ошибка соединения приходит как
+	// provider.UnavailableError и — как и раньше — проходит общий failed-путь
+	// (refund/failover-блоки ниже, SentMessage{status=failed}).
+	transportName, transport, trErr := s.transportFor(providerRow)
+
 	var (
-		conn      *smsc.AsyncConnection
-		sendErr   error
-		smppMsgID string
+		sendErr       error
+		providerMsgID string
+		usedConnID    string
 	)
-	if !smsc.IsSimulator(provider) {
-		conn, err = s.pool.GetAsyncConnection(routedMsg.ProviderID)
-		if err != nil {
-			sendErr = fmt.Errorf("провайдер %s недоступен: %w", provider.Name, err)
-			trace.Log(s.logger, traceID, routedMsg.MessageID.String(), "sender.connect", "unreachable").
-				Err(err).
-				Str("provider_id", routedMsg.ProviderID.String()).
-				Str("provider_name", provider.Name).
-				Msg("SMPP connection unavailable — surfacing as failed send")
-			monitoring.PipelineMessagesProcessed.WithLabelValues("sender", "provider_unreachable").Inc()
-		}
+	if trErr != nil {
+		sendErr = fmt.Errorf("выбор транспорта %s для провайдера %s: %w", transportName, providerRow.Name, trErr)
+	} else {
+		// Ограничиваем время submit: внутри Submit шаги WindowSem/WriterCh
+		// ждут только ctx.Done() — без явного deadline они могут подвиснуть на
+		// всю длину session.Context() при забитом канале/зависшем
+		// writer-goroutine. На шаге ожидания ответа defaultAsyncTimeout=30s —
+		// это fallback, который активируется только если ctx без deadline.
+		// С нашим 15s переопределяет его (см. sender.go SendMessageAsync).
+		// TODO: вынести smppSubmitTimeout в config (currently hardcoded; в prod
+		// под нагрузкой при window_size=10 и operator RTT 2-5s может быть впритык).
+		// Ограничение: handler в batch-режиме при batch>2 медленных submit'ов
+		// может исчерпать MaxProcessingTime=30s; будущая правка — параллелить
+		// submit'ы или разбивать batch.
+		pmsg := routedToProviderMessage(routedMsg)
+		pcfg := providerConfigFromShared(providerRow)
+		sendCtx, sendCancel := context.WithTimeout(ctx, 15*time.Second)
+		var res provider.SubmitResult
+		res, sendErr = transport.Submit(sendCtx, pmsg, pcfg)
+		sendCancel()
+		providerMsgID = res.ProviderMessageID
+		usedConnID = res.ConnectionID
 	}
 
-	// 6. Конвертируем RoutedMessage в shared.Message и отправляем через SenderFactory.
-	// Ограничиваем время submit: внутри SendMessageAsync шаги WindowSem/WriterCh
-	// ждут только ctx.Done() — без явного deadline они могут подвиснуть на всю
-	// длину session.Context() при забитом канале/зависшем writer-goroutine.
-	// На шаге ожидания ответа defaultAsyncTimeout=30s — это fallback, который
-	// активируется только если ctx без deadline. С нашим 15s переопределяет
-	// его (см. sender.go:361-366).
-	// TODO: вынести smppSubmitTimeout в config (currently hardcoded; в prod под
-	// нагрузкой при window_size=10 и operator RTT 2-5s может быть впритык).
-	// Ограничение: handler в batch-режиме при batch>2 медленных submit'ов
-	// может исчерпать MaxProcessingTime=30s; будущая правка — параллелить
-	// submit'ы или разбивать batch.
-	if sendErr == nil {
-		sharedMsg := routedToSharedMessage(routedMsg)
-		sender := s.senderFactory.For(provider)
-		sendCtx, sendCancel := context.WithTimeout(ctx, 15*time.Second)
-		smppMsgID, sendErr = sender.SendMessageAsync(sendCtx, sharedMsg, provider, conn)
-		sendCancel()
+	if errors.Is(sendErr, provider.ErrProviderUnavailable) {
+		trace.Log(s.logger, traceID, routedMsg.MessageID.String(), "sender.connect", "unreachable").
+			Err(sendErr).
+			Str("provider_id", routedMsg.ProviderID.String()).
+			Str("provider_name", providerRow.Name).
+			Msg("SMPP connection unavailable — surfacing as failed send")
+		monitoring.PipelineMessagesProcessed.WithLabelValues("sender", "provider_unreachable").Inc()
 	}
 
 	usedProviderID := routedMsg.ProviderID
-	usedConnID := ""
-	if conn != nil {
-		usedConnID = conn.ID
-	}
 
 	// 6a. Phase 2 dual-charge: CommitCharge после успешной отправки.
 	// TarifyMessage работает read-only — списания ещё не было.
@@ -504,7 +546,7 @@ func (s *Stage) processMessage(ctx context.Context, msg *sarama.ConsumerMessage,
 		routedMsg:      routedMsg,
 		traceID:        traceID,
 		sendErr:        sendErr,
-		smppMsgID:      smppMsgID,
+		smppMsgID:      providerMsgID,
 		usedProviderID: usedProviderID,
 		usedConnID:     usedConnID,
 	})
@@ -512,10 +554,16 @@ func (s *Stage) processMessage(ctx context.Context, msg *sarama.ConsumerMessage,
 		return err
 	}
 
-	// DLR для SIMULATOR-провайдеров теперь генерируется StubSender внутренне.
+	// DLR для симулятора генерируется транспортом simulator (StubSender)
+	// внутренне, для SMPP — через DLRReceiver и buildDLRMessage выше.
 
-	senderType := "smpp"
-	if smsc.IsSimulator(provider) {
+	// senderType: для встроенных транспортов сохраняем прежние значения трейса
+	// ("smpp"/"stub"), для будущих — имя транспорта как есть.
+	senderType := transportName
+	switch transportName {
+	case provider.TransportSMPP:
+		senderType = "smpp"
+	case provider.TransportSimulator:
 		senderType = "stub"
 	}
 
@@ -775,22 +823,52 @@ func buildDLRMessage(ctx context.Context, repo dlrMessageLookup, data *smsc.Deli
 	return dlrMsg, true
 }
 
-// routedToSharedMessage конвертирует pipeline.RoutedMessage в shared.Message
-// для использования в smsc.Sender.SendMessageAsync.
-func routedToSharedMessage(rm *pipeline.RoutedMessage) *shared.Message {
-	return &shared.Message{
-		ID:           rm.MessageID,
+// transportFor выбирает транспорт провайдера из реестра по providers.transport
+// (system_type — источник совместимости, см. smsc.ResolveTransport). Отдельный
+// метод — шов диспетчера для тестов и будущих политик выбора (ADR-0005, Д2).
+func (s *Stage) transportFor(p *shared.Provider) (string, provider.Transport, error) {
+	name := smsc.ResolveTransport(p)
+	tr, err := s.transports.Get(name)
+	return name, tr, err
+}
+
+// providerConfigFromShared проецирует провайдера из БД в SPI-конфиг
+// pkg/module/provider.Config.
+func providerConfigFromShared(p *shared.Provider) provider.Config {
+	return provider.Config{
+		ProviderID:       p.ID.String(),
+		ProviderName:     p.Name,
+		Transport:        p.Transport,
+		SystemType:       p.SystemType,
+		Host:             p.Host,
+		Port:             p.Port,
+		SystemID:         p.SystemID,
+		Password:         p.Password,
+		BindType:         p.BindType,
+		BindTON:          p.BindTON,
+		BindNPI:          p.BindNPI,
+		AddrTON:          p.AddrTON,
+		AddrNPI:          p.AddrNPI,
+		AddressRange:     p.AddressRange,
+		MaxConnections:   p.MaxConnections,
+		ThroughputPerSec: p.ThroughputPerSec,
+	}
+}
+
+// routedToProviderMessage конвертирует pipeline.RoutedMessage в SPI-сообщение
+// pkg/module/provider.Message для Transport.Submit.
+func routedToProviderMessage(rm *pipeline.RoutedMessage) *provider.Message {
+	m := &provider.Message{
+		ID:           rm.MessageID.String(),
 		Source:       rm.Source,
 		Destination:  rm.Destination,
 		Text:         rm.Text,
-		ClientID:     rm.ClientID,
-		ProviderID:   &rm.ProviderID,
-		RouteID:      rm.RouteID,
 		PriorityFlag: rm.Priority,
-		RetryCount:   rm.RetryCount,
-		MaxRetries:   rm.MaxRetries,
-		CreatedAt:    rm.CreatedAt,
 	}
+	if rm.ClientID != nil {
+		m.ClientID = rm.ClientID.String()
+	}
+	return m
 }
 
 // Close выполняет graceful shutdown stage: закрывает consumer, producer и pool.

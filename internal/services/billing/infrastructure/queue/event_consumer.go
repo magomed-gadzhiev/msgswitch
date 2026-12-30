@@ -3,8 +3,8 @@ package queue
 import (
 	"context"
 
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 )
 
 // EventConsumer реализует domain.EventConsumer

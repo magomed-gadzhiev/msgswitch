@@ -10,7 +10,7 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 func TestRateLimitMiddleware(t *testing.T) {

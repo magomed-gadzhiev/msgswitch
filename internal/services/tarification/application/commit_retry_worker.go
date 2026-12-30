@@ -7,9 +7,9 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 
-	billingDomain "github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	billingDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 )
 
 // CommitRetryWorker периодически забирает из commit_retry_queue записи

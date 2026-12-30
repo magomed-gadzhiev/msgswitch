@@ -20,9 +20,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	networkanalyticsv1 "github.com/smpp-server/smpp-server/api/proto/networkanalyticsv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	networkanalyticsv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/networkanalyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 const networkStatsTimeout = 10 * time.Second

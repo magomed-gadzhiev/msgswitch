@@ -4,9 +4,9 @@ import (
 	"context"
 
 	"github.com/google/uuid"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
 )
 
 // EventConsumer реализует domain.EventConsumer

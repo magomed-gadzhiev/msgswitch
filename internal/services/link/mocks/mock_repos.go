@@ -6,7 +6,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 
-	"github.com/smpp-server/smpp-server/internal/services/link/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/domain"
 )
 
 // MockLinkRepo mocks application.LinkRepo

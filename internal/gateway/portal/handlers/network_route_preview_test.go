@@ -16,7 +16,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/storage/storagetest"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage/storagetest"
 )
 
 // seedCountryWithPhoneCode вставляет country с заданным phone_code, регистрирует cleanup.

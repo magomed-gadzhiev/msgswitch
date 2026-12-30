@@ -1002,7 +1002,7 @@ const file_company_proto_rawDesc = "" +
 	"\x13ListClientCompanies\x12&.company.v1.ListClientCompaniesRequest\x1a'.company.v1.ListClientCompaniesResponse\x12Q\n" +
 	"\x11SetDefaultCompany\x12$.company.v1.SetDefaultCompanyRequest\x1a\x16.google.protobuf.Empty\x12I\n" +
 	"\rDetachCompany\x12 .company.v1.DetachCompanyRequest\x1a\x16.google.protobuf.Empty\x12X\n" +
-	"\x12CreateOfferCompany\x12%.company.v1.CreateOfferCompanyRequest\x1a\x1b.company.v1.CompanyResponseB8Z6github.com/smpp-server/smpp-server/api/proto/companyv1b\x06proto3"
+	"\x12CreateOfferCompany\x12%.company.v1.CreateOfferCompanyRequest\x1a\x1b.company.v1.CompanyResponseB;Z9github.com/magomed-gadzhiev/msgswitch/api/proto/companyv1b\x06proto3"
 
 var (
 	file_company_proto_rawDescOnce sync.Once

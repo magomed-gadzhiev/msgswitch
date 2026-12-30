@@ -15,14 +15,14 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
-	linkv1 "github.com/smpp-server/smpp-server/api/proto/linkv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/services/link/application"
-	linkgrpc "github.com/smpp-server/smpp-server/internal/services/link/grpc"
-	"github.com/smpp-server/smpp-server/internal/services/link/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/services/link/redirect"
+	linkv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/linkv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/application"
+	linkgrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/link/grpc"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/redirect"
 )
 
 func main() {

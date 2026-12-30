@@ -8,9 +8,9 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
 )
 
 // ServiceClients содержит gRPC клиенты для всех сервисов, используемых SMPP Gateway

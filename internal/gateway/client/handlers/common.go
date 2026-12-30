@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"github.com/smpp-server/smpp-server/internal/shared/response"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/response"
 )
 
 // respondJSON delegates to the shared response package

@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	smppprotocol "github.com/smpp-server/smpp-server/internal/smpp/protocol"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	smppprotocol "github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
 )
 
 // enquireLinkLoop запускает цикл enquire link для поддержания соединения

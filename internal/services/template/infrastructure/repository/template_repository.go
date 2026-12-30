@@ -10,8 +10,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
-	"github.com/smpp-server/smpp-server/internal/services/template/domain"
-	"github.com/smpp-server/smpp-server/internal/shared/cache"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/cache"
 )
 
 // templateByIDCache caches GetByID / GetByIDAdmin results. Templates are

@@ -3,7 +3,7 @@ syntax = "proto3";
 
 package sendername.v1;
 
-option go_package = "github.com/smpp-server/smpp-server/api/proto/sendernamev1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/sendernamev1";
 
 import "google/protobuf/timestamp.proto";
 

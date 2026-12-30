@@ -11,10 +11,10 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/billing/application"
-	billingDomain "github.com/smpp-server/smpp-server/internal/services/billing/domain"
-	billingRepo "github.com/smpp-server/smpp-server/internal/services/billing/infrastructure/repository"
-	billingMocks "github.com/smpp-server/smpp-server/internal/services/billing/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/application"
+	billingDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
+	billingRepo "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/infrastructure/repository"
+	billingMocks "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/mocks"
 
 	"github.com/jmoiron/sqlx"
 )

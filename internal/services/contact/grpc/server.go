@@ -12,9 +12,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 
-	contactv1 "github.com/smpp-server/smpp-server/api/proto/contactv1"
-	"github.com/smpp-server/smpp-server/internal/services/contact/application"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
+	contactv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/contactv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
 )
 
 // ContactServiceInterface defines the application-layer operations required by the gRPC server.

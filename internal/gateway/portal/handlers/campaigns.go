@@ -9,9 +9,9 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
-	campaignv1 "github.com/smpp-server/smpp-server/api/proto/campaignv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	campaignv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // decodeProto reads the request body and decodes it into the provided proto

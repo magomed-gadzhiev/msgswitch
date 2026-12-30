@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
 )
 
 // ExportWorker processes pending export jobs in the background.

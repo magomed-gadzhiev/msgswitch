@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"math/big"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // SagaOrchestrator управляет транзакциями между tarification и billing сервисами

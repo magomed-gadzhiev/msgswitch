@@ -13,9 +13,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	"github.com/smpp-server/smpp-server/internal/services/auth/application"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
 )
 
 // --- Mocks ---

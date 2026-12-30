@@ -7,10 +7,10 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/smppv1"
+	smppsession "github.com/magomed-gadzhiev/msgswitch/internal/gateway/smpp/session"
+	"github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/api/proto/smppv1"
-	smppsession "github.com/smpp-server/smpp-server/internal/gateway/smpp/session"
-	"github.com/smpp-server/smpp-server/internal/smpp/protocol"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

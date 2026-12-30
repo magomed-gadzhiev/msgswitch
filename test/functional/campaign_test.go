@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/campaign/application"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/domain"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/infrastructure/repository"
 )
 
 func TestCampaignChain(t *testing.T) {

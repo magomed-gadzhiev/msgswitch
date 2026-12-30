@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/gateway/admin/services"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/admin/services"
 	"github.com/stretchr/testify/assert"
 )
 

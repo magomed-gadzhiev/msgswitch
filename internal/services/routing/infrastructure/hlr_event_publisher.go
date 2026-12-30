@@ -6,9 +6,9 @@ import (
 	"time"
 
 	"github.com/IBM/sarama"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
 )
 
 // LookupCompletedEvent represents a lookup completion event for analytics

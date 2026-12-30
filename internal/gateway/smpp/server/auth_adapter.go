@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

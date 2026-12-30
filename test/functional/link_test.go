@@ -14,9 +14,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/link/application"
-	"github.com/smpp-server/smpp-server/internal/services/link/domain"
-	linkRepo "github.com/smpp-server/smpp-server/internal/services/link/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/domain"
+	linkRepo "github.com/magomed-gadzhiev/msgswitch/internal/services/link/infrastructure/repository"
 )
 
 // skipIfNoRedis skips the test when TEST_REDIS_ADDR is not set.

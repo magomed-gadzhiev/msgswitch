@@ -7,9 +7,9 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/template/application"
-	"github.com/smpp-server/smpp-server/internal/services/template/domain"
-	"github.com/smpp-server/smpp-server/internal/services/template/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"

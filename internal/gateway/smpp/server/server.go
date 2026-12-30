@@ -10,13 +10,13 @@ import (
 	"time"
 
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	smppsession "github.com/smpp-server/smpp-server/internal/gateway/smpp/session"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/smpp/protocol"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	smppsession "github.com/magomed-gadzhiev/msgswitch/internal/gateway/smpp/session"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // Server представляет SMPP Gateway сервер

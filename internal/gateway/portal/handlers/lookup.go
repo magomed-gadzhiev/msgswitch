@@ -11,9 +11,9 @@ import (
 	"github.com/rs/zerolog/log"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	routingv1 "github.com/smpp-server/smpp-server/api/proto/routingv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	routingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // LookupHandlers содержит handlers для операций Number Lookup в портале

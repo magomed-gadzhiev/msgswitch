@@ -12,8 +12,8 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/storage"
-	"github.com/smpp-server/smpp-server/internal/storage/storagetest"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage/storagetest"
 )
 
 // uniqSetName генерирует уникальное имя set'а — UNIQUE (reseller_id, name)

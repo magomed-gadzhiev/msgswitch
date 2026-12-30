@@ -14,10 +14,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
-	"github.com/smpp-server/smpp-server/internal/services/routing/infrastructure"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/infrastructure"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // isPrivilegedRole returns true when the caller is an admin/superadmin and

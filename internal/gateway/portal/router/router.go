@@ -6,9 +6,9 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/handlers"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/handlers"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
 )
 
 // notImplemented — placeholder-обработчик для маршрутов, которые ещё не реализованы

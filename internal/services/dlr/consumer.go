@@ -4,12 +4,12 @@ import (
 	"context"
 	"errors"
 
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/smpp/server"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/gateway/smpp/server"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/pipeline"
 
-	"github.com/smpp-server/smpp-server/internal/shared/messagestatus"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/messagestatus"
 )
 
 // finalStatuses defines statuses that trigger DLR dispatch: terminal

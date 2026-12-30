@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/sync/singleflight"
 
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // VersionCache — TTL-обёртка над PriceRulesVersionRepository.

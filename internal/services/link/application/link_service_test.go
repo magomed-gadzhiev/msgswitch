@@ -12,9 +12,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/link/application"
-	"github.com/smpp-server/smpp-server/internal/services/link/domain"
-	"github.com/smpp-server/smpp-server/internal/services/link/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/mocks"
 )
 
 // helpers ────────────────────────────────────────────────────────────────────

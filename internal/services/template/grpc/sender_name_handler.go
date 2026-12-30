@@ -11,9 +11,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	sendernamev1 "github.com/smpp-server/smpp-server/api/proto/sendernamev1"
-	"github.com/smpp-server/smpp-server/internal/services/template/application"
-	"github.com/smpp-server/smpp-server/internal/services/template/domain"
+	sendernamev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/sendernamev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/domain"
 )
 
 type SenderNameHandler struct {

@@ -9,9 +9,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/smpp-server/smpp-server/internal/services/client/domain"
-	clientrepo "github.com/smpp-server/smpp-server/internal/services/client/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/services/client/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/domain"
+	clientrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/client/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"

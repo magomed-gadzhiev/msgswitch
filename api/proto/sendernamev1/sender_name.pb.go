@@ -1489,7 +1489,7 @@ const file_sender_name_proto_rawDesc = "" +
 	"\x11ApproveSenderName\x12'.sendername.v1.ApproveSenderNameRequest\x1a(.sendername.v1.ApproveSenderNameResponse\x12c\n" +
 	"\x10RejectSenderName\x12&.sendername.v1.RejectSenderNameRequest\x1a'.sendername.v1.RejectSenderNameResponse\x12o\n" +
 	"\x14DeactivateSenderName\x12*.sendername.v1.DeactivateSenderNameRequest\x1a+.sendername.v1.DeactivateSenderNameResponse\x12i\n" +
-	"\x12ListAllSenderNames\x12(.sendername.v1.ListAllSenderNamesRequest\x1a).sendername.v1.ListAllSenderNamesResponseB;Z9github.com/smpp-server/smpp-server/api/proto/sendernamev1b\x06proto3"
+	"\x12ListAllSenderNames\x12(.sendername.v1.ListAllSenderNamesRequest\x1a).sendername.v1.ListAllSenderNamesResponseB>Z<github.com/magomed-gadzhiev/msgswitch/api/proto/sendernamev1b\x06proto3"
 
 var (
 	file_sender_name_proto_rawDescOnce sync.Once

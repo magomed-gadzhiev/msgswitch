@@ -12,12 +12,12 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	"github.com/smpp-server/smpp-server/api/proto/clientv1"
-	"github.com/smpp-server/smpp-server/internal/services/auth/application"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	authinfra "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure"
-	authrepo "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	authinfra "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure"
+	authrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure/repository"
 )
 
 // Server реализует gRPC сервис для аутентификации

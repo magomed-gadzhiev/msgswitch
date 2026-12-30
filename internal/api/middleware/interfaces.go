@@ -3,7 +3,7 @@ package middleware
 import (
 	"context"
 
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // ClientRepository интерфейс для работы с клиентами

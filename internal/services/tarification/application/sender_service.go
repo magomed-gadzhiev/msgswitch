@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
 )
 
 // SenderService предоставляет бизнес-логику для управления регистрациями отправителей

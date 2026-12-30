@@ -492,7 +492,7 @@ Presets позволяют создать предустановленные ф�
 ## Дополнительные ресурсы
 
 - [Официальная документация Directus](https://docs.directus.io/)
-- [Data Model Guide](https://docs.directus.io/configuration/data-model/)
-- [Permissions Guide](https://docs.directus.io/configuration/users-roles-permissions/)
-- [Relationships Guide](https://docs.directus.io/configuration/data-model/relationships/)
+- [Data Model Guide](https://directus.com/docs/getting-started/data-model)
+- [Permissions Guide](https://directus.com/docs/api/permissions)
+- [Relationships Guide](https://directus.com/docs/api/relations)
 - [Развертывание Directus](../deployment/directus.md)

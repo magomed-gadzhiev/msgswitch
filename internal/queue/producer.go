@@ -9,7 +9,7 @@ import (
 	"github.com/IBM/sarama"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
 )
 
 // Producer представляет Kafka producer для публикации сообщений.

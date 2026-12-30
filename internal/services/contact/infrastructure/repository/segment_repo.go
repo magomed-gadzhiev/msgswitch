@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
 )
 
 type SegmentRepository struct {

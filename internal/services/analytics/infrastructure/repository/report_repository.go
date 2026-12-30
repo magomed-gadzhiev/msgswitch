@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/smpp-server/smpp-server/internal/services/analytics/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/analytics/domain"
 )
 
 // ReportRepository реализует domain.ReportRepository

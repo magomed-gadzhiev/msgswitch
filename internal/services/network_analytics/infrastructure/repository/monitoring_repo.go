@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 	"github.com/redis/go-redis/v9"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
 )
 
 // MonitoringRepo implements domain.MonitoringRepository using PostgreSQL and Redis.

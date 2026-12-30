@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
 )
 
 // AggregationWorker runs background jobs that materialise raw message events

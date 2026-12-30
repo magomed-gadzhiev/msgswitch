@@ -903,7 +903,7 @@ const file_analytics_proto_rawDesc = "" +
 	"\rGetStatistics\x12\".analytics.v1.GetStatisticsRequest\x1a#.analytics.v1.GetStatisticsResponse\x12[\n" +
 	"\x0eGenerateReport\x12#.analytics.v1.GenerateReportRequest\x1a$.analytics.v1.GenerateReportResponse\x12g\n" +
 	"\x12GetRealtimeMetrics\x12'.analytics.v1.GetRealtimeMetricsRequest\x1a(.analytics.v1.GetRealtimeMetricsResponse\x12s\n" +
-	"\x16GetProviderPerformance\x12+.analytics.v1.GetProviderPerformanceRequest\x1a,.analytics.v1.GetProviderPerformanceResponseB:Z8github.com/smpp-server/smpp-server/api/proto/analyticsv1b\x06proto3"
+	"\x16GetProviderPerformance\x12+.analytics.v1.GetProviderPerformanceRequest\x1a,.analytics.v1.GetProviderPerformanceResponseB=Z;github.com/magomed-gadzhiev/msgswitch/api/proto/analyticsv1b\x06proto3"
 
 var (
 	file_analytics_proto_rawDescOnce sync.Once

@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"sync"
 
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
 )
 
 // pickRNG is the default RNG used by PickWeightedRoute. It is seeded once at

@@ -9,7 +9,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 )
 
 // setupViewsTestDB opens a pool from TEST_DB_DSN. Skips the test when unset so

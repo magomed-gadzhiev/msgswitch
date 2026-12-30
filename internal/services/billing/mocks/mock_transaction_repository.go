@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 	"github.com/stretchr/testify/mock"
 )
 

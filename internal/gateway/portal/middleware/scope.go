@@ -7,8 +7,8 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/shared/response"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/response"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // APIKeyScopesKey помечает контекст списком scope'ов API-ключа.

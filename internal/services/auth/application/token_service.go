@@ -11,8 +11,8 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	authrepo "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	authrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure/repository"
 )
 
 // Ensure authrepo is used (re-export sentinel error for callers).

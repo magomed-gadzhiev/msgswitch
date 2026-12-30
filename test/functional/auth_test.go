@@ -11,11 +11,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/auth/application"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	authinfra "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure"
-	authrepo "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	authinfra "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure"
+	authrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
 )
 
 // adminRoleID is the well-known UUID seeded by migration 000003.

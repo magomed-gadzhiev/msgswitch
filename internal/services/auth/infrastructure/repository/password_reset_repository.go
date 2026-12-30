@@ -8,8 +8,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
 )
 
 var ErrPasswordResetTokenNotFound = errors.New("password reset token not found")

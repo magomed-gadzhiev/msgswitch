@@ -8,9 +8,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	linkv1 "github.com/smpp-server/smpp-server/api/proto/linkv1"
-	"github.com/smpp-server/smpp-server/internal/services/link/application"
-	"github.com/smpp-server/smpp-server/internal/services/link/domain"
+	linkv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/linkv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/domain"
 )
 
 type LinkGrpcServer struct {

@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/api/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/api/middleware"
 )
 
 func getTestRedis(t *testing.T) *redis.Client {

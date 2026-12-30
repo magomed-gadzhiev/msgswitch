@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/storage/storagetest"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage/storagetest"
 )
 
 // panickingProviderApplier симулирует panic внутри materializer'а

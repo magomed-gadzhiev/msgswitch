@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/smpp-server/smpp-server/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
 )
 
 // CORSMiddleware создает middleware для CORS

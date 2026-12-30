@@ -2675,7 +2675,7 @@ const file_client_proto_rawDesc = "" +
 	"\n" +
 	"AssignPlan\x12\x1c.client.v1.AssignPlanRequest\x1a\x1d.client.v1.AssignPlanResponse\x12R\n" +
 	"\rToggleSandbox\x12\x1f.client.v1.ToggleSandboxRequest\x1a .client.v1.ToggleSandboxResponse\x12s\n" +
-	"\x18IncrementMonthlySMSUsage\x12*.client.v1.IncrementMonthlySMSUsageRequest\x1a+.client.v1.IncrementMonthlySMSUsageResponseB7Z5github.com/smpp-server/smpp-server/api/proto/clientv1b\x06proto3"
+	"\x18IncrementMonthlySMSUsage\x12*.client.v1.IncrementMonthlySMSUsageRequest\x1a+.client.v1.IncrementMonthlySMSUsageResponseB:Z8github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1b\x06proto3"
 
 var (
 	file_client_proto_rawDescOnce sync.Once

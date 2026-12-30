@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/smpp-server/smpp-server/internal/services/template/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/domain"
 )
 
 type AuditRepository struct {

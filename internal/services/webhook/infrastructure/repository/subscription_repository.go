@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
-	"github.com/smpp-server/smpp-server/internal/services/webhook/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/domain"
 )
 
 type SubscriptionRepository struct {

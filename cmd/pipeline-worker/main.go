@@ -16,17 +16,19 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	pipelinepersist "github.com/smpp-server/smpp-server/internal/pipeline/persist"
-	pipelinerouter "github.com/smpp-server/smpp-server/internal/pipeline/router"
-	pipelinesender "github.com/smpp-server/smpp-server/internal/pipeline/sender"
-	pipelinestatus "github.com/smpp-server/smpp-server/internal/pipeline/status"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	maintenancesvc "github.com/smpp-server/smpp-server/internal/services/maintenance"
-	networksvc "github.com/smpp-server/smpp-server/internal/services/network"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	pipelinepersist "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/persist"
+	pipelinerouter "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/router"
+	pipelinesender "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/sender"
+	pipelinestatus "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/status"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/smsc"
+	maintenancesvc "github.com/magomed-gadzhiev/msgswitch/internal/services/maintenance"
+	networksvc "github.com/magomed-gadzhiev/msgswitch/internal/services/network"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/provider"
 )
 
 func main() {
@@ -223,7 +225,35 @@ func runRouterStage(ctx context.Context, cfg *config.Config, db *storage.DB) err
 }
 
 func runSenderStage(ctx context.Context, cfg *config.Config, db *storage.DB, rdb *redis.Client) error {
-	stage, err := pipelinesender.NewStage(cfg, db, rdb)
+	// Инфраструктура send-пути создаётся в композиционном корне и передаётся
+	// и в stage, и в фабрики транспортов.
+	pool := smsc.NewPool(&cfg.Worker)
+	producer, err := queue.NewAsyncProducer(&cfg.Kafka)
+	if err != nil {
+		pool.Close()
+		return fmt.Errorf("ошибка создания async producer: %w", err)
+	}
+
+	// Реестр транспортов провайдеров (ADR-0005, Д2): выбор экземпляра — по
+	// providers.transport (миграция 000146). Новые транспорты регистрируются
+	// здесь же, рядом со встроенными.
+	transports := provider.NewRegistry()
+	if err := transports.Register(provider.TransportSMPP, func() (provider.Transport, error) {
+		return smsc.NewSMPPTransport(pool), nil
+	}); err != nil {
+		producer.Close()
+		pool.Close()
+		return fmt.Errorf("ошибка регистрации транспорта smpp: %w", err)
+	}
+	if err := transports.Register(provider.TransportSimulator, func() (provider.Transport, error) {
+		return smsc.NewSimulatorTransport(pool, storage.NewStubConfigRepository(db), producer, cfg.Kafka.TopicDLR), nil
+	}); err != nil {
+		producer.Close()
+		pool.Close()
+		return fmt.Errorf("ошибка регистрации транспорта simulator: %w", err)
+	}
+
+	stage, err := pipelinesender.NewStage(cfg, db, rdb, pool, producer, transports)
 	if err != nil {
 		return fmt.Errorf("ошибка создания sender stage: %w", err)
 	}

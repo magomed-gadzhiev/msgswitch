@@ -6,9 +6,9 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/domain"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/template/domain"
 )
 
 type TemplateService struct {

@@ -7,11 +7,11 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	clientv1 "github.com/smpp-server/smpp-server/api/proto/clientv1"
-	tarificationv1 "github.com/smpp-server/smpp-server/api/proto/tarificationv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	clientv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	tarificationv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // TariffHandlers содержит handlers для управления тарифами

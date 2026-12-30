@@ -12,15 +12,15 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	clientv1 "github.com/smpp-server/smpp-server/api/proto/clientv1"
-	"github.com/smpp-server/smpp-server/api/proto/messagingv1"
-	sendernamev1 "github.com/smpp-server/smpp-server/api/proto/sendernamev1"
-	templatev1 "github.com/smpp-server/smpp-server/api/proto/templatev1"
-	"github.com/smpp-server/smpp-server/internal/gateway/canary"
-	"github.com/smpp-server/smpp-server/internal/gateway/client/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/cache"
-	"github.com/smpp-server/smpp-server/internal/shared/messagestatus"
+	clientv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/messagingv1"
+	sendernamev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/sendernamev1"
+	templatev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/templatev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/canary"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/cache"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/messagestatus"
 )
 
 // senderNameCache caches (client_id) → map[name]sender_name_id for approved

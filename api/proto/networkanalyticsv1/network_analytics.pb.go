@@ -2244,7 +2244,7 @@ const file_network_analytics_proto_rawDesc = "" +
 	"\x0eListSavedViews\x12&.network_analytics.v1.ListViewsRequest\x1a'.network_analytics.v1.ListViewsResponse\x12Y\n" +
 	"\bSaveView\x12%.network_analytics.v1.SaveViewRequest\x1a&.network_analytics.v1.SaveViewResponse\x12_\n" +
 	"\n" +
-	"DeleteView\x12'.network_analytics.v1.DeleteViewRequest\x1a(.network_analytics.v1.DeleteViewResponseBAZ?github.com/smpp-server/smpp-server/api/proto/networkanalyticsv1b\x06proto3"
+	"DeleteView\x12'.network_analytics.v1.DeleteViewRequest\x1a(.network_analytics.v1.DeleteViewResponseBDZBgithub.com/magomed-gadzhiev/msgswitch/api/proto/networkanalyticsv1b\x06proto3"
 
 var (
 	file_network_analytics_proto_rawDescOnce sync.Once

@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/template/application"
-	"github.com/smpp-server/smpp-server/internal/services/template/domain"
-	templateRepo "github.com/smpp-server/smpp-server/internal/services/template/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/domain"
+	templateRepo "github.com/magomed-gadzhiev/msgswitch/internal/services/template/infrastructure/repository"
 )
 
 func TestTemplateChain(t *testing.T) {

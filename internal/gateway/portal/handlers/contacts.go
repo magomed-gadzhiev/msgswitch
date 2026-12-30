@@ -15,9 +15,9 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/xuri/excelize/v2"
 
-	contactv1 "github.com/smpp-server/smpp-server/api/proto/contactv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	contactv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/contactv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // ContactHandlers содержит HTTP обработчики для контактов и списков контактов

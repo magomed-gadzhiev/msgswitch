@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/domain"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/client/domain"
 )
 
 type domainClientContextKey string

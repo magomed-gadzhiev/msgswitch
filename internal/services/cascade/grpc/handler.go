@@ -13,9 +13,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	cascadev1 "github.com/smpp-server/smpp-server/api/proto/cascadev1"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/application"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
+	cascadev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/cascadev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 )
 
 // Server реализует все три gRPC сервиса каскада

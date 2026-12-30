@@ -954,7 +954,7 @@ const file_client_provider_proto_rawDesc = "" +
 	"\x11GetClientProvider\x12+.clientprovider.v1.GetClientProviderRequest\x1a!.clientprovider.v1.ClientProvider\x12i\n" +
 	"\x14UpdateClientProvider\x12..clientprovider.v1.UpdateClientProviderRequest\x1a!.clientprovider.v1.ClientProvider\x12^\n" +
 	"\x14DeleteClientProvider\x12..clientprovider.v1.DeleteClientProviderRequest\x1a\x16.google.protobuf.Empty\x12s\n" +
-	"\x1cTestClientProviderConnection\x12(.clientprovider.v1.TestConnectionRequest\x1a).clientprovider.v1.TestConnectionResponseB?Z=github.com/smpp-server/smpp-server/api/proto/clientproviderv1b\x06proto3"
+	"\x1cTestClientProviderConnection\x12(.clientprovider.v1.TestConnectionRequest\x1a).clientprovider.v1.TestConnectionResponseBBZ@github.com/magomed-gadzhiev/msgswitch/api/proto/clientproviderv1b\x06proto3"
 
 var (
 	file_client_provider_proto_rawDescOnce sync.Once

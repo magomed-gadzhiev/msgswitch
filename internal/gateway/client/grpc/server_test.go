@@ -13,9 +13,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/smpp-server/smpp-server/api/proto/analyticsv1"
-	"github.com/smpp-server/smpp-server/api/proto/billingv1"
-	"github.com/smpp-server/smpp-server/api/proto/messagingv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/analyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/messagingv1"
 )
 
 // ─── Mock clients ───────────────────────────────────────────────────────────

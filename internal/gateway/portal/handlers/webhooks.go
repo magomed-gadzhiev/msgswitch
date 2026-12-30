@@ -8,10 +8,10 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/rs/zerolog/log"
 
-	webhookv1 "github.com/smpp-server/smpp-server/api/proto/webhookv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/audit"
+	webhookv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/webhookv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/audit"
 )
 
 // WebhookHandlers содержит handlers для управления вебхуками

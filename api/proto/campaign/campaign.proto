@@ -1,6 +1,6 @@
 syntax = "proto3";
 package campaign.v1;
-option go_package = "github.com/smpp-server/smpp-server/api/proto/campaignv1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1";
 
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";

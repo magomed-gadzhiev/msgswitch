@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 )
 
 type StrategyRepo struct {

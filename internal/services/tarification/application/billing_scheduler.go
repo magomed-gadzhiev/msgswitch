@@ -10,8 +10,8 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	routingv1 "github.com/smpp-server/smpp-server/api/proto/routingv1"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	routingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 var billingSchedulerRunTotal = promauto.NewCounterVec(

@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"

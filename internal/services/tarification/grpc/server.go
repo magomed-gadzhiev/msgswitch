@@ -10,11 +10,11 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	tarificationv1 "github.com/smpp-server/smpp-server/api/proto/tarificationv1"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/application"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	tarificationv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 
-	billingDomain "github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	billingDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 )
 
 // Server реализует gRPC сервер тарификации

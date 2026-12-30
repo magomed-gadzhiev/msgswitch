@@ -1730,7 +1730,7 @@ const file_template_proto_rawDesc = "" +
 	"\x13GetTemplateAuditLog\x12'.template.v1.GetTemplateAuditLogRequest\x1a(.template.v1.GetTemplateAuditLogResponse\x12Y\n" +
 	"\x0eAssignReviewer\x12\".template.v1.AssignReviewerRequest\x1a#.template.v1.AssignReviewerResponse\x12\\\n" +
 	"\x0fRequestRevision\x12#.template.v1.RequestRevisionRequest\x1a$.template.v1.RequestRevisionResponse\x12\\\n" +
-	"\x0fSubmitForReview\x12#.template.v1.SubmitForReviewRequest\x1a$.template.v1.SubmitForReviewResponseB9Z7github.com/smpp-server/smpp-server/api/proto/templatev1b\x06proto3"
+	"\x0fSubmitForReview\x12#.template.v1.SubmitForReviewRequest\x1a$.template.v1.SubmitForReviewResponseB<Z:github.com/magomed-gadzhiev/msgswitch/api/proto/templatev1b\x06proto3"
 
 var (
 	file_template_proto_rawDescOnce sync.Once

@@ -13,9 +13,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/auditv1"
-	"github.com/smpp-server/smpp-server/internal/services/audit/domain"
-	"github.com/smpp-server/smpp-server/internal/services/audit/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/auditv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/audit/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/audit/mocks"
 )
 
 func newTestAuditServer(repo *mocks.MockAuditLogRepository) *Server {

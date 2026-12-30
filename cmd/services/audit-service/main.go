@@ -13,16 +13,16 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
-	auditv1 "github.com/smpp-server/smpp-server/api/proto/auditv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	auditgrpc "github.com/smpp-server/smpp-server/internal/services/audit/grpc"
-	auditrepo "github.com/smpp-server/smpp-server/internal/services/audit/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	auditv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/auditv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	auditgrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/audit/grpc"
+	auditrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/audit/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 func main() {

@@ -14,7 +14,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 )
 
 // deliveryContextKey — ключ для хранения Delivery в контексте

@@ -4458,7 +4458,7 @@ const file_auth_proto_rawDesc = "" +
 	"\tListRoles\x12\x19.auth.v1.ListRolesRequest\x1a\x1a.auth.v1.ListRolesResponse\x12<\n" +
 	"\aGetRole\x12\x17.auth.v1.GetRoleRequest\x1a\x18.auth.v1.GetRoleResponse\x12]\n" +
 	"\x12ListAllPermissions\x12\".auth.v1.ListAllPermissionsRequest\x1a#.auth.v1.ListAllPermissionsResponse\x12]\n" +
-	"\x12GetUserPermissions\x12\".auth.v1.GetUserPermissionsRequest\x1a#.auth.v1.GetUserPermissionsResponseB5Z3github.com/smpp-server/smpp-server/api/proto/authv1b\x06proto3"
+	"\x12GetUserPermissions\x12\".auth.v1.GetUserPermissionsRequest\x1a#.auth.v1.GetUserPermissionsResponseB8Z6github.com/magomed-gadzhiev/msgswitch/api/proto/authv1b\x06proto3"
 
 var (
 	file_auth_proto_rawDescOnce sync.Once

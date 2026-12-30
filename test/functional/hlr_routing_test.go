@@ -15,9 +15,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/routing/application"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
-	routingrepo "github.com/smpp-server/smpp-server/internal/services/routing/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
+	routingrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/routing/infrastructure/repository"
 )
 
 // ---------------------------------------------------------------------------

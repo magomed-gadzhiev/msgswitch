@@ -9,11 +9,11 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/services/provider/application"
-	"github.com/smpp-server/smpp-server/internal/services/provider/domain"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/smsc"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/provider/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/provider/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/smsc"
 )
 
 // PoolAdapter адаптирует smsc.Pool к application.ConnectionPoolService

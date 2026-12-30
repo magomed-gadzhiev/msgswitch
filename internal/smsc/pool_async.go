@@ -14,8 +14,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	smppprotocol "github.com/smpp-server/smpp-server/internal/smpp/protocol"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	smppprotocol "github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
 )
 
 // SubmitSMResponse представляет ответ на submit_sm для асинхронного пайплайна
@@ -388,38 +388,13 @@ func mapMessageState(state byte) string {
 
 // ConnectAsync создает асинхронное SMPP соединение с sliding window
 func (p *Pool) ConnectAsync(ctx context.Context, provider *shared.Provider, windowSize int) (*AsyncConnection, error) {
-	connectionID := uuid.New().String()
-	acCtx, acCancel := context.WithCancel(p.ctx)
-
 	// Симулятор — создаём фейковое соединение без TCP
 	if IsSimulator(provider) {
-		ac := &AsyncConnection{
-			ID:         connectionID,
-			ProviderID: provider.ID,
-			Conn:       nil,
-			Bound:      true,
-			WindowSem:  make(chan struct{}, windowSize),
-			WriterCh:   make(chan []byte, 1000),
-			CreatedAt:  time.Now(),
-			LastUsed:   time.Now().UnixNano(),
-			throttler:  NewThrottler(provider.ThroughputPerSec),
-			logger:     log.With().Str("async_connection_id", connectionID).Str("provider", provider.Name).Logger(),
-			cancel:     acCancel,
-			done:       make(chan struct{}),
-		}
-
-		p.mu.Lock()
-		p.asyncConnections[provider.ID] = append(p.asyncConnections[provider.ID], ac)
-		p.mu.Unlock()
-
-		p.logger.Info().
-			Str("provider_id", provider.ID.String()).
-			Str("provider_name", provider.Name).
-			Int("window_size", windowSize).
-			Msg("async симулятор провайдера подключён (без TCP)")
-
-		return ac, nil
+		return p.ConnectSimulatorAsync(ctx, provider, windowSize)
 	}
+
+	connectionID := uuid.New().String()
+	acCtx, acCancel := context.WithCancel(p.ctx)
 
 	addr := net.JoinHostPort(provider.Host, fmt.Sprintf("%d", provider.Port))
 
@@ -504,6 +479,43 @@ func (p *Pool) ConnectAsync(ctx context.Context, provider *shared.Provider, wind
 		Str("connection_id", ac.ID).
 		Int("window_size", windowSize).
 		Msg("async соединение установлено и привязано")
+
+	return ac, nil
+}
+
+// ConnectSimulatorAsync создает фейковое async соединение симулятора без TCP.
+// Выделено из ConnectAsync (бывшая ветка IsSimulator), чтобы симулятор-
+// транспорт (pkg/module/provider SPI, тикет #75) подключал провайдеров по
+// полю transport, а не по system_type; ConnectAsync сохраняет легаси-диспатч.
+func (p *Pool) ConnectSimulatorAsync(ctx context.Context, provider *shared.Provider, windowSize int) (*AsyncConnection, error) {
+	connectionID := uuid.New().String()
+	// acCtx не нужен: у фейкового соединения нет writer/reader горутин.
+	_, acCancel := context.WithCancel(p.ctx)
+
+	ac := &AsyncConnection{
+		ID:         connectionID,
+		ProviderID: provider.ID,
+		Conn:       nil,
+		Bound:      true,
+		WindowSem:  make(chan struct{}, windowSize),
+		WriterCh:   make(chan []byte, 1000),
+		CreatedAt:  time.Now(),
+		LastUsed:   time.Now().UnixNano(),
+		throttler:  NewThrottler(provider.ThroughputPerSec),
+		logger:     log.With().Str("async_connection_id", connectionID).Str("provider", provider.Name).Logger(),
+		cancel:     acCancel,
+		done:       make(chan struct{}),
+	}
+
+	p.mu.Lock()
+	p.asyncConnections[provider.ID] = append(p.asyncConnections[provider.ID], ac)
+	p.mu.Unlock()
+
+	p.logger.Info().
+		Str("provider_id", provider.ID.String()).
+		Str("provider_name", provider.Name).
+		Int("window_size", windowSize).
+		Msg("async симулятор провайдера подключён (без TCP)")
 
 	return ac, nil
 }

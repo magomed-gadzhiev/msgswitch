@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/mocks"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"

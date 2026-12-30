@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 
-	sendernamev1 "github.com/smpp-server/smpp-server/api/proto/sendernamev1"
+	sendernamev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/sendernamev1"
 )
 
 // mockSenderNameClient implements sendernamev1.SenderNameServiceClient for

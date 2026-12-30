@@ -7,9 +7,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/rs/zerolog/log"
 
-	templatev1 "github.com/smpp-server/smpp-server/api/proto/templatev1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	templatev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/templatev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 type TemplateHandlers struct {

@@ -12,9 +12,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	"github.com/smpp-server/smpp-server/internal/services/billing/application"
-	"github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 )
 
 // --- Mocks ---
