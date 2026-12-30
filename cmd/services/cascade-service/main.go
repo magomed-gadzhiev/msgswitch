@@ -30,6 +30,7 @@ import (
 	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
 	cascadepg "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/postgres"
 	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/channel"
 )
 
 func main() {
@@ -120,17 +121,24 @@ func main() {
 	attemptRepo := cascadepg.NewAttemptRepository(pool)
 	operatorSupportRepo := cascadepg.NewOperatorSupportRepository(pool)
 
-	// Channel adapters
-	smsAdapter := sms.NewAdapter(cascadeProducer)
-	flashCallAdapter := flashcall.NewAdapter(logger)
+	// Реестр каналов (ADR-0005, Д2/Д4): модули каналов регистрируются на
+	// композиционном корне; новый канал добавляется регистрацией фабрики
+	// без правки enum'а ChannelType в core.
 	maxMessengerMetrics := maxmessenger.NewMaxMessengerMetrics()
-	maxMessengerAdapter := maxmessenger.NewAdapter(logger, maxMessengerMetrics)
-
-	channelAdapters := map[domain.ChannelType]domain.Channel{
-		domain.ChannelSMS:            smsAdapter,
-		domain.ChannelFlashCall:      flashCallAdapter,
-		domain.ChannelMaxMessenger:   maxMessengerAdapter,
+	channelRegistry := channel.NewRegistry()
+	for _, reg := range []struct {
+		channelType string
+		factory     channel.Factory
+	}{
+		{domain.ChannelSMS.String(), func() (channel.Sender, error) { return sms.NewAdapter(cascadeProducer), nil }},
+		{domain.ChannelFlashCall.String(), func() (channel.Sender, error) { return flashcall.NewAdapter(logger), nil }},
+		{domain.ChannelMaxMessenger.String(), func() (channel.Sender, error) { return maxmessenger.NewAdapter(logger, maxMessengerMetrics), nil }},
+	} {
+		if err := channelRegistry.Register(reg.channelType, reg.factory); err != nil {
+			logger.Fatal().Err(err).Str("channel_type", reg.channelType).Msg("ошибка регистрации канала в реестре")
+		}
 	}
+	logger.Info().Strs("channels", channelRegistry.Names()).Msg("реестр каналов собран")
 
 	// Application services
 	cascadeService := cascadeapp.NewCascadeService(
@@ -139,11 +147,11 @@ func main() {
 		strategyRepo,
 		channelRepo,
 		cascadeProducer,
-		channelAdapters,
+		channelRegistry,
 		logger,
 	)
 
-	channelService := cascadeapp.NewChannelService(channelRepo)
+	channelService := cascadeapp.NewChannelService(channelRepo, channelRegistry)
 	strategyService := cascadeapp.NewStrategyService(strategyRepo, deliveryRepo)
 	deliveryService := cascadeapp.NewDeliveryService(deliveryRepo, attemptRepo)
 
@@ -242,7 +250,7 @@ func main() {
 		grpc.MaxSendMsgSize(cfg.API.GRPC.MaxSend),
 	)
 
-	cascadeGrpcServer := cascadegrpc.NewServer(cascadeService, channelService, strategyService, deliveryService, operatorSupportRepo)
+	cascadeGrpcServer := cascadegrpc.NewServer(cascadeService, channelService, strategyService, deliveryService, operatorSupportRepo, channelRegistry)
 	cascadeGrpcServer.Register(grpcServer)
 
 	reflection.Register(grpcServer)

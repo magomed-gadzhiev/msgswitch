@@ -34,10 +34,13 @@ func NewChannelConfig(channelType ChannelType, name, description string, config 
 	}
 }
 
-// Validate проверяет корректность конфигурации канала
+// Validate проверяет корректность конфигурации канала. Тип канала не
+// проверяется против закрытого списка (множество каналов открыто с ADR-0005,
+// Д4) — его валидность определяется lookup'ом в реестре каналов на
+// прикладном уровне (ChannelService).
 func (cc *ChannelConfig) Validate() error {
-	if !cc.ChannelType.IsValid() {
-		return fmt.Errorf("invalid channel type: %s", cc.ChannelType)
+	if cc.ChannelType == "" {
+		return fmt.Errorf("channel type is required")
 	}
 	if cc.Name == "" {
 		return fmt.Errorf("channel name is required")

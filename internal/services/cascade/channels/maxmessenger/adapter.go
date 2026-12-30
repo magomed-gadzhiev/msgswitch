@@ -14,23 +14,17 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/channel"
 )
-
-// deliveryContextKey — ключ для хранения Delivery в контексте
-type deliveryContextKey struct{}
-
-// WithDelivery добавляет Delivery в контекст
-func WithDelivery(ctx context.Context, d *domain.Delivery) context.Context {
-	return context.WithValue(ctx, deliveryContextKey{}, d)
-}
 
 const (
 	maxRetries     = 3
 	baseRetryDelay = 1 * time.Second
 )
 
-// Adapter — Max Messenger адаптер, отправляет сообщения через Max Bot API
+// Adapter — Max Messenger адаптер, отправляет сообщения через Max Bot API.
+// Реализует SPI модуля канала (pkg/module/channel, ADR-0005 Д4): Delivery
+// передаётся явным параметром, а не через context value.
 type Adapter struct {
 	httpClient *http.Client
 	logger     zerolog.Logger
@@ -46,45 +40,31 @@ func NewAdapter(logger zerolog.Logger, metrics *MaxMessengerMetrics) *Adapter {
 	}
 }
 
-// Type возвращает тип канала
-func (a *Adapter) Type() domain.ChannelType {
-	return domain.ChannelMaxMessenger
-}
-
 // Send отправляет сообщение через Max Bot API.
 // Результат доставки приходит асинхронно через webhook.
-func (a *Adapter) Send(ctx context.Context, attempt *domain.DeliveryAttempt, cfg *domain.ChannelConfig) error {
-	if cfg == nil {
-		return fmt.Errorf("max messenger channel config is required")
-	}
-
-	delivery, ok := ctx.Value(deliveryContextKey{}).(*domain.Delivery)
-	if !ok || delivery == nil {
-		return fmt.Errorf("delivery not found in context")
-	}
-
-	providerURL, _ := cfg.Config["provider_url"].(string)
+func (a *Adapter) Send(ctx context.Context, attempt *channel.Attempt, delivery *channel.Delivery, cfg channel.Config) (channel.SendResult, error) {
+	providerURL, _ := cfg.String("provider_url")
 	if providerURL == "" {
-		return fmt.Errorf("max_messenger provider_url not configured")
+		return channel.SendResult{}, fmt.Errorf("max_messenger provider_url not configured")
 	}
 
-	apiKey, _ := cfg.Config["api_key"].(string)
+	apiKey, _ := cfg.String("api_key")
 	if apiKey == "" {
-		return fmt.Errorf("max_messenger api_key not configured")
+		return channel.SendResult{}, fmt.Errorf("max_messenger api_key not configured")
 	}
 
-	callbackURL, _ := cfg.Config["callback_url"].(string)
+	callbackURL, _ := cfg.String("callback_url")
 
 	payload := SendRequest{
 		RecipientMSISDN: delivery.Recipient,
 		Text:            delivery.Text,
 		CallbackURL:     callbackURL,
-		ExternalID:      attempt.ID.String(),
+		ExternalID:      attempt.ID,
 	}
 
 	body, err := json.Marshal(payload)
 	if err != nil {
-		return fmt.Errorf("marshal max messenger payload: %w", err)
+		return channel.SendResult{}, fmt.Errorf("marshal max messenger payload: %w", err)
 	}
 
 	a.metrics.ActiveAttempts.Inc()
@@ -96,22 +76,22 @@ func (a *Adapter) Send(ctx context.Context, attempt *domain.DeliveryAttempt, cfg
 
 	if err != nil {
 		a.metrics.SendLatency.WithLabelValues("error").Observe(elapsed)
-		return err
+		return channel.SendResult{}, err
 	}
 
 	a.metrics.SendLatency.WithLabelValues("success").Observe(elapsed)
 
 	a.logger.Debug().
-		Str("attempt_id", attempt.ID.String()).
-		Str("delivery_id", attempt.DeliveryID.String()).
+		Str("attempt_id", attempt.ID).
+		Str("delivery_id", attempt.DeliveryID).
 		Str("recipient", maskMSISDN(delivery.Recipient)).
 		Str("request_id", delivery.RequestID).
 		Msg("max messenger сообщение отправлено")
 
-	return nil
+	return channel.SendResult{}, nil
 }
 
-func (a *Adapter) sendWithRetry(ctx context.Context, providerURL, apiKey string, body []byte, attempt *domain.DeliveryAttempt) error {
+func (a *Adapter) sendWithRetry(ctx context.Context, providerURL, apiKey string, body []byte, attempt *channel.Attempt) error {
 	var lastErr error
 
 	for i := 0; i <= maxRetries; i++ {
@@ -120,7 +100,7 @@ func (a *Adapter) sendWithRetry(ctx context.Context, providerURL, apiKey string,
 			a.logger.Warn().
 				Int("retry", i).
 				Dur("delay", delay).
-				Str("attempt_id", attempt.ID.String()).
+				Str("attempt_id", attempt.ID).
 				Msg("max messenger retry после 429")
 
 			select {

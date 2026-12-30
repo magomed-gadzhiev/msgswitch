@@ -7,15 +7,27 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/channel"
 )
 
 // ChannelService управляет каналами доставки
 type ChannelService struct {
 	channels domain.ChannelRepository
+	registry *channel.Registry
 }
 
-func NewChannelService(channels domain.ChannelRepository) *ChannelService {
-	return &ChannelService{channels: channels}
+func NewChannelService(channels domain.ChannelRepository, registry *channel.Registry) *ChannelService {
+	return &ChannelService{channels: channels, registry: registry}
+}
+
+// HasChannelType проверяет, зарегистрирован ли модуль для типа канала.
+// С ADR-0005 (Д4) множество каналов открыто, и «валидный тип» — это тип,
+// для которого есть модуль в реестре.
+func (s *ChannelService) HasChannelType(channelType domain.ChannelType) bool {
+	if s.registry == nil {
+		return false
+	}
+	return s.registry.Has(string(channelType))
 }
 
 func (s *ChannelService) List(ctx context.Context) ([]*domain.ChannelConfig, error) {
@@ -27,8 +39,8 @@ func (s *ChannelService) Get(ctx context.Context, id uuid.UUID) (*domain.Channel
 }
 
 func (s *ChannelService) Create(ctx context.Context, channelType domain.ChannelType, name, description string, config map[string]interface{}) (*domain.ChannelConfig, error) {
-	if !channelType.IsValid() {
-		return nil, fmt.Errorf("invalid channel type: %s", channelType)
+	if !s.HasChannelType(channelType) {
+		return nil, fmt.Errorf("unknown channel type: %s (тип не зарегистрирован в реестре каналов)", channelType)
 	}
 	if name == "" {
 		return nil, fmt.Errorf("channel name is required")
