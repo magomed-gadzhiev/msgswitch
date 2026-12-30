@@ -1,0 +1,109 @@
+name: Quickstart CI
+
+# Guards the documented first-run path from rot: bring the demo stack up
+# from scratch, log in, send an SMS through the simulator, watch it deliver,
+# then tear everything down — plus a link check over the docs.
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC
+  pull_request:
+    branches: [main]
+    paths:
+      - "deployments/**"
+      - "Makefile"
+      - "scripts/demo-*.sh"
+      - "scripts/migrate.sh"
+      - "migrations/**"
+      - "test/load/fixtures/**"
+      - "docs/getting-started/**"
+      - "README.md"
+  workflow_dispatch: {}
+
+concurrency:
+  group: quickstart-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo-e2e:
+    name: demo-up → login → send → delivered → demo-down
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare demo env
+        run: |
+          cp deployments/.env.demo.example deployments/.env.demo
+          echo "DEMO_MSG_COUNT=2000" >> deployments/.env.demo
+
+      - name: Bring the demo stack up (build from source)
+        run: bash scripts/demo-up.sh
+
+      - name: Portal UI answers
+        run: curl -fsS -o /dev/null http://localhost:28083/
+
+      - name: Login and send an SMS through the simulator
+        run: |
+          curl -fsS -c /tmp/c.txt -X POST http://localhost:28082/portal/v1/auth/login \
+            -H "Content-Type: application/json" \
+            -d '{"email":"client@demo.local","password":"Admin123!"}' > /dev/null
+          MID=$(curl -fsS -X POST http://localhost:28080/api/v1/sms/send \
+            -H "X-API-Key: demo-main-key-001" -H "Content-Type: application/json" \
+            -d '{"source":"Demo","destination":"79851234567","text":"quickstart-ci"}' \
+            | grep -o '"message_id":"[^"]*"' | cut -d'"' -f4)
+          test -n "$MID" && echo "MID=$MID" >> "$GITHUB_ENV"
+
+      - name: Message reaches delivered
+        run: |
+          for i in $(seq 1 15); do
+            ST=$(curl -fsS "http://localhost:28080/api/v1/sms/status/$MID" \
+              -H "X-API-Key: demo-main-key-001" | grep -o '"status":"[^"]*"' | cut -d'"' -f4)
+            echo "status: $ST"
+            [ "$ST" = "delivered" ] && exit 0
+            sleep 2
+          done
+          echo "message $MID did not reach delivered" >&2; exit 1
+
+      - name: Dashboard serves populated data (incl. top countries)
+        run: |
+          curl -fsS -b /tmp/c.txt http://localhost:28082/portal/v1/dashboard | grep -q '"top_countries"'
+          curl -fsS -b /tmp/c.txt http://localhost:28082/portal/v1/dashboard | grep -q 'balance'
+
+      - name: Tear the demo stack down
+        if: always()
+        run: bash scripts/demo-down.sh
+
+  docs-links:
+    name: Documentation link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Link check (README + docs, ignore placeholders)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --exclude "localhost"
+            --exclude "127\.0\.0\.1"
+            --exclude "example\.com"
+            --exclude "demo\.local"
+            "README.md" "docs/**/*.md" "CONTEXT.md" "CONTRIBUTING.md" "SECURITY.md" "SUPPORT.md"
+          fail: true
+
+  file-issue-on-failure:
+    name: File an issue when the quickstart rots
+    runs-on: ubuntu-latest
+    needs: [demo-e2e, docs-links]
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open a needs-triage issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "quickstart-ci: the documented first-run path is broken" \
+            --label "bug,needs-triage" \
+            --body "The scheduled quickstart CI run failed on $(date -u +%F). See the workflow run for logs: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}. The demo stack, quickstart docs, or a fixture regressed — reproduce locally with \`make demo-up\` and fix before the next release."
