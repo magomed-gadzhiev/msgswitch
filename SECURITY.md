@@ -48,7 +48,12 @@ Rotation with the upstream provider is a human action and has to be done out
 of band.
 
 - Fresh installs now get the inert placeholders.
-- Stands that already applied migration 000076 need re-provisioning, or
-  `golang-migrate force` plus a manual `UPDATE` of the provider row — the
-  checksum of the applied migration changed, so plain `migrate up` will
-  report a dirty state.
+- Stands that already applied migration 000076 keep the real credentials in
+  their `providers` table: golang-migrate stores no migration checksums
+  (`schema_migrations` holds only `version` and `dirty`), so editing an
+  already-applied migration is invisible to it — plain `migrate up` is a
+  silent no-op there. Neutralize the row manually (e.g. `UPDATE providers
+  SET system_id = 'idigital-rotated', password = 'REDACTED-rotate-with-provider'
+  WHERE name = 'Provider-I-Digital';`) or re-provision the stand.
+  `golang-migrate force` is only for genuine dirty states after a failed
+  migration run — it is not the remedy here.
