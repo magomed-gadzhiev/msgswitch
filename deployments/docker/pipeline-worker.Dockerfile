@@ -8,7 +8,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o /pipeline-worker ./cmd/pipeline-worker/
 
 # Runtime stage
-FROM alpine:3.19
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata
 COPY --from=builder /pipeline-worker /pipeline-worker
 ENTRYPOINT ["/pipeline-worker"]
