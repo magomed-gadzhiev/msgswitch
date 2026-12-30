@@ -237,6 +237,6 @@ go test -tags=integration -v ./test/integration/... -timeout 30m
 
 ## Дополнительная документация
 
-- [Performance Optimization](../docs/development/performance-optimization.md)
-- [Testing Strategy](../docs/development/testing-strategy.md)
-- [Testing Guide](../docs/development/testing.md)
+- [Performance Optimization](../development/performance-optimization.md)
+- [Testing Strategy](../development/testing-strategy.md)
+- [Testing Guide](../development/testing.md)

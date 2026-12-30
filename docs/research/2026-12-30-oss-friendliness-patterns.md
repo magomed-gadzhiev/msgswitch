@@ -101,7 +101,7 @@ environment (drop the compose project), not in-place demo removal.
 | | Flavor | Notes | Source |
 |---|---|---|---|
 | Docusaurus | MDX by default | raw `<`/`{` in `.md` can break; relative `.md` links survive versioning | <https://docusaurus.io/docs/markdown-features> |
-| MkDocs Material | Python-Markdown | built-in client-side search; Mermaid via superfences | <https://squidfunk.github.io/mkdocs-material/writing/>, <https://squidfunk.github.io/mkdocs-material/plugins/search/> |
+| MkDocs Material | Python-Markdown | built-in client-side search; Mermaid via superfences | <https://squidfunk.github.io/mkdocs-material/conventions/>, <https://squidfunk.github.io/mkdocs-material/plugins/search/> |
 | Astro Starlight | Markdown + MDX/Markdoc | Pagefind search built in | <https://starlight.astro.build/guides/authoring-content/> |
 
 Portability rules applied in this repo: plain CommonMark/GFM bodies, YAML
