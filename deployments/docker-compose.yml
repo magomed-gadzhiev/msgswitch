@@ -23,7 +23,7 @@ services:
 
   # Client Gateway Instance 1
   client-gateway-1:
-    image: ghcr.io/magomed-gadzhiev/sms/client-gateway:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/client-gateway:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/client-gateway.Dockerfile
@@ -93,7 +93,7 @@ services:
   # Client Gateway Instance 2
   client-gateway-2:
     profiles: ["ha"]
-    image: ghcr.io/magomed-gadzhiev/sms/client-gateway:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/client-gateway:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/client-gateway.Dockerfile
@@ -161,7 +161,7 @@ services:
 
   # Admin Gateway Instance 1
   admin-gateway-1:
-    image: ghcr.io/magomed-gadzhiev/sms/admin-gateway:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/admin-gateway:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/admin-gateway.Dockerfile
@@ -224,7 +224,7 @@ services:
   # Admin Gateway Instance 2
   admin-gateway-2:
     profiles: ["ha"]
-    image: ghcr.io/magomed-gadzhiev/sms/admin-gateway:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/admin-gateway:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/admin-gateway.Dockerfile
@@ -286,7 +286,7 @@ services:
 
   # SMPP Gateway
   smpp-gateway:
-    image: ghcr.io/magomed-gadzhiev/sms/smpp-gateway:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/smpp-gateway:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/smpp-gateway.Dockerfile
@@ -328,7 +328,7 @@ services:
 
   # DLR Delivery Service
   dlr-delivery:
-    image: ghcr.io/magomed-gadzhiev/sms/dlr-delivery:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/dlr-delivery:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/dlr-delivery.Dockerfile
@@ -365,7 +365,7 @@ services:
   # Worker (Kafka consumer → SMPP sender)
   # Pipeline Router (high-throughput pipeline stage: routing)
   pipeline-router:
-    image: ghcr.io/magomed-gadzhiev/sms/pipeline-worker:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/pipeline-worker:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/pipeline-worker.Dockerfile
@@ -400,7 +400,7 @@ services:
 
   # Pipeline Sender (high-throughput pipeline stage: SMPP sending)
   pipeline-sender:
-    image: ghcr.io/magomed-gadzhiev/sms/pipeline-worker:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/pipeline-worker:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/pipeline-worker.Dockerfile
@@ -436,7 +436,7 @@ services:
 
   # Pipeline Status (high-throughput pipeline stage: delivery status processing)
   pipeline-status:
-    image: ghcr.io/magomed-gadzhiev/sms/pipeline-worker:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/pipeline-worker:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/pipeline-worker.Dockerfile
@@ -470,7 +470,7 @@ services:
 
   # Pipeline Persist (high-throughput pipeline stage: bulk DB persistence)
   pipeline-persist:
-    image: ghcr.io/magomed-gadzhiev/sms/pipeline-worker:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/pipeline-worker:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/pipeline-worker.Dockerfile
@@ -499,7 +499,7 @@ services:
 
   # Auth Service
   auth-service:
-    image: ghcr.io/magomed-gadzhiev/sms/auth-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/auth-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -549,7 +549,7 @@ services:
 
   # Messaging Service
   messaging-service:
-    image: ghcr.io/magomed-gadzhiev/sms/messaging-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/messaging-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -601,7 +601,7 @@ services:
   # ВНИМАНИЕ: В текущем коде routing-service использует hardcoded порты 9093 (gRPC) и 2114 (metrics),
   # которые конфликтуют с provider-service. Необходимо обновить код одного из сервисов.
   routing-service:
-    image: ghcr.io/magomed-gadzhiev/sms/routing-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/routing-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -643,7 +643,7 @@ services:
   # который конфликтует с routing-service. Необходимо обновить код provider-service
   # для поддержки переменной окружения GRPC_PORT или использовать другой порт.
   provider-service:
-    image: ghcr.io/magomed-gadzhiev/sms/provider-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/provider-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -682,7 +682,7 @@ services:
   # ВНИМАНИЕ: В текущем коде client-service использует hardcoded порт 2112 для метрик,
   # который конфликтует с auth-service. Необходимо обновить код.
   client-service:
-    image: ghcr.io/magomed-gadzhiev/sms/client-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/client-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -724,7 +724,7 @@ services:
 
   # Analytics Service
   analytics-service:
-    image: ghcr.io/magomed-gadzhiev/sms/analytics-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/analytics-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -760,7 +760,7 @@ services:
 
   # Network Analytics Service
   network-analytics-service:
-    image: ghcr.io/magomed-gadzhiev/sms/network-analytics-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/network-analytics-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -791,7 +791,7 @@ services:
 
   # Billing Service
   billing-service:
-    image: ghcr.io/magomed-gadzhiev/sms/billing-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/billing-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -827,7 +827,7 @@ services:
 
   # Webhook Service
   webhook-service:
-    image: ghcr.io/magomed-gadzhiev/sms/webhook-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/webhook-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -863,7 +863,7 @@ services:
 
   # Template Service
   template-service:
-    image: ghcr.io/magomed-gadzhiev/sms/template-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/template-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -896,7 +896,7 @@ services:
 
   # Contact Service
   contact-service:
-    image: ghcr.io/magomed-gadzhiev/sms/contact-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/contact-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -931,7 +931,7 @@ services:
 
   # Campaign Service
   campaign-service:
-    image: ghcr.io/magomed-gadzhiev/sms/campaign-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/campaign-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -971,7 +971,7 @@ services:
 
   # Tarification Service
   tarification-service:
-    image: ghcr.io/magomed-gadzhiev/sms/tarification-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/tarification-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -1010,7 +1010,7 @@ services:
 
   # Cascade Service
   cascade-service:
-    image: ghcr.io/magomed-gadzhiev/sms/cascade-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/cascade-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -1063,7 +1063,7 @@ services:
 
   # Audit Service
   audit-service:
-    image: ghcr.io/magomed-gadzhiev/sms/audit-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/audit-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/service-base.Dockerfile
@@ -1096,7 +1096,7 @@ services:
 
   # Portal Gateway
   portal-gateway:
-    image: ghcr.io/magomed-gadzhiev/sms/portal-gateway:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/portal-gateway:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/portal-gateway.Dockerfile
@@ -1177,7 +1177,7 @@ services:
 
   # Portal Frontend
   portal-frontend:
-    image: ghcr.io/magomed-gadzhiev/sms/portal-frontend:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/portal-frontend:${SMS_VERSION:-latest}
     build:
       context: ../portal-frontend
       dockerfile: Dockerfile
@@ -1439,7 +1439,7 @@ services:
 
   # Link Service (URL shortening, click tracking, custom domains)
   link-service:
-    image: ghcr.io/magomed-gadzhiev/sms/link-service:${SMS_VERSION:-latest}
+    image: ghcr.io/magomed-gadzhiev/msgswitch/link-service:${SMS_VERSION:-latest}
     build:
       context: ..
       dockerfile: deployments/docker/link-service.Dockerfile
