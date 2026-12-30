@@ -51,13 +51,19 @@ application layer), not poke balances from flow code.
 
 ## Beyond configuration — code seams
 
-- **New provider transport** (e.g. an HTTP SMSC API): implement the sender
-  side behind the provider factory in `internal/smsc/` (`SIMULATOR`
-  system_type shows the seam: the factory returns a stub sender instead of
-  an SMPP one).
-- **New channel** (viber/whatsapp/hlr…): the Channel axis is orthogonal to
-  routes; cascade delivery (`internal/services/cascade`) orchestrates
-  multi-channel strategies.
+- **New provider transport** (e.g. an HTTP aggregator API): ship a
+  **Provider Module** — the submit/DLR seam of the send pipeline
+  (ADR-0005). Today the seam is the provider factory in `internal/smsc/`
+  (`SIMULATOR` system_type shows it: the factory returns a stub sender
+  instead of an SMPP one); the wave plan moves it to a registry selected
+  by the provider's `transport` field.
+- **New channel** (telegram/whatsapp/viber…): ship a **Channel Module**
+  that registers its channel type with the cascade registry — the Channel
+  set is open (ADR-0005); cascade delivery (`internal/services/cascade`)
+  orchestrates multi-channel strategies.
+- **Connect a consumer system** (Zabbix, Bitrix24, Grafana): build an
+  **Integration** on top of the public HTTP API — it consumes the
+  platform and is not a module.
 - **White-labeling the portal**: strings live in
   `portal-frontend/src/i18n/{ru,en}.json` (keep both locales in sync) and
   the public pages under `portal-frontend/src/pages/public/`.

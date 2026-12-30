@@ -69,8 +69,8 @@ A terminal delivery confirmation from the provider about a Message.
 _Avoid_: webhook (that is the client-facing callback), status event
 
 **Channel**:
-The transport carrying a send to the subscriber: `sms`, `max`, `viber`, `hlr`, `flash_call`, `reverse_call`, `messenger`. One orthogonal axis; route types are not channels.
-_Avoid_: route type
+The medium carrying a send to the subscriber — `sms`, `max`, `viber`, `hlr`, `flash_call`, and more: the set is open, Channel Modules register additional types. One orthogonal axis; route types are not channels.
+_Avoid_: route type, transport (that is the Provider-side wire choice)
 
 **Traffic Type**:
 The commercial category of traffic: `transactional`, `marketing`, or `service` (`authorization`/`extensible` are legacy values).
@@ -98,8 +98,12 @@ The domain rule of routing precedence: the Client's own routes first, then its R
 Route preference order: a higher number is preferred. It is never a price rank.
 
 **Provider**:
-An upstream SMSC endpoint the platform submits messages through.
+An upstream endpoint the platform submits messages through — an SMSC or an HTTP-based aggregator.
 _Avoid_: gateway, channel
+
+**Transport**:
+How a Provider is reached on the wire: `smpp`, `http`, or `simulator`. One Transport per Provider; its implementation is a Provider Module.
+_Avoid_: adapter, connector
 
 **Gateway**:
 A customer-facing ingress (HTTP API or SMPP). The egress side to providers is never called a gateway.
@@ -188,3 +192,13 @@ The sequential or parallel set of channel steps, with timeouts, that a Delivery 
 
 **Delivery Attempt**:
 The execution of one strategy step; an attempt over an SMS-family channel spawns a Message.
+
+## Modules & Integrations
+
+**Module**:
+A packaged extension implementing a platform seam behind a stable contract: a Provider Module (submit and DLR over one Transport) or a Channel Module (one Channel's cascade adapter).
+_Avoid_: plugin, connector
+
+**Integration**:
+A packaged adapter connecting the platform's HTTP API or webhooks to a third-party system (Zabbix, Bitrix24, Grafana). An Integration consumes the platform; it is never a Provider or a Channel.
+_Avoid_: provider module, integration module

@@ -1,4 +1,4 @@
-# Rename the project to msgswitch
+# ADR-0004: Rename the project to msgswitch
 
 The repo said "sms", the Go module said `github.com/smpp-server/smpp-server`, and the ubiquitous language already treats SMS as one channel among many (`sms`, `max`, `viber`, `hlr`, `flash_call`, `reverse_call`, `messenger`). We decided to rename the project to **msgswitch**, unifying the three divergent names into one. "Message switch" is the telecom term for store-and-forward switching of messages — exactly what the platform does — and the name stays true as pluggable channel modules provided by third-party developers arrive.
 
