@@ -1,4 +1,4 @@
-.PHONY: gen-proto-docs build-client-gateway version test test-functional test-integration test-e2e demo-seed demo-clean
+.PHONY: gen-proto-docs build-client-gateway version test test-functional test-integration test-e2e demo-seed demo-clean migrate
 
 # Release version stamped into binaries via ldflags (internal/version).
 # Falls back to the short commit hash between tags, with a -dirty suffix.
@@ -22,6 +22,13 @@ TEST_REDIS_URL    ?= redis://:$(REDIS_PASSWORD)@127.0.0.1:6379/0
 
 gen-proto-docs:
 	bash scripts/gen-proto-docs.sh
+
+# Apply pending database migrations against the running compose stack.
+# Preconditions: the stand is up (at least postgres) and deployments/.env
+# exists. Override with COMPOSE_PROJECT / ENV_FILE / DATABASE_URL —
+# see scripts/migrate.sh.
+migrate:
+	bash scripts/migrate.sh up
 
 build-client-gateway:
 	go build -ldflags "$(VERSION_LDFLAGS)" ./cmd/client-gateway/...
@@ -47,15 +54,21 @@ test-integration:
 test-e2e:
 	cd e2e && npm ci && npx playwright test
 
-# Демо-данные на локальном стенде (deployments, контейнер postgres).
-# Полный цикл с пре/пост-условиями: очистка -> demo_seed.sql -> demo_data.sql
-# -> flush Redis. ВНИМАНИЕ: demo_seed перезаписывает пароль portal-admin
-# (см. docs/legacy/ru/test/load/README.md).
+# Демо-данные на локальном стенде. Требует явной цели: SMS_DEMO_TARGET=demo
+# (отдельный disposable-проект sms-demo) или =stand (классический стенд;
+# ВНИМАНИЕ: demo_seed перезаписывает пароль portal-admin —
+# см. docs/legacy/ru/test/load/README.md).
 demo-seed:
 	bash scripts/demo-seed.sh
-	@docker exec redis redis-cli --no-auth-warning \
-		-a "$(REDIS_PASSWORD)" FLUSHDB >/dev/null \
-		&& echo "Redis flushed"
 
 demo-clean:
 	bash scripts/demo-seed.sh --clean
+
+# Одноразовый демо-стенд «оценщика»: отдельный compose-проект sms-demo со
+# своими томами/портами (28080-28083), не трогает основной стенд.
+# Первый запуск: postgres -> миграции -> демо-фикстуры -> весь стек.
+demo-up:
+	bash scripts/demo-up.sh
+
+demo-down:
+	bash scripts/demo-down.sh

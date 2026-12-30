@@ -86,12 +86,9 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Apply migrations (skip Directus + PG15-incompatible)
+      - name: Apply migrations (linear, no skips)
         run: |
           for f in migrations/*.up.sql; do
-            case "$f" in
-              migrations/000007_*|migrations/000103_*|migrations/000107_*) echo "skip $f"; continue;;
-            esac
             echo "apply $f"
             PGPASSWORD=smpp psql -h 127.0.0.1 -U smpp -d smpp_db -v ON_ERROR_STOP=1 -f "$f" >/dev/null || exit 1
           done
@@ -120,17 +117,15 @@ jobs:
           EOF
           docker compose -f deployments/docker-compose.yml up -d --build postgres redis zookeeper kafka
 
-      - name: Apply migrations (skip Directus + PG15-incompatible)
+      - name: Apply migrations (linear, no skips)
         run: |
           for i in $(seq 1 30); do
             PGPASSWORD=ci-functional psql -h 127.0.0.1 -p 5432 -U smpp -d smpp_db -c 'SELECT 1' >/dev/null 2>&1 && break
             sleep 2
           done
           for f in migrations/*.up.sql; do
-            case "$f" in
-              migrations/000007_*|migrations/000103_*|migrations/000107_*) echo "skip $f"; continue;;
-            esac
-            PGPASSWORD=ci-functional psql -h 127.0.0.1 -U smpp -d smpp_db -v ON_ERROR_STOP=1 -f "$f" >/dev/null || exit 1
+            echo "apply $f"
+            PGPASSWORD=ci-functional psql -h 127.0.0.1 -p 5432 -U smpp -d smpp_db -v ON_ERROR_STOP=1 -f "$f" >/dev/null || exit 1
           done
 
       - name: Functional tests (tags=functional)

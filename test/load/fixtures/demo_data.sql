@@ -11,7 +11,9 @@
 -- поэтому идемпотентность через ON CONFLICT здесь невозможна).
 --
 -- Требует выполненных миграций (включая 000091, 000104, 000123) и demo_seed.sql.
--- Объём: см. константы в секции 5 (DEMO_MSG_COUNT) — 75000 сообщений за 30 дней.
+-- Объём: секция 5 читает настройку demo.msg_count (её выставляет
+-- scripts/demo-seed.sh из DEMO_MSG_COUNT); без неё — 75000 сообщений за 30 дней.
+-- Тарифные периоды (секция 0.5) строятся от текущего года, не от 2026.
 -- =============================================================================
 
 BEGIN;
@@ -99,7 +101,8 @@ ON CONFLICT DO NOTHING;
 INSERT INTO tariff_periods (id, tariff_plan_id, start_date, end_date)
 SELECT ('f6' || lpad((4 + row_number() OVER (ORDER BY tp.id))::text, 6, '0')
         || '-00da-0000-0000-' || lpad((4 + row_number() OVER (ORDER BY tp.id))::text, 12, '0'))::uuid,
-       tp.id, '2026-01-01', '2026-12-31'
+       tp.id, date_trunc('year', now())::date,
+              (date_trunc('year', now()) + interval '1 year' - interval '1 day')::date
 FROM tariff_plans tp
 WHERE tp.id::text LIKE 'f5______-00da-0000-0000-%'
   AND NOT EXISTS (SELECT 1 FROM tariff_periods p WHERE p.tariff_plan_id = tp.id)
@@ -325,7 +328,7 @@ base AS (
            LEAST(date_trunc('day', now()) - make_interval(days => n % 30)
                      + make_interval(hours => (n * 7) % 24, mins => n % 60, secs => (n * 13) % 60),
                  now() - interval '5 minutes') AS created_at
-    FROM generate_series(1, 75000) AS n
+    FROM generate_series(1, COALESCE(current_setting('demo.msg_count', true)::int, 75000)) AS n
 )
 INSERT INTO messages (id, message_id, source, destination, text, encoding, data_coding,
                       status, status_message, provider_id, route_id, client_id,
@@ -433,7 +436,8 @@ ON CONFLICT DO NOTHING;
 INSERT INTO tariff_periods (id, tariff_plan_id, start_date, end_date)
 SELECT ('f6' || lpad(row_number() OVER (ORDER BY tp.id)::text, 6, '0')
         || '-00da-0000-0000-' || lpad(row_number() OVER (ORDER BY tp.id)::text, 12, '0'))::uuid,
-       tp.id, '2026-01-01', '2026-12-31'
+       tp.id, date_trunc('year', now())::date,
+              (date_trunc('year', now()) + interval '1 year' - interval '1 day')::date
 FROM tariff_plans tp
 WHERE tp.id::text LIKE 'f5______-00da-0000-0000-%'
 ON CONFLICT DO NOTHING;

@@ -254,8 +254,12 @@ func (r *MetricRepository) GetStatistics(ctx context.Context, filters *domain.St
 		groupByExpr = "DATE_TRUNC('week', created_at)"
 		groupKeyExpr = "TO_CHAR(DATE_TRUNC('week', created_at), 'YYYY-MM-DD')"
 	case "country":
-		groupByExpr = "COALESCE(country, 'unknown')"
-		groupKeyExpr = "COALESCE(country, 'unknown')"
+		// messages carries country_id (000092), not a country column; the
+		// readable name lives in the countries table. Resolve it here so the
+		// dashboard's top-countries groups by name instead of erroring on
+		// the non-existent messages.country column.
+		groupByExpr = "COALESCE((SELECT c.name FROM countries c WHERE c.id = messages.country_id), 'unknown')"
+		groupKeyExpr = "COALESCE((SELECT c.name FROM countries c WHERE c.id = messages.country_id), 'unknown')"
 	default: // "day" or empty
 		groupByExpr = "DATE_TRUNC('day', created_at)"
 		groupKeyExpr = "TO_CHAR(DATE_TRUNC('day', created_at), 'YYYY-MM-DD')"

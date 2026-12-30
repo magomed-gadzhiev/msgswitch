@@ -1,0 +1,89 @@
+# Demo overlay: a disposable evaluation stack run as a SEPARATE compose
+# project so it can never touch a real stand (its own volumes, its own
+# network, its own database). Do NOT apply this file to the deployments
+# project — use scripts/demo-up.sh / `make demo-up`, which run:
+#
+#   docker compose -p sms-demo #     -f deployments/docker-compose.yml -f deployments/docker-compose.demo.yml #     --env-file deployments/.env.demo up -d --wait
+#
+# Host entry points (demo ports, chosen to coexist with a real stand):
+#   http://localhost:28083  portal UI      (admin@demo.local / Admin123!)
+#   http://localhost:28082  portal API     (/portal/v1/...)
+#   http://localhost:28080  client API     (/api/v1/..., X-API-Key)
+#   http://localhost:28081  admin API
+#
+# Requires Docker Compose >= 2.24 (the !reset YAML tag).
+services:
+  client-gateway-1:
+    ports: !reset []
+  client-gateway-2:
+    ports: !reset []
+  admin-gateway-1:
+    ports: !reset []
+  admin-gateway-2:
+    ports: !reset []
+  smpp-gateway:
+    ports: !reset []
+  dlr-delivery:
+    ports: !reset []
+  auth-service:
+    ports: !reset []
+  messaging-service:
+    ports: !reset []
+  routing-service:
+    ports: !reset []
+  provider-service:
+    ports: !reset []
+  client-service:
+    ports: !reset []
+  analytics-service:
+    ports: !reset []
+  network-analytics-service:
+    ports: !reset []
+  billing-service:
+    ports: !reset []
+  webhook-service:
+    ports: !reset []
+  template-service:
+    ports: !reset []
+  contact-service:
+    ports: !reset []
+  campaign-service:
+    ports: !reset []
+  tarification-service:
+    ports: !reset []
+  cascade-service:
+    ports: !reset []
+  audit-service:
+    ports: !reset []
+  portal-gateway:
+    ports: !reset []
+  portal-frontend:
+    ports: !reset []
+  kafka:
+    ports: !reset []
+  pgbouncer:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  prometheus:
+    ports: !reset []
+  loki:
+    ports: !reset []
+  grafana:
+    ports: !reset []
+  directus:
+    ports: !reset []
+  link-service:
+    ports: !reset []
+  # PgBouncer vs SCRAM is handled in the base file: the pgbouncer entrypoint
+  # writes a plain-text password into its userlist (AUTH_TYPE=scram-sha-256),
+  # which works against postgres whether it stores md5 or SCRAM secrets.
+  postgres:
+    ports: !reset []
+
+  haproxy:
+    ports: !override
+      - "28080:8080"
+      - "28081:8081"
+      - "28082:8082"
+      - "28083:8083"

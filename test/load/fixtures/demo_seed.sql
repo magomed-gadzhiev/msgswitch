@@ -114,9 +114,9 @@ ON CONFLICT (username) DO UPDATE SET
 INSERT INTO api_keys (id, user_id, name, key_hash, key_prefix, active)
 VALUES
     ('e0000000-0000-0000-0000-000000000001', 'd0000000-0000-0000-0000-000000000002',
-     'demo-main',    'hash_demo_main_key_001', 'demo-ma', true),
+     'demo-main',    '45dc6a042951769297369364f0f432e196a3bab2298db590bc17ea339533245f', 'demo-ma', true),
     ('e0000000-0000-0000-0000-000000000002', 'd0000000-0000-0000-0000-000000000002',
-     'demo-default', 'hash_test_api_key',      'test-ap', true)
+     'demo-default', '4c806362b613f7496abf284146efd31da90e4b16169fe001841ca17290f427c4', 'test-ap', true)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO api_key_scopes (api_key_id, scope) VALUES
