@@ -316,11 +316,23 @@ func (s *CascadeService) executeNextStep(ctx context.Context, delivery *domain.D
 			Str("channel_type", string(nextStep.ChannelType)).
 			Msg("ошибка отправки через канал")
 		// Не фатально - будет таймаут или следующая попытка
-	} else if result.ProviderRef != "" {
+	} else {
+		if result.ProviderRef != "" {
+			// Платформа вернула id сообщения (например wamid WhatsApp Cloud
+			// API): сохраняем в provider_ref БЕЗ смены статуса — попытка
+			// остаётся pending (семантика FindPendingTimedOut не ломается),
+			// а webhook статусов резолвит попытку по provider_ref.
+			if err := s.attempts.UpdateStatus(ctx, attempt.ID, attempt.Status, result.ProviderRef, "", nil); err != nil {
+				s.logger.Warn().Err(err).
+					Str("attempt_id", attempt.ID.String()).
+					Str("provider_ref", result.ProviderRef).
+					Msg("не удалось сохранить provider ref попытки")
+			}
+		}
 		s.logger.Debug().
 			Str("attempt_id", attempt.ID.String()).
 			Str("provider_ref", result.ProviderRef).
-			Msg("канал вернул provider ref")
+			Msg("канал обработал отправку")
 	}
 
 	s.logger.Info().

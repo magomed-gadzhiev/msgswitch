@@ -24,7 +24,8 @@ type mockSender struct {
 
 func (m *mockSender) Send(ctx context.Context, attempt *channel.Attempt, delivery *channel.Delivery, cfg channel.Config) (channel.SendResult, error) {
 	args := m.Called(ctx, attempt, delivery, cfg)
-	return channel.SendResult{}, args.Error(0)
+	res, _ := args.Get(0).(channel.SendResult)
+	return res, args.Error(1)
 }
 
 // senderRegistration — пара «тип канала → sender» для сборки реестра в тестах.
@@ -257,7 +258,7 @@ func TestStartCascade_HappyPath(t *testing.T) {
 		mock.MatchedBy(func(c channel.Config) bool {
 			return c.ChannelID == channelID.String() && c.ChannelType == "sms"
 		}),
-	).Return(nil)
+	).Return(channel.SendResult{}, nil)
 
 	registry := newSenderRegistry(t, senderRegistration{name: "sms", sender: smsSender})
 
@@ -618,7 +619,7 @@ func TestStartCascade_NewChannelTypeRegisteredWithoutEnumChange(t *testing.T) {
 			token, ok := c.String("bot_token")
 			return ok && token == "secret"
 		}),
-	).Return(nil)
+	).Return(channel.SendResult{}, nil)
 
 	registry := newSenderRegistry(t, senderRegistration{name: "telegram", sender: tgSender})
 	svc := newTestService(deliveries, attempts, strategies, channels, producer, registry)
@@ -704,4 +705,150 @@ func TestStartCascade_UnregisteredChannelTypeRejected(t *testing.T) {
 
 	deliveries.AssertExpectations(t)
 	attempts.AssertExpectations(t)
+}
+
+// После успешного Send, вернувшего provider ref (например wamid WhatsApp
+// Cloud API), диспетчер сохраняет его в attempts.provider_ref БЕЗ смены
+// статуса: попытка остаётся pending (семантика FindPendingTimedOut не
+// ломается), а webhook статусов резолвит попытку по provider_ref.
+func TestStartCascade_PersistsProviderRefAfterSend(t *testing.T) {
+	ctx := context.Background()
+
+	deliveryID := uuid.New()
+	strategyID := uuid.New()
+	channelID := uuid.New()
+
+	strategy := &domain.DeliveryStrategy{
+		ID:     strategyID,
+		Name:   "whatsapp-step",
+		Mode:   domain.ModeSequential,
+		Active: true,
+		Steps: []domain.StrategyStep{
+			{
+				ID:          uuid.New(),
+				StrategyID:  strategyID,
+				ChannelID:   channelID,
+				ChannelType: domain.ChannelType("whatsapp"),
+				ChannelName: "whatsapp",
+				StepOrder:   1,
+				TimeoutS:    30,
+			},
+		},
+	}
+
+	channelCfg := &domain.ChannelConfig{
+		ID:          channelID,
+		ChannelType: domain.ChannelType("whatsapp"),
+		Name:        "whatsapp",
+		Active:      true,
+		Config:      map[string]interface{}{},
+	}
+
+	delivery := &domain.Delivery{
+		ID:         deliveryID,
+		StrategyID: strategyID,
+		Recipient:  "79001234567",
+		Status:     domain.DeliveryPending,
+		Currency:   "RUB",
+	}
+
+	deliveries := &mocks.MockDeliveryRepository{}
+	attempts := &mocks.MockAttemptRepository{}
+	strategies := &mocks.MockStrategyRepository{}
+	channels := &mocks.MockChannelRepository{}
+	producer := &mocks.MockCascadeProducer{}
+
+	deliveries.On("Get", ctx, deliveryID).Return(delivery, nil)
+	deliveries.On("UpdateStatusCAS", ctx, deliveryID, domain.DeliveryPending, domain.DeliveryInProgress, "").Return(nil)
+	strategies.On("Get", ctx, strategyID).Return(strategy, nil)
+	channels.On("Get", ctx, channelID).Return(channelCfg, nil)
+	attempts.On("Create", ctx, mock.AnythingOfType("*domain.DeliveryAttempt")).Return(nil)
+	deliveries.On("UpdateStep", ctx, deliveryID, 1).Return(nil)
+
+	waSender := &mockSender{}
+	waSender.On("Send", mock.Anything, mock.Anything, mock.Anything, mock.Anything).
+		Return(channel.SendResult{ProviderRef: "wamid.TEST123"}, nil)
+
+	// Статус НЕ меняется (pending), provider_ref — сохраняется
+	attempts.On("UpdateStatus", ctx, mock.Anything, domain.AttemptPending, "wamid.TEST123", "", (*time.Time)(nil)).Return(nil)
+
+	registry := newSenderRegistry(t, senderRegistration{name: "whatsapp", sender: waSender})
+	svc := newTestService(deliveries, attempts, strategies, channels, producer, registry)
+
+	evt := cascadekafka.CascadeStartEvent{DeliveryID: deliveryID.String()}
+	err := svc.StartCascade(ctx, evt)
+
+	require.NoError(t, err)
+	waSender.AssertExpectations(t)
+	attempts.AssertExpectations(t)
+}
+
+// Пустой provider ref не приводит к записи (sms/flash_call/max_messenger
+// не возвращают ref синхронно — поведение прежнее).
+func TestStartCascade_EmptyProviderRefNotPersisted(t *testing.T) {
+	ctx := context.Background()
+
+	deliveryID := uuid.New()
+	strategyID := uuid.New()
+	channelID := uuid.New()
+
+	strategy := &domain.DeliveryStrategy{
+		ID:     strategyID,
+		Name:   "sms-step",
+		Mode:   domain.ModeSequential,
+		Active: true,
+		Steps: []domain.StrategyStep{
+			{
+				ID:          uuid.New(),
+				StrategyID:  strategyID,
+				ChannelID:   channelID,
+				ChannelType: domain.ChannelSMS,
+				ChannelName: "sms",
+				StepOrder:   1,
+				TimeoutS:    30,
+			},
+		},
+	}
+
+	channelCfg := &domain.ChannelConfig{
+		ID:          channelID,
+		ChannelType: domain.ChannelSMS,
+		Name:        "sms",
+		Active:      true,
+		Config:      map[string]interface{}{},
+	}
+
+	delivery := &domain.Delivery{
+		ID:         deliveryID,
+		StrategyID: strategyID,
+		Recipient:  "79001234567",
+		Status:     domain.DeliveryPending,
+		Currency:   "RUB",
+	}
+
+	deliveries := &mocks.MockDeliveryRepository{}
+	attempts := &mocks.MockAttemptRepository{}
+	strategies := &mocks.MockStrategyRepository{}
+	channels := &mocks.MockChannelRepository{}
+	producer := &mocks.MockCascadeProducer{}
+
+	deliveries.On("Get", ctx, deliveryID).Return(delivery, nil)
+	deliveries.On("UpdateStatusCAS", ctx, deliveryID, domain.DeliveryPending, domain.DeliveryInProgress, "").Return(nil)
+	strategies.On("Get", ctx, strategyID).Return(strategy, nil)
+	channels.On("Get", ctx, channelID).Return(channelCfg, nil)
+	attempts.On("Create", ctx, mock.AnythingOfType("*domain.DeliveryAttempt")).Return(nil)
+	deliveries.On("UpdateStep", ctx, deliveryID, 1).Return(nil)
+
+	smsSender := &mockSender{}
+	smsSender.On("Send", mock.Anything, mock.Anything, mock.Anything, mock.Anything).
+		Return(channel.SendResult{}, nil)
+
+	registry := newSenderRegistry(t, senderRegistration{name: "sms", sender: smsSender})
+	svc := newTestService(deliveries, attempts, strategies, channels, producer, registry)
+
+	evt := cascadekafka.CascadeStartEvent{DeliveryID: deliveryID.String()}
+	err := svc.StartCascade(ctx, evt)
+
+	require.NoError(t, err)
+	attempts.AssertNotCalled(t, "UpdateStatus", mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything)
 }
