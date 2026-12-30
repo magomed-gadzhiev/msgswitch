@@ -40,7 +40,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-white mb-3">{t('footer.support')}</h4>
             <ul className="space-y-2">
               <li><a href="https://t.me/sms_support" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.telegram')}</a></li>
-              <li><a href="mailto:support@smsplatform.com" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.email')}</a></li>
+              <li><a href="https://github.com/magomed-gadzhiev/msgswitch/discussions" className="text-sm text-gray-400 hover:text-white transition-colors">{t('footer.email')}</a></li>
             </ul>
           </div>
         </div>

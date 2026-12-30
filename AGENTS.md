@@ -4,7 +4,7 @@
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues (github.com/magomed-gadzhiev/sms) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues are tracked in GitHub Issues (github.com/magomed-gadzhiev/msgswitch) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

@@ -30,7 +30,7 @@ export function ContactPage() {
             <h2 className="text-xl font-bold text-gray-900">{t('contact.directTitle')}</h2>
 
             <a
-              href="mailto:support@smsplatform.com"
+              href="https://github.com/magomed-gadzhiev/msgswitch/discussions"
               className="flex items-center gap-4 rounded-xl border border-gray-200 p-5 transition hover:border-indigo-300 hover:shadow-sm"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500">
