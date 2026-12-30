@@ -11,9 +11,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/services/tarification/application"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // quotaResponse is the wire-format DTO for aggregator quotas. Field names match

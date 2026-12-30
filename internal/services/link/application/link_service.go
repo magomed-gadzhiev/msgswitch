@@ -9,7 +9,7 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/services/link/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/domain"
 )
 
 type LinkService struct {

@@ -7,7 +7,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // RouteSetMaterializer материализует route-set агрегатора в client_routes суб-аккаунта.

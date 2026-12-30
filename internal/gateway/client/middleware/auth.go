@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	"github.com/smpp-server/smpp-server/internal/shared/response"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/response"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 type contextKey string

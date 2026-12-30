@@ -5,7 +5,7 @@ import (
 
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"github.com/smpp-server/smpp-server/internal/shared/response"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/response"
 )
 
 // convertMapToStruct converts a map[string]interface{} to a *structpb.Struct

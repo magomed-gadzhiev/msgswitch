@@ -7,8 +7,8 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/api/proto/providerv1"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/providerv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // ProviderHandlers обрабатывает HTTP запросы для управления провайдерами

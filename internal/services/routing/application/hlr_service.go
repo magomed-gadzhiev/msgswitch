@@ -11,8 +11,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
-	"github.com/smpp-server/smpp-server/internal/services/routing/infrastructure"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/infrastructure"
 )
 
 // E.164 format validation

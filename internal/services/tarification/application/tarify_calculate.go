@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // RejectionCode — устойчивый к wording enum для маппинга approved=false в

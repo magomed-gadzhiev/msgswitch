@@ -12,10 +12,10 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	companyv1 "github.com/smpp-server/smpp-server/api/proto/companyv1"
-	"github.com/smpp-server/smpp-server/internal/services/company/application"
-	"github.com/smpp-server/smpp-server/internal/services/company/domain"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	companyv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/companyv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/company/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/company/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 type Server struct {

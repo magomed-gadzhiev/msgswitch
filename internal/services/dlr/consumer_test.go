@@ -7,8 +7,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/gateway/smpp/server"
-	"github.com/smpp-server/smpp-server/internal/pipeline"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/smpp/server"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

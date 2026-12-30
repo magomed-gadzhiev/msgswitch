@@ -7,8 +7,8 @@ import (
 
 	"github.com/gorilla/mux"
 
-	cascadev1 "github.com/smpp-server/smpp-server/api/proto/cascadev1"
-	"github.com/smpp-server/smpp-server/internal/gateway/client/middleware"
+	cascadev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/cascadev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/middleware"
 )
 
 // CascadeHandlers содержит handlers для каскадной доставки

@@ -9,9 +9,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	networkanalyticsv1 "github.com/smpp-server/smpp-server/api/proto/networkanalyticsv1"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/application"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
+	networkanalyticsv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/networkanalyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 )
 
 // Server implements the NetworkAnalyticsServiceServer gRPC interface.

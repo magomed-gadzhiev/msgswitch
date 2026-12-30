@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/domain"
 )
 
 // StatsRepository handles stats snapshots and analytics queries.

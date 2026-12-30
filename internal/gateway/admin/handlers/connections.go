@@ -12,9 +12,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/redis/go-redis/v9"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/api/proto/providerv1"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/providerv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // ConnectionsHandlers manages SMPP connections (runtime view).

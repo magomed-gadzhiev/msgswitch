@@ -20,10 +20,10 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/messagingv1"
-	sendernamev1 "github.com/smpp-server/smpp-server/api/proto/sendernamev1"
-	templatev1 "github.com/smpp-server/smpp-server/api/proto/templatev1"
-	"github.com/smpp-server/smpp-server/internal/gateway/client/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/messagingv1"
+	sendernamev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/sendernamev1"
+	templatev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/templatev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/middleware"
 )
 
 // --- Mock MessagingServiceClient ---

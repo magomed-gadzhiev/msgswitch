@@ -16,15 +16,15 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	smppv1 "github.com/smpp-server/smpp-server/api/proto/smppv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	smppserver "github.com/smpp-server/smpp-server/internal/gateway/smpp/server"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/pipeline"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	dlr "github.com/smpp-server/smpp-server/internal/services/dlr"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/cache"
+	smppv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/smppv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	smppserver "github.com/magomed-gadzhiev/msgswitch/internal/gateway/smpp/server"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	dlr "github.com/magomed-gadzhiev/msgswitch/internal/services/dlr"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/cache"
 )
 
 func main() {

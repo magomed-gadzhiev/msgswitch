@@ -11,7 +11,7 @@ import (
 	"github.com/jmoiron/sqlx"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 )
 
 // BillingService предоставляет бизнес-логику для биллинга

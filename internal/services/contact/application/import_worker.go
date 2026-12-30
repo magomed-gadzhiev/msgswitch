@@ -12,8 +12,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/xuri/excelize/v2"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
-	"github.com/smpp-server/smpp-server/internal/services/contact/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/infrastructure/repository"
 )
 
 // getRowsFromFile читает все строки из CSV или XLSX файла.

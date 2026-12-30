@@ -11,9 +11,9 @@ import (
 	"github.com/jmoiron/sqlx"
 	"github.com/rs/zerolog"
 
-	"github.com/smpp-server/smpp-server/internal/services/campaign/domain"
-	campaignrepo "github.com/smpp-server/smpp-server/internal/services/campaign/infrastructure/repository"
-	smstpl "github.com/smpp-server/smpp-server/internal/shared/template"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/domain"
+	campaignrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/infrastructure/repository"
+	smstpl "github.com/magomed-gadzhiev/msgswitch/internal/shared/template"
 )
 
 // kafkaOutgoingMsg — формат сообщения для топика sms.outgoing (совпадает с queue.KafkaMessage).

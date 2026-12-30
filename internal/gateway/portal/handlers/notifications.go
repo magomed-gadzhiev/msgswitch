@@ -11,8 +11,8 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promauto"
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 var notificationsCreatedTotal = promauto.NewCounter(prometheus.CounterOpts{

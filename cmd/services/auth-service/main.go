@@ -13,22 +13,22 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
 	"github.com/redis/go-redis/v9"
 	"google.golang.org/grpc/credentials/insecure"
 
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	"github.com/smpp-server/smpp-server/api/proto/clientv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/services/auth/application"
-	authgrpc "github.com/smpp-server/smpp-server/internal/services/auth/grpc"
-	authinfra "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure"
-	authrepo "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/application"
+	authgrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/grpc"
+	authinfra "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure"
+	authrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 func main() {

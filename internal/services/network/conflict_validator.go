@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // ConflictValidator проверяет провайдер-инвариант (spec §6.1):

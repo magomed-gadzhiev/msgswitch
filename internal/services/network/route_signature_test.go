@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 func TestRouteSignature_StableForReorderedConditions(t *testing.T) {

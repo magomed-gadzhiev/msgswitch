@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/pipeline"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
 )
 
 // ---------------------------------------------------------------------------

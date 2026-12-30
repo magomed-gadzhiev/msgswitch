@@ -12,8 +12,8 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/application"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/infrastructure/repository"
 )
 
 // TestAggregationWorker_BackfillJoinsTarificationLog verifies that the raw

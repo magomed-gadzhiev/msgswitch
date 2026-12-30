@@ -12,9 +12,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	webhookv1 "github.com/smpp-server/smpp-server/api/proto/webhookv1"
-	"github.com/smpp-server/smpp-server/internal/services/webhook/application"
-	"github.com/smpp-server/smpp-server/internal/services/webhook/domain"
+	webhookv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/webhookv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/domain"
 )
 
 type Server struct {

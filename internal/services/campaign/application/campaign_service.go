@@ -9,9 +9,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/domain"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/infrastructure/repository"
-	smstpl "github.com/smpp-server/smpp-server/internal/shared/template"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/infrastructure/repository"
+	smstpl "github.com/magomed-gadzhiev/msgswitch/internal/shared/template"
 )
 
 // CampaignService implements the business logic for the campaign management domain.

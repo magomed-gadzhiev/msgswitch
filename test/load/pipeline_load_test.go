@@ -12,7 +12,7 @@ import (
 
 	"github.com/IBM/sarama"
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
 )
 
 // TestHighThroughputPipeline публикует 100K сообщений в Kafka (sms.outgoing)

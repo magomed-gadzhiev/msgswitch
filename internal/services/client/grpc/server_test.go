@@ -12,10 +12,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/smpp-server/smpp-server/api/proto/clientv1"
-	"github.com/smpp-server/smpp-server/internal/services/client/application"
-	"github.com/smpp-server/smpp-server/internal/services/client/domain"
-	clientrepo "github.com/smpp-server/smpp-server/internal/services/client/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/domain"
+	clientrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/client/infrastructure/repository"
 )
 
 // --- Mocks ---

@@ -48,7 +48,7 @@ done
 
 if [ $status -ne 0 ]; then
   echo "" >&2
-  echo "Use github.com/smpp-server/smpp-server/internal/shared/messagestatus" >&2
+  echo "Use github.com/magomed-gadzhiev/msgswitch/internal/shared/messagestatus" >&2
   echo "(or the shared.MessageStatus* aliases) instead of raw status strings." >&2
 fi
 exit $status

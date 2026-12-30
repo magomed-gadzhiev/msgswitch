@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/messaging/domain"
-	"github.com/smpp-server/smpp-server/internal/services/messaging/mocks"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // newTestScheduler создает Scheduler с чистыми моками для каждого теста

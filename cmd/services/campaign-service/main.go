@@ -18,18 +18,18 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
-	campaignv1 "github.com/smpp-server/smpp-server/api/proto/campaignv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/pipeline"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/application"
-	campaigngrpc "github.com/smpp-server/smpp-server/internal/services/campaign/grpc"
-	campaignrepo "github.com/smpp-server/smpp-server/internal/services/campaign/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	campaignv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/application"
+	campaigngrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/grpc"
+	campaignrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 func main() {

@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/analytics/domain"
-	"github.com/smpp-server/smpp-server/internal/services/analytics/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/analytics/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/analytics/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"

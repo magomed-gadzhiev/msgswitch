@@ -3,7 +3,7 @@ package mocks
 import (
 	"context"
 
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
 	"github.com/stretchr/testify/mock"
 )
 

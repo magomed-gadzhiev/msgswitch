@@ -13,11 +13,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/smpp-server/smpp-server/api/proto/messagingv1"
-	"github.com/smpp-server/smpp-server/internal/services/messaging/application"
-	"github.com/smpp-server/smpp-server/internal/services/messaging/domain"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/messagingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // --- Mocks ---

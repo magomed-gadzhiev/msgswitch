@@ -9,7 +9,7 @@ import (
 
 	"github.com/jmoiron/sqlx"
 
-	"github.com/smpp-server/smpp-server/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
 )
 
 // BaseRepository содержит общую логику для всех репозиториев

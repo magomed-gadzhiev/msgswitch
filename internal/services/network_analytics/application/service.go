@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 )
 
 // NetworkAnalyticsService is the application-level service for network analytics.

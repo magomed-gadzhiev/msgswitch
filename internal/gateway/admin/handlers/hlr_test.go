@@ -18,7 +18,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/routingv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1"
 )
 
 // --- Mock RoutingServiceClient for HLR ---

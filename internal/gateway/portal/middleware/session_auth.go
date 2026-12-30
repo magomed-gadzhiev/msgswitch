@@ -8,8 +8,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/shared/response"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/response"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // AdminRoleMiddleware запрещает доступ всем, кроме пользователей с ролью admin или superadmin

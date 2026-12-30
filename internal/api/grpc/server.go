@@ -11,12 +11,12 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/smsv1"
-	"github.com/smpp-server/smpp-server/internal/api/middleware"
-	"github.com/smpp-server/smpp-server/internal/pipeline/trace"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/smsv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/api/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline/trace"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // Server реализует gRPC сервис для SMS

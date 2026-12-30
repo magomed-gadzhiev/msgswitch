@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 type MarginReportRepo struct {

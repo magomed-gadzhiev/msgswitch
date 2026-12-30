@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package analytics.v1;
 
-option go_package = "github.com/smpp-server/smpp-server/api/proto/analyticsv1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/analyticsv1";
 
 import "google/protobuf/timestamp.proto";
 

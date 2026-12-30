@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/provider/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/provider/domain"
 )
 
 // ClientProviderService управляет SMPP-провайдерами, принадлежащими клиентам

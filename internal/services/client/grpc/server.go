@@ -11,9 +11,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/clientv1"
-	"github.com/smpp-server/smpp-server/internal/services/client/application"
-	"github.com/smpp-server/smpp-server/internal/services/client/domain"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/domain"
 )
 
 // Server реализует gRPC сервис для управления клиентами

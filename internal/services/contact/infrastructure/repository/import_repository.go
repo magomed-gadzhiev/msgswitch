@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
 )
 
 // ImportRepository handles CRUD for contact_imports.

@@ -5,11 +5,11 @@ import (
 
 	"github.com/google/uuid"
 
-	analyticsdomain "github.com/smpp-server/smpp-server/internal/services/analytics/domain"
-	authdomain "github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	billingdomain "github.com/smpp-server/smpp-server/internal/services/billing/domain"
-	routingdomain "github.com/smpp-server/smpp-server/internal/services/routing/domain"
-	tarifdomain "github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	analyticsdomain "github.com/magomed-gadzhiev/msgswitch/internal/services/analytics/domain"
+	authdomain "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	billingdomain "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
+	routingdomain "github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
+	tarifdomain "github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // NewTestUser returns a valid User with predictable defaults.

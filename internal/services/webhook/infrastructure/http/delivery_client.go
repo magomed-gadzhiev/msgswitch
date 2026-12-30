@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/webhook/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/domain"
 )
 
 type DeliveryClient struct {

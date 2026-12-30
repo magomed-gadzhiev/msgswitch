@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package audit.v1;
 
-option go_package = "github.com/smpp-server/smpp-server/api/proto/auditv1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/auditv1";
 
 import "google/protobuf/timestamp.proto";
 

@@ -7,8 +7,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
 
-	cascadev1 "github.com/smpp-server/smpp-server/api/proto/cascadev1"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	cascadev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/cascadev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // CascadeStrategyHandlers обрабатывает admin-запросы для управления стратегиями и OCS

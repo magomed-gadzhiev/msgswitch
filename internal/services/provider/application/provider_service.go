@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/provider/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/provider/domain"
 )
 
 // ProviderService предоставляет бизнес-логику для работы с провайдерами

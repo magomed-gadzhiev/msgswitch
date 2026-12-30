@@ -3,7 +3,7 @@
 # Release version stamped into binaries via ldflags (internal/version).
 # Falls back to the short commit hash between tags, with a -dirty suffix.
 VERSION ?= $(shell git describe --tags --always --dirty)
-VERSION_LDFLAGS := -X github.com/smpp-server/smpp-server/internal/version.Version=$(VERSION)
+VERSION_LDFLAGS := -X github.com/magomed-gadzhiev/msgswitch/internal/version.Version=$(VERSION)
 
 # ─── Test-launch seam (architecture review, candidate 5) ────────────────────
 # The make targets own provisioning: build tags, env, and the host ports of

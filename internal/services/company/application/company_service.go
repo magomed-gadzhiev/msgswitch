@@ -7,8 +7,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/company/domain"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/company/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // CompanyService реализует бизнес-логику работы с компаниями

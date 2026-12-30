@@ -6,9 +6,9 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/messaging/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/domain"
 
-	"github.com/smpp-server/smpp-server/internal/shared/messagestatus"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/messagestatus"
 )
 
 // Scheduler polls for scheduled messages and dispatches them to Kafka

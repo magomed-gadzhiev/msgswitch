@@ -8,9 +8,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	"github.com/smpp-server/smpp-server/internal/shared/response"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/response"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // AuthMethodKey помечает контекст методом аутентификации ("session" | "api_key").

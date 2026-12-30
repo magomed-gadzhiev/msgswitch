@@ -8,19 +8,19 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
-	"github.com/smpp-server/smpp-server/api/proto/analyticsv1"
-	"github.com/smpp-server/smpp-server/api/proto/auditv1"
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	"github.com/smpp-server/smpp-server/api/proto/billingv1"
-	"github.com/smpp-server/smpp-server/api/proto/clientv1"
-	"github.com/smpp-server/smpp-server/api/proto/providerv1"
-	"github.com/smpp-server/smpp-server/api/proto/routingv1"
-	sendernamev1 "github.com/smpp-server/smpp-server/api/proto/sendernamev1"
-	"github.com/smpp-server/smpp-server/api/proto/tarificationv1"
-	templatev1 "github.com/smpp-server/smpp-server/api/proto/templatev1"
-	webhookv1 "github.com/smpp-server/smpp-server/api/proto/webhookv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/analyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/auditv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/providerv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1"
+	sendernamev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/sendernamev1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1"
+	templatev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/templatev1"
+	webhookv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/webhookv1"
 )
 
 // ServiceClients содержит gRPC клиенты для всех сервисов

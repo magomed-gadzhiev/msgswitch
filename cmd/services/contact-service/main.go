@@ -14,17 +14,17 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
-	contactv1 "github.com/smpp-server/smpp-server/api/proto/contactv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/services/contact/application"
-	contactgrpc "github.com/smpp-server/smpp-server/internal/services/contact/grpc"
-	contactrepo "github.com/smpp-server/smpp-server/internal/services/contact/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	contactv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/contactv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/application"
+	contactgrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/contact/grpc"
+	contactrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/contact/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 func main() {

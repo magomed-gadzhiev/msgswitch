@@ -3,7 +3,7 @@ package application
 import (
 	"context"
 
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // BillingStrategy defines the interface for tarification strategies

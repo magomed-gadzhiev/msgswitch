@@ -14,8 +14,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/client/domain"
-	clientrepo "github.com/smpp-server/smpp-server/internal/services/client/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/domain"
+	clientrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/client/infrastructure/repository"
 )
 
 var (

@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/tarification/application"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/mocks"
 )
 
 func TestSenderService(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/services/audit/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/audit/domain"
 )
 
 // AuditRepository implements domain.AuditLogRepository using database/sql.

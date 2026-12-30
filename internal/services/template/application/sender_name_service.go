@@ -9,7 +9,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promauto"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/template/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/template/domain"
 )
 
 var (

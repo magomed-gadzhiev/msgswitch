@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package smpp.v1;
 
-option go_package = "github.com/smpp-server/smpp-server/api/proto/smppv1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/smppv1";
 
 // SMPPGateway provides internal gRPC methods for SMPP gateway operations
 service SMPPGateway {

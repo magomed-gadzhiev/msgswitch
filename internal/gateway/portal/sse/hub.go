@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog"
 
-	"github.com/smpp-server/smpp-server/internal/pipeline"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
 )
 
 // Event represents a real-time status update sent to SSE clients.

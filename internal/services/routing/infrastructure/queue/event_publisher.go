@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
 )
 
 // EventPublisher реализует domain.EventPublisher

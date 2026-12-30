@@ -7,7 +7,7 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
 )
 
 // DataPurgerConfig holds configuration for the DataPurger.

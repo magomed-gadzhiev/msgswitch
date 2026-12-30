@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/storage"
-	"github.com/smpp-server/smpp-server/internal/storage/storagetest"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage/storagetest"
 )
 
 // TestSRAOrphanCleanup_BothNull_DeletesRow — после установки обоих set_id в NULL

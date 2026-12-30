@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package client.v1;
 
-option go_package = "github.com/smpp-server/smpp-server/api/proto/clientv1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1";
 
 import "google/protobuf/timestamp.proto";
 

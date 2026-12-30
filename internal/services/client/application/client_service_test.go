@@ -7,13 +7,13 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/client/domain"
-	"github.com/smpp-server/smpp-server/internal/services/client/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/client/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	clientrepo "github.com/smpp-server/smpp-server/internal/services/client/infrastructure/repository"
+	clientrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/client/infrastructure/repository"
 )
 
 func TestClientService(t *testing.T) {

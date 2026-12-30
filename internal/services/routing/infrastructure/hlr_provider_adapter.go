@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
 )
 
 // HLRProviderAdapterFactory creates HLR provider adapters based on adapter type

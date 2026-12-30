@@ -19,17 +19,17 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/reflection"
 
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	cascadeapp "github.com/smpp-server/smpp-server/internal/services/cascade/application"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/channels/flashcall"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/channels/maxmessenger"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/channels/sms"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
-	cascadegrpc "github.com/smpp-server/smpp-server/internal/services/cascade/grpc"
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
-	cascadepg "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/postgres"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	cascadeapp "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/flashcall"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/maxmessenger"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/sms"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	cascadegrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/grpc"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
+	cascadepg "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/postgres"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 func main() {

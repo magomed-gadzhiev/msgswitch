@@ -12,8 +12,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
-	"github.com/smpp-server/smpp-server/internal/services/routing/infrastructure"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/infrastructure"
 )
 
 // MatchContext holds all fields used to match a request against routes.

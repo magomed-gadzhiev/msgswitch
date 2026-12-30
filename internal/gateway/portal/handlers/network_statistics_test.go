@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
 )
 
 // TestResolvePartnerID_Existing checks that resolvePartnerID returns the

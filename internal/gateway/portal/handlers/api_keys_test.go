@@ -17,8 +17,8 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/authv1"
-	portalMiddleware "github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/authv1"
+	portalMiddleware "github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
 )
 
 // contextWithUserID creates a context with user ID set (portal middleware style).

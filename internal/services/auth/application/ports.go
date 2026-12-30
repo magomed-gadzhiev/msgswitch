@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
 )
 
 // UserRepository интерфейс для работы с пользователями

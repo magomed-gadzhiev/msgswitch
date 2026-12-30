@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 )
 
 // PricingRuleRepository реализует domain.PricingRuleRepository

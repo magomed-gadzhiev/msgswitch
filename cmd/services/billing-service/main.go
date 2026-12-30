@@ -14,20 +14,20 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	grpcapi "github.com/smpp-server/smpp-server/internal/api/grpc"
+	grpcapi "github.com/magomed-gadzhiev/msgswitch/internal/api/grpc"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/services/billing/application"
-	billinggrpc "github.com/smpp-server/smpp-server/internal/services/billing/grpc"
-	billingrepo "github.com/smpp-server/smpp-server/internal/services/billing/infrastructure/repository"
-	billingqueue "github.com/smpp-server/smpp-server/internal/services/billing/infrastructure/queue"
-	tarrepo "github.com/smpp-server/smpp-server/internal/services/tarification/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/application"
+	billinggrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/grpc"
+	billingrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/infrastructure/repository"
+	billingqueue "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/infrastructure/queue"
+	tarrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 func main() {

@@ -6,10 +6,10 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/application"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // quotaSummary mirrors the snake_case wire format consumed by the aggregator

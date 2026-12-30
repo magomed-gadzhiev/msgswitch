@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	"github.com/smpp-server/smpp-server/internal/gateway/admin/handlers"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/admin/handlers"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
 )
 
 // SetupRouter настраивает HTTP роутер для Admin Gateway

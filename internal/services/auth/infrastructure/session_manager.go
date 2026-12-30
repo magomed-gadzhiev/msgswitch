@@ -12,7 +12,7 @@ import (
 	"github.com/jmoiron/sqlx"
 	"github.com/redis/go-redis/v9"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
 )
 
 var (

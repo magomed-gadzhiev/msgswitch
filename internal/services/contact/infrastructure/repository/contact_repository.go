@@ -11,7 +11,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
 )
 
 // ContactRepository handles CRUD for contacts, batch upsert, tags, and segmentation.

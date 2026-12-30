@@ -1,4 +1,4 @@
-module github.com/smpp-server/smpp-server
+module github.com/magomed-gadzhiev/msgswitch
 
 go 1.25.0
 

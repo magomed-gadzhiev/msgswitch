@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
 )
 
 // userIDFromCtx — общий хелпер для AuditEvent.UserID. Возвращает nil для

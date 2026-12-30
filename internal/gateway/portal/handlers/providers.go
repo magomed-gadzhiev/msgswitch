@@ -7,9 +7,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/mux"
 
-	cpv1 "github.com/smpp-server/smpp-server/api/proto/clientproviderv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	cpv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/clientproviderv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // ProviderHandlers содержит HTTP обработчики для провайдеров

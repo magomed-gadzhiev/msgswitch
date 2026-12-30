@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
 )
 
 // Manager управляет двухуровневым backpressure:

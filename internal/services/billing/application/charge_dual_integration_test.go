@@ -32,13 +32,13 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/billing/application"
-	billingRepo "github.com/smpp-server/smpp-server/internal/services/billing/infrastructure/repository"
-	tarDomain "github.com/smpp-server/smpp-server/internal/services/tarification/domain"
-	tarRepo "github.com/smpp-server/smpp-server/internal/services/tarification/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/testutil"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/billing/application"
+	billingRepo "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/infrastructure/repository"
+	tarDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
+	tarRepo "github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/testutil"
 
-	billingDomain "github.com/smpp-server/smpp-server/internal/services/billing/domain"
+	billingDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
 )
 
 // testEnv — набор ресурсов, общий на весь test-file.

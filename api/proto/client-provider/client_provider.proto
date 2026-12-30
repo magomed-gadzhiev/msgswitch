@@ -4,7 +4,7 @@ package clientprovider.v1;
 
 import "google/protobuf/empty.proto";
 
-option go_package = "github.com/smpp-server/smpp-server/api/proto/clientproviderv1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/clientproviderv1";
 
 // RoutingRule defines a single routing pattern with priority.
 message RoutingRule {

@@ -11,9 +11,9 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	contactv1 "github.com/smpp-server/smpp-server/api/proto/contactv1"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
-	"github.com/smpp-server/smpp-server/internal/services/contact/mocks"
+	contactv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/contactv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/mocks"
 )
 
 // helpers
