@@ -51,7 +51,14 @@ else
 fi
 
 echo "==> starting the demo stack (this can take a few minutes on first run)"
-${COMPOSE[@]} up -d --wait --wait-timeout 900
+# По умолчанию — быстрый путь: готовые образы с GHCR. SMS_DEMO_BUILD=1 собирает
+# из исходников (CI quickstart): иначе compose при смене схемы в PR тянет старый
+# release-образ против новой схемы БД, и стек ломается на смешении версий.
+if [ "${SMS_DEMO_BUILD:-0}" = "1" ]; then
+  ${COMPOSE[@]} up -d --build --wait --wait-timeout 900
+else
+  ${COMPOSE[@]} up -d --wait --wait-timeout 900
+fi
 
 cat <<'EOF'
 

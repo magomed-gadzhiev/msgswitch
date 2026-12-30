@@ -37,6 +37,8 @@ jobs:
           echo "DEMO_MSG_COUNT=2000" >> deployments/.env.demo
 
       - name: Bring the demo stack up (build from source)
+        env:
+          SMS_DEMO_BUILD: "1"
         run: bash scripts/demo-up.sh
 
       - name: Portal UI answers
