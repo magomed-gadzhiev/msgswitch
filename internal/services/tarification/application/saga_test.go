@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
 )
 
 // mockBillingClient реализует billingv1.BillingServiceClient для тестов

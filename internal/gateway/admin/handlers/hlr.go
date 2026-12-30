@@ -7,8 +7,8 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/rs/zerolog/log"
 
-	routingv1 "github.com/smpp-server/smpp-server/api/proto/routingv1"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	routingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // HLRHandlers обрабатывает HTTP запросы для управления HLR-провайдерами и весами маршрутизации

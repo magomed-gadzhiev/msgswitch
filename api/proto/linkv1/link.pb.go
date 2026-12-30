@@ -800,7 +800,7 @@ const file_link_proto_rawDesc = "" +
 	"\tAddDomain\x12\x19.link.v1.AddDomainRequest\x1a\x0f.link.v1.Domain\x12=\n" +
 	"\fVerifyDomain\x12\x1c.link.v1.VerifyDomainRequest\x1a\x0f.link.v1.Domain\x12H\n" +
 	"\vListDomains\x12\x1b.link.v1.ListDomainsRequest\x1a\x1c.link.v1.ListDomainsResponse\x12<\n" +
-	"\fDeleteDomain\x12\x1c.link.v1.DeleteDomainRequest\x1a\x0e.link.v1.EmptyB5Z3github.com/smpp-server/smpp-server/api/proto/linkv1b\x06proto3"
+	"\fDeleteDomain\x12\x1c.link.v1.DeleteDomainRequest\x1a\x0e.link.v1.EmptyB8Z6github.com/magomed-gadzhiev/msgswitch/api/proto/linkv1b\x06proto3"
 
 var (
 	file_link_proto_rawDescOnce sync.Once

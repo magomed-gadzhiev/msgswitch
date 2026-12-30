@@ -9,8 +9,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog/log"
 
-	campaignv1 "github.com/smpp-server/smpp-server/api/proto/campaignv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/handlers"
+	campaignv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/handlers"
 )
 
 // Scheduler опрашивает campaign-service и создаёт уведомления о завершённых рассылках

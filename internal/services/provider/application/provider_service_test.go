@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/provider/domain"
-	"github.com/smpp-server/smpp-server/internal/services/provider/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/provider/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/provider/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

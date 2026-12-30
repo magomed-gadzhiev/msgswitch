@@ -1,6 +1,6 @@
 syntax = "proto3";
 package contact.v1;
-option go_package = "github.com/smpp-server/smpp-server/api/proto/contactv1";
+option go_package = "github.com/magomed-gadzhiev/msgswitch/api/proto/contactv1";
 
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";

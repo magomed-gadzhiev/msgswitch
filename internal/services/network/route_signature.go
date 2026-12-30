@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // RouteSignature вычисляет стабильный hash от смысловой подписи маршрута:

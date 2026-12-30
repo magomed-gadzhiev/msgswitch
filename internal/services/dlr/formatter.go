@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/smpp-server/smpp-server/internal/shared/messagestatus"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/messagestatus"
 )
 
 type ReceiptParams struct {

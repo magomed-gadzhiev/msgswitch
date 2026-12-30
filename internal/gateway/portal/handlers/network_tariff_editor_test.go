@@ -17,7 +17,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
 )
 
 // ---------- test scaffolding (kept local; Task 7 will extract to a shared

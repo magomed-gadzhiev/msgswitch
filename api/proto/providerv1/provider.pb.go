@@ -1194,7 +1194,7 @@ const file_provider_proto_rawDesc = "" +
 	"\rListProviders\x12!.provider.v1.ListProvidersRequest\x1a\".provider.v1.ListProvidersResponse\x12X\n" +
 	"\x0eDeleteProvider\x12\".provider.v1.DeleteProviderRequest\x1a\".provider.v1.DeleteProviderRequest\x12b\n" +
 	"\x11GetProviderHealth\x12%.provider.v1.GetProviderHealthRequest\x1a&.provider.v1.GetProviderHealthResponse\x12Y\n" +
-	"\x0eSendToProvider\x12\".provider.v1.SendToProviderRequest\x1a#.provider.v1.SendToProviderResponseB9Z7github.com/smpp-server/smpp-server/api/proto/providerv1b\x06proto3"
+	"\x0eSendToProvider\x12\".provider.v1.SendToProviderRequest\x1a#.provider.v1.SendToProviderResponseB<Z:github.com/magomed-gadzhiev/msgswitch/api/proto/providerv1b\x06proto3"
 
 var (
 	file_provider_proto_rawDescOnce sync.Once

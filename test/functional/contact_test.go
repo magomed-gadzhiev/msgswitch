@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/contact/application"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
-	"github.com/smpp-server/smpp-server/internal/services/contact/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/infrastructure/repository"
 )
 
 func TestContactListChain(t *testing.T) {

@@ -16,7 +16,7 @@ import (
 
 	"github.com/IBM/sarama"
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
 )
 
 // getEnv возвращает значение переменной окружения или значение по умолчанию

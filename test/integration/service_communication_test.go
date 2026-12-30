@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	messagingv1 "github.com/smpp-server/smpp-server/api/proto/messagingv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/queue"
+	messagingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/messagingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"

@@ -3,7 +3,7 @@ package application
 import (
 	"testing"
 
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 )
 
 // findKPI returns the KPI with the given name, or nil if absent.

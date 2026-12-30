@@ -9,10 +9,10 @@ import (
 	"github.com/rs/zerolog"
 	"google.golang.org/grpc"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	tarificationv1 "github.com/smpp-server/smpp-server/api/proto/tarificationv1"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	tarificationv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
 )
 
 // BillingIntegration выполняет тарификацию и биллинг каскадных попыток

@@ -7,9 +7,9 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	smppprotocol "github.com/smpp-server/smpp-server/internal/smpp/protocol"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	smppprotocol "github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
 )
 
 // Sender отправляет SMS сообщения через SMPP соединения

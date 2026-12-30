@@ -9,11 +9,11 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 
-	flashchannel "github.com/smpp-server/smpp-server/internal/services/cascade/channels/flashcall"
-	maxchannel "github.com/smpp-server/smpp-server/internal/services/cascade/channels/maxmessenger"
-	smschannel "github.com/smpp-server/smpp-server/internal/services/cascade/channels/sms"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
+	flashchannel "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/flashcall"
+	maxchannel "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/maxmessenger"
+	smschannel "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/sms"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
 )
 
 // CascadeProducer — интерфейс Kafka producer для каскадного сервиса

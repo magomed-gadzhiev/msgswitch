@@ -3,7 +3,7 @@ package application
 import (
 	"math"
 
-	"github.com/smpp-server/smpp-server/internal/services/campaign/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/domain"
 )
 
 const minSamplePerVariant = 100

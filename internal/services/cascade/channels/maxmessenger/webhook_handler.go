@@ -12,8 +12,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
 )
 
 // WebhookHandler обрабатывает входящие webhook от Max Messenger API

@@ -14,8 +14,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	smppprotocol "github.com/smpp-server/smpp-server/internal/smpp/protocol"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	smppprotocol "github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
 )
 
 // SubmitSMResponse представляет ответ на submit_sm для асинхронного пайплайна

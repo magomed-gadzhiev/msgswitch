@@ -15,10 +15,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	linkv1 "github.com/smpp-server/smpp-server/api/proto/linkv1"
-	"github.com/smpp-server/smpp-server/internal/services/link/application"
-	"github.com/smpp-server/smpp-server/internal/services/link/domain"
-	linkmocks "github.com/smpp-server/smpp-server/internal/services/link/mocks"
+	linkv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/linkv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/domain"
+	linkmocks "github.com/magomed-gadzhiev/msgswitch/internal/services/link/mocks"
 )
 
 // helpers ────────────────────────────────────────────────────────────────────

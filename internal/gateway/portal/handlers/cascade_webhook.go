@@ -8,8 +8,8 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/rs/zerolog"
 
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // CascadeWebhookHandlers обрабатывает входящие webhook от каналов (flash call, reverse call)

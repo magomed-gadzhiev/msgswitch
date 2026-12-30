@@ -11,10 +11,10 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	campaignv1 "github.com/smpp-server/smpp-server/api/proto/campaignv1"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/application"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/domain"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/mocks"
+	campaignv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/mocks"
 )
 
 // helpers

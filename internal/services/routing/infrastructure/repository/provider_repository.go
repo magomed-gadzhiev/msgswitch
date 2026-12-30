@@ -7,9 +7,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
-	"github.com/smpp-server/smpp-server/internal/shared/cache"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/cache"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // providerInfoCache caches provider records by ID. Providers change rarely

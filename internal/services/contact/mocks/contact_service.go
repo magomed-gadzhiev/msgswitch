@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/google/uuid"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
 	"github.com/stretchr/testify/mock"
 )
 

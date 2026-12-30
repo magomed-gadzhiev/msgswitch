@@ -11,10 +11,10 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/webhook/application"
-	"github.com/smpp-server/smpp-server/internal/services/webhook/domain"
-	webhookRepo "github.com/smpp-server/smpp-server/internal/services/webhook/infrastructure/repository"
-	webhookMocks "github.com/smpp-server/smpp-server/internal/services/webhook/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/domain"
+	webhookRepo "github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/infrastructure/repository"
+	webhookMocks "github.com/magomed-gadzhiev/msgswitch/internal/services/webhook/mocks"
 )
 
 func TestWebhookSubscriptionChain(t *testing.T) {

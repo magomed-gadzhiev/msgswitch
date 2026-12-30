@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/lib/pq"
 
-	"github.com/smpp-server/smpp-server/internal/shared/messagestatus"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/messagestatus"
 )
 
 // NullString represents a string that may be null, scanning nulls to empty string.

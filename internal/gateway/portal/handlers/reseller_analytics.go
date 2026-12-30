@@ -8,10 +8,10 @@ import (
 	"github.com/rs/zerolog/log"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/analyticsv1"
-	"github.com/smpp-server/smpp-server/api/proto/clientv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/analyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 type ResellerAnalyticsHandlers struct {

@@ -10,10 +10,10 @@ import (
 	"github.com/rs/zerolog/log"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/payment"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/payment"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // validatePositiveAmount — общая проверка amount для портального биллинга.

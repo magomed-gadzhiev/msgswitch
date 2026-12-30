@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/IBM/sarama"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/config"
 )
 
 // MessageHandler обрабатывает сообщения из Kafka

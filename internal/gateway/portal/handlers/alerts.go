@@ -9,10 +9,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog/log"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	cpv1 "github.com/smpp-server/smpp-server/api/proto/clientproviderv1"
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	cpv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/clientproviderv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // AlertsHandlers содержит handlers для умных оповещений Command Center

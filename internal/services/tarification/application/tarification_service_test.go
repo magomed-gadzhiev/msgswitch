@@ -11,10 +11,10 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/application"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/mocks"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/mocks"
 )
 
 // testBillingClient реализует billingv1.BillingServiceClient для тестов tarification_service

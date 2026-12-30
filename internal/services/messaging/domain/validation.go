@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // ErrValidation — sentinel-ошибка для всех клиент-side ошибок валидации

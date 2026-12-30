@@ -2314,7 +2314,7 @@ const file_cascade_proto_rawDesc = "" +
 	"\x0eUpdateStrategy\x12!.cascade.v1.UpdateStrategyRequest\x1a\x1c.cascade.v1.StrategyResponse\x12W\n" +
 	"\x0eDeleteStrategy\x12!.cascade.v1.DeleteStrategyRequest\x1a\".cascade.v1.DeleteStrategyResponse\x12R\n" +
 	"\x19GetOperatorChannelSupport\x12\x19.cascade.v1.GetOCSRequest\x1a\x1a.cascade.v1.GetOCSResponse\x12[\n" +
-	"\x1cUpdateOperatorChannelSupport\x12\x1c.cascade.v1.UpdateOCSRequest\x1a\x1d.cascade.v1.UpdateOCSResponseB8Z6github.com/smpp-server/smpp-server/api/proto/cascadev1b\x06proto3"
+	"\x1cUpdateOperatorChannelSupport\x12\x1c.cascade.v1.UpdateOCSRequest\x1a\x1d.cascade.v1.UpdateOCSResponseB;Z9github.com/magomed-gadzhiev/msgswitch/api/proto/cascadev1b\x06proto3"
 
 var (
 	file_cascade_proto_rawDescOnce sync.Once

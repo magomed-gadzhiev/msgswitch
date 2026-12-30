@@ -3881,7 +3881,7 @@ const file_tarification_proto_rawDesc = "" +
 	"\x18UpdateProviderTariffTier\x120.tarification.v1.UpdateProviderTariffTierRequest\x1a(.tarification.v1.ProviderTariffTierProto\x12^\n" +
 	"\x0fGetMarginReport\x12$.tarification.v1.MarginReportRequest\x1a%.tarification.v1.MarginReportResponse\x12\x82\x01\n" +
 	"\x19CreateSenderBillingRecord\x121.tarification.v1.CreateSenderBillingRecordRequest\x1a2.tarification.v1.CreateSenderBillingRecordResponse\x12\x7f\n" +
-	"\x18ListSenderBillingRecords\x120.tarification.v1.ListSenderBillingRecordsRequest\x1a1.tarification.v1.ListSenderBillingRecordsResponseB=Z;github.com/smpp-server/smpp-server/api/proto/tarificationv1b\x06proto3"
+	"\x18ListSenderBillingRecords\x120.tarification.v1.ListSenderBillingRecordsRequest\x1a1.tarification.v1.ListSenderBillingRecordsResponseB@Z>github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1b\x06proto3"
 
 var (
 	file_tarification_proto_rawDescOnce sync.Once

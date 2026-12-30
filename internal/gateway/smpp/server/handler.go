@@ -8,13 +8,13 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/gateway/canary"
-	smppsession "github.com/smpp-server/smpp-server/internal/gateway/smpp/session"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/smpp/protocol"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/canary"
+	smppsession "github.com/magomed-gadzhiev/msgswitch/internal/gateway/smpp/session"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // Handler обрабатывает SMPP команды

@@ -13,9 +13,9 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	campaignv1 "github.com/smpp-server/smpp-server/api/proto/campaignv1"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/application"
-	"github.com/smpp-server/smpp-server/internal/services/campaign/domain"
+	campaignv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/campaign/domain"
 )
 
 // CampaignServicer defines the business-logic interface that the gRPC server

@@ -15,16 +15,16 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	"github.com/smpp-server/smpp-server/api/proto/messagingv1"
-	"github.com/smpp-server/smpp-server/internal/api/middleware"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/gateway/client"
-	clientgrpc "github.com/smpp-server/smpp-server/internal/gateway/client/grpc"
-	"github.com/smpp-server/smpp-server/internal/gateway/client/handlers"
-	clientmiddleware "github.com/smpp-server/smpp-server/internal/gateway/client/middleware"
-	clientrouter "github.com/smpp-server/smpp-server/internal/gateway/client/router"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/messagingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/api/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/client"
+	clientgrpc "github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/grpc"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/handlers"
+	clientmiddleware "github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/middleware"
+	clientrouter "github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/router"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 func main() {

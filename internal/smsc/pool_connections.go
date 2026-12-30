@@ -12,8 +12,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	smppprotocol "github.com/smpp-server/smpp-server/internal/smpp/protocol"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	smppprotocol "github.com/magomed-gadzhiev/msgswitch/internal/smpp/protocol"
 )
 
 // Connection представляет SMPP соединение к SMSC провайдеру

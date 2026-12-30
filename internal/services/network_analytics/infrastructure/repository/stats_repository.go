@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/domain"
 )
 
 // StatsRepo implements domain.StatsRepository using PostgreSQL.

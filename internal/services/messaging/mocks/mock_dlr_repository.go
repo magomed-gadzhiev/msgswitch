@@ -6,7 +6,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 
-	"github.com/smpp-server/smpp-server/internal/services/messaging/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/domain"
 )
 
 // MockDLRRepository реализует domain.DLRRepository для тестов

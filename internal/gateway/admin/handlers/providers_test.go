@@ -17,7 +17,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/providerv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/providerv1"
 )
 
 // --- Mock ProviderServiceClient ---

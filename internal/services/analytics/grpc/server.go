@@ -10,9 +10,9 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/analyticsv1"
-	"github.com/smpp-server/smpp-server/internal/services/analytics/application"
-	"github.com/smpp-server/smpp-server/internal/services/analytics/domain"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/analyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/analytics/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/analytics/domain"
 )
 
 // Server реализует gRPC сервис для аналитики

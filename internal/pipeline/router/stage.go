@@ -12,17 +12,17 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/pipeline"
-	"github.com/smpp-server/smpp-server/internal/pipeline/trace"
-	"github.com/smpp-server/smpp-server/internal/queue"
-	msgunifiedrouter "github.com/smpp-server/smpp-server/internal/router"
-	routingapp "github.com/smpp-server/smpp-server/internal/services/routing/application"
-	routingdomain "github.com/smpp-server/smpp-server/internal/services/routing/domain"
-	routinginfra "github.com/smpp-server/smpp-server/internal/services/routing/infrastructure"
-	"github.com/smpp-server/smpp-server/internal/shared/cache"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline"
+	"github.com/magomed-gadzhiev/msgswitch/internal/pipeline/trace"
+	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
+	msgunifiedrouter "github.com/magomed-gadzhiev/msgswitch/internal/router"
+	routingapp "github.com/magomed-gadzhiev/msgswitch/internal/services/routing/application"
+	routingdomain "github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
+	routinginfra "github.com/magomed-gadzhiev/msgswitch/internal/services/routing/infrastructure"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/cache"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 // routerSenderCache caches resolveSenderName results keyed by

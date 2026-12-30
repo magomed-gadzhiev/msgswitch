@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/gorilla/mux"
-	"github.com/smpp-server/smpp-server/internal/docs"
-	"github.com/smpp-server/smpp-server/internal/gateway/client/handlers"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/docs"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/client/handlers"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
 )
 
 // SetupRouter настраивает HTTP роутер для Client Gateway

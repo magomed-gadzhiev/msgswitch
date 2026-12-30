@@ -10,8 +10,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	tarificationv1 "github.com/smpp-server/smpp-server/api/proto/tarificationv1"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	tarificationv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // TestTarificationServer_TarifyMessage tests the TarifyMessage gRPC method validation logic.

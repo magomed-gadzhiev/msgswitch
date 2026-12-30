@@ -3,7 +3,7 @@ package canary_test
 import (
 	"testing"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/canary"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/canary"
 )
 
 func TestIsAllowed(t *testing.T) {

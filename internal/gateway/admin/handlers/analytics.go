@@ -9,8 +9,8 @@ import (
 	"github.com/rs/zerolog/log"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/analyticsv1"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/analyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // AnalyticsHandlers обрабатывает HTTP запросы для аналитики

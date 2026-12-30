@@ -3,7 +3,7 @@ package smsc
 import (
 	"context"
 
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // AsyncSender — интерфейс async-отправки, общий для SMPP и Stub.

@@ -10,7 +10,7 @@ import (
 	"github.com/IBM/sarama"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/smpp-server/smpp-server/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
 )
 
 // HealthStatus представляет статус здоровья сервиса

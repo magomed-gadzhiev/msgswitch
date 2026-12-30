@@ -15,9 +15,9 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/smpp-server/smpp-server/api/proto/routingv1"
-	"github.com/smpp-server/smpp-server/internal/services/routing/application"
-	"github.com/smpp-server/smpp-server/internal/services/routing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/routing/domain"
 )
 
 // Server реализует gRPC сервис для маршрутизации

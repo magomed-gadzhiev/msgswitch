@@ -7,8 +7,8 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
-	cascadekafka "github.com/smpp-server/smpp-server/internal/services/cascade/infrastructure/kafka"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
 )
 
 // Scheduler опрашивает просроченные pending/sent attempts и публикует timeout events

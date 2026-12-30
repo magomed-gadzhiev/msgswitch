@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/provider/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/provider/domain"
-	"github.com/smpp-server/smpp-server/internal/shared"
 )
 
 // SMSCSender интерфейс для smsc.Sender

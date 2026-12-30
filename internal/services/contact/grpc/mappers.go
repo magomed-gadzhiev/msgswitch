@@ -5,8 +5,8 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	contactv1 "github.com/smpp-server/smpp-server/api/proto/contactv1"
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
+	contactv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/contactv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/structpb"

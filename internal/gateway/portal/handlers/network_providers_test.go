@@ -12,9 +12,9 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/gateway/portal/middleware"
-	"github.com/smpp-server/smpp-server/internal/storage"
-	"github.com/smpp-server/smpp-server/internal/storage/storagetest"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage/storagetest"
 )
 
 // withReseller кладёт client_id в context (заменяет session middleware в тесте).

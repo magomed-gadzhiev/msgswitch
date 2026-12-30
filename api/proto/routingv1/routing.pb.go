@@ -5267,7 +5267,7 @@ const file_routing_proto_rawDesc = "" +
 	"\x10ListClientRoutes\x12#.routing.v1.ListClientRoutesRequest\x1a$.routing.v1.ListClientRoutesResponse\x12c\n" +
 	"\x12SetRoutingStrategy\x12%.routing.v1.SetRoutingStrategyRequest\x1a&.routing.v1.ClientRoutingStrategyProto\x12c\n" +
 	"\x12GetRoutingStrategy\x12%.routing.v1.GetRoutingStrategyRequest\x1a&.routing.v1.ClientRoutingStrategyProto\x12Y\n" +
-	"\x15DeleteRoutingStrategy\x12(.routing.v1.DeleteRoutingStrategyRequest\x1a\x16.google.protobuf.EmptyB8Z6github.com/smpp-server/smpp-server/api/proto/routingv1b\x06proto3"
+	"\x15DeleteRoutingStrategy\x12(.routing.v1.DeleteRoutingStrategyRequest\x1a\x16.google.protobuf.EmptyB;Z9github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1b\x06proto3"
 
 var (
 	file_routing_proto_rawDescOnce sync.Once

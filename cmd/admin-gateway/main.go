@@ -16,17 +16,17 @@ import (
 
 	"github.com/jmoiron/sqlx"
 	"github.com/redis/go-redis/v9"
-	sharedmw "github.com/smpp-server/smpp-server/internal/api/middleware"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/gateway/admin"
-	"github.com/smpp-server/smpp-server/internal/gateway/admin/handlers"
-	"github.com/smpp-server/smpp-server/internal/gateway/admin/middleware"
-	adminrouter "github.com/smpp-server/smpp-server/internal/gateway/admin/router"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/application"
-	quotarepo "github.com/smpp-server/smpp-server/internal/services/tarification/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared"
-	"github.com/smpp-server/smpp-server/internal/storage"
+	sharedmw "github.com/magomed-gadzhiev/msgswitch/internal/api/middleware"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/admin"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/admin/handlers"
+	"github.com/magomed-gadzhiev/msgswitch/internal/gateway/admin/middleware"
+	adminrouter "github.com/magomed-gadzhiev/msgswitch/internal/gateway/admin/router"
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/application"
+	quotarepo "github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 )
 
 func main() {

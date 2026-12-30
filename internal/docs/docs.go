@@ -4,7 +4,7 @@ import (
 	_ "embed"
 	"net/http"
 
-	openapi "github.com/smpp-server/smpp-server/api/openapi"
+	openapi "github.com/magomed-gadzhiev/msgswitch/api/openapi"
 )
 
 //go:embed grpc.html

@@ -12,10 +12,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	authinfra "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure"
-	authrepo "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/shared/cache"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	authinfra "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure"
+	authrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/cache"
 )
 
 // authCache caches (api-key-hash) → *domain.User for hot-path

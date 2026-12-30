@@ -6,7 +6,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/smpp-server/smpp-server/internal/services/link/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/link/domain"
 )
 
 type DomainRepository struct {

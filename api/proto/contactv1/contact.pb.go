@@ -2890,7 +2890,7 @@ const file_contact_proto_rawDesc = "" +
 	"\rStreamSegment\x12 .contact.v1.StreamSegmentRequest\x1a\x18.contact.v1.ContactBatch0\x01\x12B\n" +
 	"\tAddOptOut\x12\x1c.contact.v1.AddOptOutRequest\x1a\x17.contact.v1.OptOutEntry\x12E\n" +
 	"\vListOptOuts\x12\x1e.contact.v1.ListOptOutsRequest\x1a\x16.contact.v1.OptOutPage\x12G\n" +
-	"\fRemoveOptOut\x12\x1f.contact.v1.RemoveOptOutRequest\x1a\x16.google.protobuf.EmptyB8Z6github.com/smpp-server/smpp-server/api/proto/contactv1b\x06proto3"
+	"\fRemoveOptOut\x12\x1f.contact.v1.RemoveOptOutRequest\x1a\x16.google.protobuf.EmptyB;Z9github.com/magomed-gadzhiev/msgswitch/api/proto/contactv1b\x06proto3"
 
 var (
 	file_contact_proto_rawDescOnce sync.Once

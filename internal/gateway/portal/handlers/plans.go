@@ -5,7 +5,7 @@ import (
 
 	"github.com/rs/zerolog/log"
 
-	clientv1 "github.com/smpp-server/smpp-server/api/proto/clientv1"
+	clientv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/clientv1"
 )
 
 // PlansHandlers содержит handlers для публичных эндпоинтов тарифных планов

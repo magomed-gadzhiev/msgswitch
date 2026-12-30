@@ -13,10 +13,10 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/auth/application"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	authrepo "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure/repository"
-	"github.com/smpp-server/smpp-server/internal/services/auth/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	authrepo "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure/repository"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/mocks"
 )
 
 // ---------- helpers ----------

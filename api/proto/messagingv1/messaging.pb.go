@@ -1423,7 +1423,7 @@ const file_messaging_proto_rawDesc = "" +
 	"\n" +
 	"ProcessDLR\x12\x1f.messaging.v1.ProcessDLRRequest\x1a .messaging.v1.ProcessDLRResponse\x12X\n" +
 	"\rCancelMessage\x12\".messaging.v1.CancelMessageRequest\x1a#.messaging.v1.CancelMessageResponse\x12p\n" +
-	"\x15ListScheduledMessages\x12*.messaging.v1.ListScheduledMessagesRequest\x1a+.messaging.v1.ListScheduledMessagesResponseB:Z8github.com/smpp-server/smpp-server/api/proto/messagingv1b\x06proto3"
+	"\x15ListScheduledMessages\x12*.messaging.v1.ListScheduledMessagesRequest\x1a+.messaging.v1.ListScheduledMessagesResponseB=Z;github.com/magomed-gadzhiev/msgswitch/api/proto/messagingv1b\x06proto3"
 
 var (
 	file_messaging_proto_rawDescOnce sync.Once

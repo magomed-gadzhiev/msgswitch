@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/mock"
 
-	"github.com/smpp-server/smpp-server/internal/services/messaging/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/domain"
 )
 
 // MockEventPublisher реализует domain.EventPublisher для тестов

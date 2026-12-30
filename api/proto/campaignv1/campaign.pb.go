@@ -3204,7 +3204,7 @@ const file_campaign_proto_rawDesc = "" +
 	"\x12GetDeliveryHeatmap\x12&.campaign.v1.GetDeliveryHeatmapRequest\x1a\x18.campaign.v1.HeatmapData\x12a\n" +
 	"\x12GetOptimalSendTime\x12&.campaign.v1.GetOptimalSendTimeRequest\x1a#.campaign.v1.SendTimeRecommendation\x12I\n" +
 	"\fExportReport\x12 .campaign.v1.ExportReportRequest\x1a\x17.campaign.v1.ReportFile\x12\\\n" +
-	"\x0fPreviewTemplate\x12#.campaign.v1.PreviewTemplateRequest\x1a$.campaign.v1.PreviewTemplateResponseB9Z7github.com/smpp-server/smpp-server/api/proto/campaignv1b\x06proto3"
+	"\x0fPreviewTemplate\x12#.campaign.v1.PreviewTemplateRequest\x1a$.campaign.v1.PreviewTemplateResponseB<Z:github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1b\x06proto3"
 
 var (
 	file_campaign_proto_rawDescOnce sync.Once

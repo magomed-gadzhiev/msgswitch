@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/shared"
 )
 
 // ReferencesHandlers returns static reference data (operators, countries) for filter dropdowns.

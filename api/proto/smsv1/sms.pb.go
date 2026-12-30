@@ -669,7 +669,7 @@ const file_sms_proto_rawDesc = "" +
 	"\aSendSMS\x12\x16.sms.v1.SendSMSRequest\x1a\x17.sms.v1.SendSMSResponse\x12C\n" +
 	"\fSendBatchSMS\x12\x18.sms.v1.SendBatchRequest\x1a\x19.sms.v1.SendBatchResponse\x12@\n" +
 	"\tGetStatus\x12\x18.sms.v1.GetStatusRequest\x1a\x19.sms.v1.GetStatusResponse\x12:\n" +
-	"\tStreamDLR\x12\x18.sms.v1.StreamDLRRequest\x1a\x11.sms.v1.DLRUpdate0\x01B4Z2github.com/smpp-server/smpp-server/api/proto/smsv1b\x06proto3"
+	"\tStreamDLR\x12\x18.sms.v1.StreamDLRRequest\x1a\x11.sms.v1.DLRUpdate0\x01B7Z5github.com/magomed-gadzhiev/msgswitch/api/proto/smsv1b\x06proto3"
 
 var (
 	file_sms_proto_rawDescOnce sync.Once

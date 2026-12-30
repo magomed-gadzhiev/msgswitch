@@ -11,8 +11,8 @@ import (
 	"github.com/rs/zerolog"
 	"google.golang.org/grpc"
 
-	routingv1 "github.com/smpp-server/smpp-server/api/proto/routingv1"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
+	routingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/routingv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 )
 
 const reachabilityRedisTTL = 1 * time.Hour

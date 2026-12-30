@@ -3,7 +3,7 @@ package application
 import (
 	"testing"
 
-	"github.com/smpp-server/smpp-server/internal/services/contact/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/contact/domain"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

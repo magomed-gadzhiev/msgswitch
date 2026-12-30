@@ -3,7 +3,7 @@ package mocks
 import (
 	"context"
 
-	"github.com/smpp-server/smpp-server/internal/services/audit/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/audit/domain"
 	"github.com/stretchr/testify/mock"
 )
 

@@ -9,8 +9,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	cascadev1 "github.com/smpp-server/smpp-server/api/proto/cascadev1"
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
+	cascadev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/cascadev1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 )
 
 // TestMapCascadeErr проверяет, что domain-sentinel'ы корректно мапятся в gRPC коды

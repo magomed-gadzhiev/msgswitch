@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/smpp-server/smpp-server/internal/services/cascade/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 )
 
 // DeliveryService предоставляет доступ к доставкам для клиентского API

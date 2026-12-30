@@ -160,7 +160,7 @@ const file_smpp_proto_rawDesc = "" +
 	"\x05error\x18\x02 \x01(\tR\x05error2T\n" +
 	"\vSMPPGateway\x12E\n" +
 	"\n" +
-	"DeliverDLR\x12\x1a.smpp.v1.DeliverDLRRequest\x1a\x1b.smpp.v1.DeliverDLRResponseB5Z3github.com/smpp-server/smpp-server/api/proto/smppv1b\x06proto3"
+	"DeliverDLR\x12\x1a.smpp.v1.DeliverDLRRequest\x1a\x1b.smpp.v1.DeliverDLRResponseB8Z6github.com/magomed-gadzhiev/msgswitch/api/proto/smppv1b\x06proto3"
 
 var (
 	file_smpp_proto_rawDescOnce sync.Once

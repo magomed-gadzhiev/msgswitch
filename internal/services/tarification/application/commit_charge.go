@@ -8,9 +8,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 
-	billingv1 "github.com/smpp-server/smpp-server/api/proto/billingv1"
-	billingDomain "github.com/smpp-server/smpp-server/internal/services/billing/domain"
-	"github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	billingv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1"
+	billingDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // CommitChargeRequest — запрос на фактическое списание средств после успешной

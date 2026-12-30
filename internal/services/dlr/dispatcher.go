@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/monitoring"
 )
 
 // GRPCClient defines the interface for delivering DLR via gRPC.

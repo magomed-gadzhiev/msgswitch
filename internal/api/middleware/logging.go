@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 	"github.com/rs/zerolog"
-	"github.com/smpp-server/smpp-server/internal/shared"
 )
 
 // LoggingMiddleware создает middleware для логирования запросов

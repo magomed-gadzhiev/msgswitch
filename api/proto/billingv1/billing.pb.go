@@ -2489,7 +2489,7 @@ const file_billing_proto_rawDesc = "" +
 	"\x0fUnfreezeAccount\x12\".billing.v1.UnfreezeAccountRequest\x1a#.billing.v1.UnfreezeAccountResponse\x12W\n" +
 	"\x0eSetCreditLimit\x12!.billing.v1.SetCreditLimitRequest\x1a\".billing.v1.SetCreditLimitResponse\x12o\n" +
 	"\x16SetLowBalanceThreshold\x12).billing.v1.SetLowBalanceThresholdRequest\x1a*.billing.v1.SetLowBalanceThresholdResponse\x12Q\n" +
-	"\fListBalances\x12\x1f.billing.v1.ListBalancesRequest\x1a .billing.v1.ListBalancesResponseB8Z6github.com/smpp-server/smpp-server/api/proto/billingv1b\x06proto3"
+	"\fListBalances\x12\x1f.billing.v1.ListBalancesRequest\x1a .billing.v1.ListBalancesResponseB;Z9github.com/magomed-gadzhiev/msgswitch/api/proto/billingv1b\x06proto3"
 
 var (
 	file_billing_proto_rawDescOnce sync.Once

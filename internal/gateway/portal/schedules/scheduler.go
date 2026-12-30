@@ -11,7 +11,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog/log"
 
-	campaignv1 "github.com/smpp-server/smpp-server/api/proto/campaignv1"
+	campaignv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/campaignv1"
 )
 
 // Scheduler polls campaign_schedules and launches campaigns when they are due.

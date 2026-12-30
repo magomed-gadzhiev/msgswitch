@@ -5,8 +5,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/smpp-server/smpp-server/internal/shared/response"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/response"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // ResellerOnlyMiddleware ограничивает доступ к роутам /reseller/* только

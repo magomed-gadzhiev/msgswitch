@@ -17,11 +17,11 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
-	networkanalyticsv1 "github.com/smpp-server/smpp-server/api/proto/networkanalyticsv1"
-	"github.com/smpp-server/smpp-server/internal/config"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/application"
-	networkgrpc "github.com/smpp-server/smpp-server/internal/services/network_analytics/grpc"
-	"github.com/smpp-server/smpp-server/internal/services/network_analytics/infrastructure/repository"
+	networkanalyticsv1 "github.com/magomed-gadzhiev/msgswitch/api/proto/networkanalyticsv1"
+	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/application"
+	networkgrpc "github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/grpc"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network_analytics/infrastructure/repository"
 )
 
 func main() {

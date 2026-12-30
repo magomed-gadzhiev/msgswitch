@@ -12,11 +12,11 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"github.com/smpp-server/smpp-server/internal/services/messaging/application"
-	"github.com/smpp-server/smpp-server/internal/services/messaging/domain"
-	msgRepo "github.com/smpp-server/smpp-server/internal/services/messaging/infrastructure/repository"
-	msgMocks "github.com/smpp-server/smpp-server/internal/services/messaging/mocks"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/application"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/domain"
+	msgRepo "github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/infrastructure/repository"
+	msgMocks "github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/mocks"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 func TestMessagingChain(t *testing.T) {

@@ -680,7 +680,7 @@ const file_webhook_proto_rawDesc = "" +
 	"\x12UpdateSubscription\x12%.webhook.v1.UpdateSubscriptionRequest\x1a&.webhook.v1.UpdateSubscriptionResponse\x12c\n" +
 	"\x12DeleteSubscription\x12%.webhook.v1.DeleteSubscriptionRequest\x1a&.webhook.v1.DeleteSubscriptionResponse\x12Z\n" +
 	"\x0fGetSubscription\x12\".webhook.v1.GetSubscriptionRequest\x1a#.webhook.v1.GetSubscriptionResponse\x12`\n" +
-	"\x11ListSubscriptions\x12$.webhook.v1.ListSubscriptionsRequest\x1a%.webhook.v1.ListSubscriptionsResponseB8Z6github.com/smpp-server/smpp-server/api/proto/webhookv1b\x06proto3"
+	"\x11ListSubscriptions\x12$.webhook.v1.ListSubscriptionsRequest\x1a%.webhook.v1.ListSubscriptionsResponseB;Z9github.com/magomed-gadzhiev/msgswitch/api/proto/webhookv1b\x06proto3"
 
 var (
 	file_webhook_proto_rawDescOnce sync.Once

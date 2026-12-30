@@ -10,7 +10,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	authinfra "github.com/smpp-server/smpp-server/internal/services/auth/infrastructure"
+	authinfra "github.com/magomed-gadzhiev/msgswitch/internal/services/auth/infrastructure"
 )
 
 const (

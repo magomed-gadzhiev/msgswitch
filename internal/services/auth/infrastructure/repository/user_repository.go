@@ -9,9 +9,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/auth/domain"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared/database"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/auth/domain"
-	"github.com/smpp-server/smpp-server/internal/shared/database"
 )
 
 var ErrUserNotFound = errors.New("user not found")

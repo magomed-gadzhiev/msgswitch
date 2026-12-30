@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Go module renamed: `github.com/smpp-server/smpp-server` →
+  `github.com/magomed-gadzhiev/msgswitch`. All import paths, proto
+  `go_package` options and regenerated gRPC stubs now use the new module
+  path, matching the repository name.
+
 ## [0.2.0] - 2026-12-30
 
 The open-source-friendliness release: a working demo in one command,
@@ -46,7 +55,7 @@ prebuilt images.
 ### Changed
 
 - **Project renamed to msgswitch** (was `sms` / "SMS Platform"); docs and
-  URLs updated. The Go module path remains historical.
+  URLs updated.
 - All Russian technical docs moved to `docs/legacy/ru/` (unmaintained);
   English is the canonical documentation language. The in-portal API docs
   now describe the real client API instead of a fictional SaaS.

@@ -11,8 +11,8 @@ import (
 	"github.com/jmoiron/sqlx"
 	"github.com/rs/zerolog/log"
 
-	billingDomain "github.com/smpp-server/smpp-server/internal/services/billing/domain"
-	tarDomain "github.com/smpp-server/smpp-server/internal/services/tarification/domain"
+	billingDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/billing/domain"
+	tarDomain "github.com/magomed-gadzhiev/msgswitch/internal/services/tarification/domain"
 )
 
 // DualChargeDeps — зависимости, нужные ChargeMessageDual поверх обычного BillingService.

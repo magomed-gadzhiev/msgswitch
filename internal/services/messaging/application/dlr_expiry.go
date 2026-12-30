@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/messaging/domain"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
-	"github.com/smpp-server/smpp-server/internal/services/messaging/domain"
 )
 
 // DLRExpiry polls for messages in "sent" status that have not received a DLR

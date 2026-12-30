@@ -64,9 +64,9 @@ matching the Make targets.
 - [docs/adr/](docs/adr/) — decisions already made; check before proposing
   the opposite.
 
-> The Go module path (`github.com/smpp-server/smpp-server`) is historical
-> — the repository is `magomed-gadzhiev/msgswitch`. Keep import paths as
-> they are; a coordinated rename is tracked as future work.
+> The Go module path is `github.com/magomed-gadzhiev/msgswitch` — it
+> matches the repository `magomed-gadzhiev/msgswitch`. Import every
+> in-repo package with that prefix.
 
 ## Pre-commit hooks
 

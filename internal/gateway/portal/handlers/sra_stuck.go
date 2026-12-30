@@ -10,8 +10,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog/log"
 
-	"github.com/smpp-server/smpp-server/internal/services/network"
-	"github.com/smpp-server/smpp-server/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/services/network"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
 // stuckThreshold is the materialize_retry_count at or above which a row is

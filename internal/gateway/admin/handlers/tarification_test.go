@@ -16,7 +16,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/smpp-server/smpp-server/api/proto/tarificationv1"
+	"github.com/magomed-gadzhiev/msgswitch/api/proto/tarificationv1"
 )
 
 // --- Mock TarificationServiceClient ---
