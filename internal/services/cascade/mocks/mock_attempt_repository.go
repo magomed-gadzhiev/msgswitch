@@ -27,6 +27,14 @@ func (m *MockAttemptRepository) Get(ctx context.Context, id uuid.UUID) (*domain.
 	return args.Get(0).(*domain.DeliveryAttempt), args.Error(1)
 }
 
+func (m *MockAttemptRepository) GetByProviderRef(ctx context.Context, providerRef string) (*domain.DeliveryAttempt, error) {
+	args := m.Called(ctx, providerRef)
+	if args.Get(0) == nil {
+		return nil, args.Error(1)
+	}
+	return args.Get(0).(*domain.DeliveryAttempt), args.Error(1)
+}
+
 func (m *MockAttemptRepository) UpdateStatus(ctx context.Context, id uuid.UUID, status domain.AttemptStatus, providerRef string, errMsg string, resultAt *time.Time) error {
 	args := m.Called(ctx, id, status, providerRef, errMsg, resultAt)
 	return args.Error(0)
