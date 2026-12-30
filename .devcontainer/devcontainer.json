@@ -1,0 +1,17 @@
+{
+  "name": "msgswitch dev",
+  "dockerComposeFile": ["../deployments/docker-compose.yml"],
+  "service": "dev",
+  "runServices": ["postgres", "redis", "zookeeper", "kafka", "dev"],
+  "workspaceFolder": "/app",
+  "remoteUser": "root",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" }
+  },
+  "postCreateCommand": "go mod download",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go", "dbaeumer.vscode-eslint"]
+    }
+  }
+}

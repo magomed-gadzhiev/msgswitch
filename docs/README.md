@@ -14,6 +14,9 @@ and are unmaintained; Russian remains the language of the product UI.
 | [`getting-started/demo.md`](getting-started/demo.md) | The 10-minute demo tour (tutorial) |
 | [`how-to/deploy-production.md`](how-to/deploy-production.md) | Deploy to production (TLS, secrets, upgrades, backups) |
 | [`how-to/operate.md`](how-to/operate.md) | Operate: health, logs, metrics, common failures |
+| [`how-to/contribute-code.md`](how-to/contribute-code.md) | Add a service / change the pipeline (contributor guide) |
+| [`how-to/customize.md`](how-to/customize.md) | Customize your deployment: providers, routing, pricing |
+| [`development/testing.md`](development/testing.md) | Test tiers and how to run them |
 | [`reference/ports.md`](reference/ports.md) · [`reference/env-vars.md`](reference/env-vars.md) | Ports and configuration reference |
 | [`reference/api/client-api.md`](reference/api/client-api.md) · [`smpp.md`](reference/api/smpp.md) · [`admin-api.md`](reference/api/admin-api.md) | API references |
 | [`reference/monitoring.md`](reference/monitoring.md) | Monitoring stack reference |
