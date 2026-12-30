@@ -152,6 +152,10 @@ type Provider struct {
 	// Transport — имя транспорта из реестра модулей провайдеров
 	// (pkg/module/provider; ADR-0005 Д2, миграция 000146). Дефолт DDL — 'smpp'.
 	Transport        string    `json:"transport" db:"transport"`
+	// Config — декларативный конфиг транспорта (JSONB, миграция 000147;
+	// ADR-0005 Д3). Для transport='http' схема — internal/module/httptransport.
+	// NULL читается как nil.
+	Config           json.RawMessage `json:"config,omitempty" db:"config"`
 	BindType         string    `json:"bind_type" db:"bind_type"` // transceiver, transmitter, receiver
 	BindTON          int       `json:"bind_ton" db:"bind_ton"`
 	BindNPI          int       `json:"bind_npi" db:"bind_npi"`

@@ -16,16 +16,20 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 )
 
 // Имена встроенных транспортов — ключи Registry. Значение поля
 // providers.transport по умолчанию — 'smpp' (DDL), для симуляторов
-// миграция 000146 проставляет 'simulator'.
+// миграция 000146 проставляет 'simulator'. 'http' — generic HTTP-транспорт
+// (ADR-0005, Д3): декларативный конфиг из providers.config, реализация —
+// internal/module/httptransport.
 const (
 	TransportSMPP      = "smpp"
 	TransportSimulator = "simulator"
+	TransportHTTP      = "http"
 )
 
 // Transport — SPI модуля провайдера: send-путь SMS-пайплайна (ADR-0005, Д1).
@@ -94,10 +98,19 @@ type Message struct {
 // подключения: host/port/креды/TON-NPI/throughput. Заполняется хостом из
 // провайдера, прочитанного из БД.
 type Config struct {
-	ProviderID       string
-	ProviderName     string
-	Transport        string
-	SystemType       string
+	ProviderID   string
+	ProviderName string
+	Transport    string
+	SystemType   string
+
+	// ConfigJSON — сырой providers.config (JSONB, миграция 000147).
+	// SPI-дополнение под Д3 (generic HTTP-транспорт): схемы URL/auth/DLR
+	// у HTTP-агрегаторов различаются только в полях JSONB-конфига, поэтому
+	// хост передаёт конфиг как есть, а transporter парсит его по своей
+	// схеме (для 'http' — internal/module/httptransport). Nil/пусто для
+	// транспортов, которым декларативный конфиг не нужен (smpp/simulator).
+	ConfigJSON json.RawMessage
+
 	Host             string
 	Port             int
 	SystemID         string

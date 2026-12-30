@@ -833,13 +833,15 @@ func (s *Stage) transportFor(p *shared.Provider) (string, provider.Transport, er
 }
 
 // providerConfigFromShared проецирует провайдера из БД в SPI-конфиг
-// pkg/module/provider.Config.
+// pkg/module/provider.Config. providers.config (JSONB, миграция 000147)
+// передаётся как есть — transporter парсит его по своей схеме.
 func providerConfigFromShared(p *shared.Provider) provider.Config {
 	return provider.Config{
 		ProviderID:       p.ID.String(),
 		ProviderName:     p.Name,
 		Transport:        p.Transport,
 		SystemType:       p.SystemType,
+		ConfigJSON:       p.Config,
 		Host:             p.Host,
 		Port:             p.Port,
 		SystemID:         p.SystemID,
