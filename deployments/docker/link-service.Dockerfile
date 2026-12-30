@@ -28,7 +28,7 @@ RUN mkdir -p api/proto/linkv1 && \
 
 RUN CGO_ENABLED=0 go build -o /link-service ./cmd/services/link-service
 
-FROM alpine:3.19
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata wget
 COPY --from=builder /link-service /link-service
 EXPOSE 9103 8085
