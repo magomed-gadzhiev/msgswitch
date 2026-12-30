@@ -1,6 +1,6 @@
 {
   "nav": { "features": "Features", "pricing": "Pricing", "docs": "Docs", "blog": "Blog", "about": "About", "contact": "Contact", "login": "Log in", "getStarted": "Get Started" },
-  "hero": { "title": "SMS Platform for Your Business", "subtitle": "Connect your providers, manage clients, scale delivery. All in one system.", "cta": "Start for Free", "docs": "API Documentation" },
+  "hero": { "title": "msgswitch for Your Business", "subtitle": "Connect your providers, manage clients, scale delivery. All in one system.", "cta": "Start for Free", "docs": "API Documentation" },
   "stats": { "sms": "SMS per month", "uptime": "Uptime", "providers": "Providers", "resellers": "Resellers" },
   "features": {
     "title": "Key Features", "subtitle": "Everything you need for SMS business",
@@ -20,7 +20,7 @@
   "screenshot": { "title": "Powerful Control Panel", "alt": "SMS platform dashboard screenshot" },
   "pricingPreview": { "title": "Pricing Plans", "popular": "Popular", "perMonth": "/mo", "custom": "Custom", "moreDetails": "View all plans →", "smsIncluded": "SMS included", "cta": "Get Started" },
   "finalCta": { "title": "Launch Your SMS Business in 10 Minutes", "subtitle": "Free registration. No commitments.", "cta": "Create Free Account" },
-  "footer": { "product": "Product", "company": "Company", "legal": "Legal", "support": "Support", "terms": "Terms of Service", "privacy": "Privacy Policy", "telegram": "Telegram", "email": "Email", "faq": "FAQ", "copyright": "© 2026 SMS Platform. All rights reserved." },
+  "footer": { "product": "Product", "company": "Company", "legal": "Legal", "support": "Support", "terms": "Terms of Service", "privacy": "Privacy Policy", "telegram": "Telegram", "email": "Email", "faq": "FAQ", "copyright": "© 2026 msgswitch. All rights reserved." },
   "pricing": {
     "title": "Pricing Plans", "subtitle": "Choose the plan that fits your business",
     "starter": { "name": "Starter", "desc": "For new resellers", "price": "$XX", "smsLimit": "50,000", "subAccounts": "1 sub-account", "providerLimit": "3 providers", "features": ["API + web panel", "Email support", "Basic analytics"] },
@@ -53,12 +53,12 @@
   "about": { "title": "About the Platform", "mission": "We build infrastructure that enables SMS aggregators and resellers to launch and scale their business without developing their own platform.", "mission2": "Our platform processes millions of messages daily, ensuring reliable delivery through any operator worldwide.", "statsTitle": "Platform in Numbers" },
   "contact": { "title": "Contact Us", "subtitle": "Have questions? We'd love to help.", "name": "Name", "email": "Email", "company": "Company", "message": "Message", "send": "Send", "sending": "Sending...", "success": "Message sent! We'll get back to you shortly.", "error": "Failed to send. Please try again later.", "directTitle": "Or reach us directly" },
   "seo": {
-    "landing": { "title": "SMS Platform — SMS Platform for Resellers", "desc": "PaaS for SMS business. Connect your providers, manage clients, scale delivery." },
-    "pricing": { "title": "Pricing — SMS Platform", "desc": "SMS platform pricing: Starter, Business, Enterprise. Flexible billing model." },
-    "features": { "title": "Features — SMS Platform", "desc": "Providers, routing, cascade delivery, API, analytics, billing — everything for SMS business." },
-    "docs": { "title": "API Documentation — SMS Platform", "desc": "SMS platform API docs: sending, statuses, contacts, campaigns." },
-    "blog": { "title": "Blog — SMS Platform", "desc": "Platform updates, reseller guides, industry news." },
-    "about": { "title": "About — SMS Platform", "desc": "SMS platform for aggregators and resellers. Infrastructure for your SMS business." },
-    "contact": { "title": "Contact — SMS Platform", "desc": "Contact us: feedback form, email, Telegram." }
+    "landing": { "title": "msgswitch — msgswitch for Resellers", "desc": "PaaS for SMS business. Connect your providers, manage clients, scale delivery." },
+    "pricing": { "title": "Pricing — msgswitch", "desc": "SMS platform pricing: Starter, Business, Enterprise. Flexible billing model." },
+    "features": { "title": "Features — msgswitch", "desc": "Providers, routing, cascade delivery, API, analytics, billing — everything for SMS business." },
+    "docs": { "title": "API Documentation — msgswitch", "desc": "SMS platform API docs: sending, statuses, contacts, campaigns." },
+    "blog": { "title": "Blog — msgswitch", "desc": "Platform updates, reseller guides, industry news." },
+    "about": { "title": "About — msgswitch", "desc": "SMS platform for aggregators and resellers. Infrastructure for your SMS business." },
+    "contact": { "title": "Contact — msgswitch", "desc": "Contact us: feedback form, email, Telegram." }
   }
 }

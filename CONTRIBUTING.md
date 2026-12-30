@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving SMS Platform.
+Thanks for your interest in improving msgswitch.
 
 ## Development Workflow
 

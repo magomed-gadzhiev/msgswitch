@@ -34,7 +34,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <Link to={prefix || '/'} className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-          SMS Platform
+          msgswitch
         </Link>
         <nav className="hidden md:flex items-center gap-6">
           {links.map((l) => (

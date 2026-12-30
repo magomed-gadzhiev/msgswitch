@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The project is renamed to **msgswitch** ([ADR-0003](docs/adr/0003-rename-project-to-msgswitch.md)): GitHub repository `magomed-gadzhiev/msgswitch`, Go module path `github.com/magomed-gadzhiev/msgswitch`, docs, badges, and portal branding. Old repository links keep working via GitHub redirects.
+
 ### Fixed
 
 - DLR receipt lookups (`GetByMessageID`, `GetBySMPPMessageID`) no longer fail with a sqlx scan error: `shared.DLRReceipt` lacked the `message_created_at` column that `dlr_receipts` carries for partition-aligned foreign keys.
@@ -33,5 +37,5 @@ Initial public release.
 
 - Consolidated the service architecture ahead of the release: retired the parallel worker pipeline, unified routing into a single Routing Resolution engine, introduced the Message Status vocabulary module, moved Charge idempotency behind the Charger port, and made make targets own test-launch provisioning.
 
-[Unreleased]: https://github.com/magomed-gadzhiev/sms/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/magomed-gadzhiev/sms/releases/tag/v0.1.0
+[Unreleased]: https://github.com/magomed-gadzhiev/msgswitch/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/magomed-gadzhiev/msgswitch/releases/tag/v0.1.0
