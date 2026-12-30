@@ -1,6 +1,6 @@
-# SMS Platform
+# msgswitch
 
-The ubiquitous language of the SMS/messaging platform: a hub that receives messages from customers over SMPP and HTTP, routes them through upstream providers, bills per segment, and reports delivery back.
+The ubiquitous language of the msgswitch platform: a message switch — a hub that receives messages from customers over SMPP and HTTP, routes them through upstream providers, bills per segment, and reports delivery back.
 
 ## Tenancy & Actors
 
