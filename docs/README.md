@@ -12,8 +12,11 @@ and are unmaintained; Russian remains the language of the product UI.
 |---|---|
 | [`../README.md`](../README.md) | Project overview and quick start |
 | [`getting-started/demo.md`](getting-started/demo.md) | The 10-minute demo tour (tutorial) |
-| [`how-to/`](how-to/) | Task-oriented guides (production deploy, operating — landing in upcoming waves) |
+| [`how-to/deploy-production.md`](how-to/deploy-production.md) | Deploy to production (TLS, secrets, upgrades, backups) |
+| [`how-to/operate.md`](how-to/operate.md) | Operate: health, logs, metrics, common failures |
 | [`reference/ports.md`](reference/ports.md) · [`reference/env-vars.md`](reference/env-vars.md) | Ports and configuration reference |
+| [`reference/api/client-api.md`](reference/api/client-api.md) · [`smpp.md`](reference/api/smpp.md) · [`admin-api.md`](reference/api/admin-api.md) | API references |
+| [`reference/monitoring.md`](reference/monitoring.md) | Monitoring stack reference |
 | [`explanation/architecture.md`](explanation/architecture.md) | How the platform works |
 | [`../CONTEXT.md`](../CONTEXT.md) | Ubiquitous language (domain glossary) |
 | [`adr/`](adr/) | Architecture decision records |
