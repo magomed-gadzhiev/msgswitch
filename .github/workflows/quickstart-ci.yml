@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Prepare demo env
         run: |
@@ -77,7 +77,7 @@ jobs:
     name: Documentation link check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Link check (README + docs, ignore placeholders)
         uses: lycheeverse/lychee-action@v2
         with:
@@ -98,7 +98,7 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Open a needs-triage issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
