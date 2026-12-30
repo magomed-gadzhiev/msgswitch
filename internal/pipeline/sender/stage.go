@@ -2,6 +2,7 @@ package sender
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -841,7 +842,7 @@ func providerConfigFromShared(p *shared.Provider) provider.Config {
 		ProviderName:     p.Name,
 		Transport:        p.Transport,
 		SystemType:       p.SystemType,
-		ConfigJSON:       p.Config,
+		ConfigJSON:       json.RawMessage(p.Config),
 		Host:             p.Host,
 		Port:             p.Port,
 		SystemID:         p.SystemID,

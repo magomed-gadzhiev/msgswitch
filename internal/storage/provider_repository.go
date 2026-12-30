@@ -8,6 +8,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jmoiron/sqlx"
 	"github.com/lib/pq"
+	moduleprovider "github.com/magomed-gadzhiev/msgswitch/pkg/module/provider"
+
 	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
 )
 
@@ -23,7 +25,9 @@ func NewProviderRepository(db *DB) *ProviderRepository {
 	}
 }
 
-// Create создает нового провайдера
+// Create создает нового провайдера. transport и config (миграции 000146/000147)
+// пишутся явно: пустой transport нормализуется в DDL-дефолт 'smpp', nil
+// config уходит как SQL NULL (NullJSON.Valuer).
 func (r *ProviderRepository) Create(ctx context.Context, provider *shared.Provider) error {
 	query := `
 		INSERT INTO providers (
@@ -31,10 +35,11 @@ func (r *ProviderRepository) Create(ctx context.Context, provider *shared.Provid
 			bind_type, bind_ton, bind_npi, addr_ton, addr_npi,
 			address_range, max_connections, active, priority,
 			throughput_per_second, created_at, updated_at,
-			client_id, description, tags, tps_limit, routing_rules
+			client_id, description, tags, tps_limit, routing_rules,
+			transport, config
 		) VALUES (
 			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19,
-			$20, $21, $22, $23, $24
+			$20, $21, $22, $23, $24, $25, $26
 		)
 	`
 
@@ -52,9 +57,21 @@ func (r *ProviderRepository) Create(ctx context.Context, provider *shared.Provid
 		provider.MaxConnections, provider.Active, provider.Priority,
 		provider.ThroughputPerSec, provider.CreatedAt, provider.UpdatedAt,
 		provider.ClientID, provider.Description, tags, provider.TPSLimit, routingRules,
+		normalizeTransport(provider.Transport), provider.Config,
 	)
 
 	return err
+}
+
+// normalizeTransport сохраняет семантику DDL-дефолта: пути создания,
+// которые не знают про поле transport (миграция 000146), пишут 'smpp',
+// а не пустую строку — ResolveTransport трактует их одинаково,
+// но данные не должны расходиться с DDL.
+func normalizeTransport(t string) string {
+	if t == "" {
+		return moduleprovider.TransportSMPP
+	}
+	return t
 }
 
 // GetByID получает провайдера по ID
@@ -126,7 +143,8 @@ func (r *ProviderRepository) GetAll(ctx context.Context) ([]*shared.Provider, er
 	return providers, nil
 }
 
-// Update обновляет провайдера
+// Update обновляет провайдера, включая transport и config
+// (миграции 000146/000147; хвост ревью фундамента (а)).
 func (r *ProviderRepository) Update(ctx context.Context, provider *shared.Provider) error {
 	query := `
 		UPDATE providers SET
@@ -135,7 +153,8 @@ func (r *ProviderRepository) Update(ctx context.Context, provider *shared.Provid
 			addr_ton = $11, addr_npi = $12, address_range = $13,
 			max_connections = $14, active = $15, priority = $16,
 			throughput_per_second = $17, updated_at = $18,
-			description = $19, tags = $20, tps_limit = $21, routing_rules = $22
+			description = $19, tags = $20, tps_limit = $21, routing_rules = $22,
+			transport = $23, config = $24
 		WHERE id = $1
 	`
 
@@ -153,6 +172,7 @@ func (r *ProviderRepository) Update(ctx context.Context, provider *shared.Provid
 		provider.MaxConnections, provider.Active, provider.Priority,
 		provider.ThroughputPerSec, provider.UpdatedAt,
 		provider.Description, tags, provider.TPSLimit, routingRules,
+		normalizeTransport(provider.Transport), provider.Config,
 	)
 
 	if err != nil {
@@ -225,6 +245,7 @@ func (r *ProviderRepository) UnlinkFromClient(ctx context.Context, providerID, c
 func (r *ProviderRepository) ListByClientID(ctx context.Context, clientID uuid.UUID) ([]*shared.Provider, error) {
 	var providers []*shared.Provider
 	query := `SELECT p.id, p.name, p.host, p.port, p.system_id, p.password, p.system_type,
+		p.transport, p.config,
 		p.bind_type, p.bind_ton, p.bind_npi, p.addr_ton, p.addr_npi, p.address_range,
 		p.max_connections, p.active, p.priority, p.throughput_per_second,
 		p.created_at, p.updated_at, p.daily_quota, p.monthly_quota
@@ -253,6 +274,7 @@ func (r *ProviderRepository) CountByClientID(ctx context.Context, clientID uuid.
 func (r *ProviderRepository) GetByIDAndClientID(ctx context.Context, id, clientID uuid.UUID) (*shared.Provider, error) {
 	var provider shared.Provider
 	query := `SELECT p.id, p.name, p.host, p.port, p.system_id, p.password, p.system_type,
+		p.transport, p.config,
 		p.bind_type, p.bind_ton, p.bind_npi, p.addr_ton, p.addr_npi, p.address_range,
 		p.max_connections, p.active, p.priority, p.throughput_per_second,
 		p.created_at, p.updated_at, p.daily_quota, p.monthly_quota

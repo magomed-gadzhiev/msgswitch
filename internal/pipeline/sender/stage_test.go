@@ -2,7 +2,6 @@ package sender
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"testing"
 	"time"
@@ -216,7 +215,7 @@ func TestRoutedToProviderMessage_ZeroValues(t *testing.T) {
 func TestProviderConfigFromShared_CopiesConfigAndConfigJSON(t *testing.T) {
 	t.Parallel()
 
-	raw := json.RawMessage(`{"base_url":"https://api.example.com"}`)
+	raw := shared.NullJSON(`{"base_url":"https://api.example.com"}`)
 	p := &shared.Provider{
 		ID:        uuid.New(),
 		Name:      "twilio-like",
