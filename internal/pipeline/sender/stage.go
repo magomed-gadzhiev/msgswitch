@@ -141,6 +141,7 @@ func NewStage(
 	if err != nil {
 		consumer.Close()
 		producer.Close()
+		pool.Close()
 		return nil, fmt.Errorf("ошибка загрузки активных провайдеров: %w", err)
 	}
 
