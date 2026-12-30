@@ -1,0 +1,162 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  OWNER: magomed-gadzhiev
+
+jobs:
+  images:
+    name: Build and publish ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Domain services (shared service-base.Dockerfile + build args)
+          - name: auth-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=auth-service
+              SERVICE_PATH=cmd/services/auth-service
+          - name: messaging-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=messaging-service
+              SERVICE_PATH=cmd/services/messaging-service
+          - name: routing-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=routing-service
+              SERVICE_PATH=cmd/services/routing-service
+          - name: provider-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=provider-service
+              SERVICE_PATH=cmd/services/provider-service
+          - name: client-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=client-service
+              SERVICE_PATH=cmd/services/client-service
+          - name: analytics-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=analytics-service
+              SERVICE_PATH=cmd/services/analytics-service
+          - name: network-analytics-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=network-analytics-service
+              SERVICE_PATH=cmd/services/network-analytics-service
+          - name: billing-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=billing-service
+              SERVICE_PATH=cmd/services/billing-service
+          - name: webhook-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=webhook-service
+              SERVICE_PATH=cmd/services/webhook-service
+          - name: template-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=template-service
+              SERVICE_PATH=cmd/services/template-service
+          - name: contact-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=contact-service
+              SERVICE_PATH=cmd/services/contact-service
+          - name: campaign-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=campaign-service
+              SERVICE_PATH=cmd/services/campaign-service
+          - name: tarification-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=tarification-service
+              SERVICE_PATH=cmd/services/tarification-service
+          - name: cascade-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=cascade-service
+              SERVICE_PATH=cmd/services/cascade-service
+          - name: audit-service
+            dockerfile: deployments/docker/service-base.Dockerfile
+            args: |
+              SERVICE_NAME=audit-service
+              SERVICE_PATH=cmd/services/audit-service
+          # Gateways and workers (dedicated Dockerfiles)
+          - { name: client-gateway,  dockerfile: deployments/docker/client-gateway.Dockerfile, args: "" }
+          - { name: admin-gateway,   dockerfile: deployments/docker/admin-gateway.Dockerfile, args: "" }
+          - { name: portal-gateway,  dockerfile: deployments/docker/portal-gateway.Dockerfile, args: "" }
+          - { name: smpp-gateway,    dockerfile: deployments/docker/smpp-gateway.Dockerfile, args: "" }
+          - { name: dlr-delivery,    dockerfile: deployments/docker/dlr-delivery.Dockerfile, args: "" }
+          - { name: link-service,    dockerfile: deployments/docker/link-service.Dockerfile, args: "" }
+          - { name: pipeline-worker, dockerfile: deployments/docker/pipeline-worker.Dockerfile, args: "" }
+          # Portal frontend
+          - { name: portal-frontend, dockerfile: portal-frontend/Dockerfile, context: portal-frontend, args: "" }
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.OWNER }}/msgswitch/${{ matrix.name }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context || '.' }}
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: ${{ matrix.args }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,scope=${{ matrix.name }},mode=max
+
+  release:
+    name: GitHub release
+    runs-on: ubuntu-latest
+    needs: images
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release with generated notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            --generate-notes \
+            --title "${{ github.ref_name }}" \
+            --verify-tag
