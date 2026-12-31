@@ -63,6 +63,28 @@ func (r *AttemptRepo) Get(ctx context.Context, id uuid.UUID) (*domain.DeliveryAt
 	return a, err
 }
 
+// GetByProviderRef находит попытку по provider_ref (идентификатор сообщения
+// на стороне провайдера, например wamid WhatsApp Cloud API). provider_ref
+// уникален для сообщений платформы, но пуст у ещё не отправленных попыток —
+// пустой ключ сразу трактуется как «не найдено». Совпадений может не быть,
+// если webhook пришёл раньше сохранения ref (Meta ретраит вебхуки без 200 OK).
+func (r *AttemptRepo) GetByProviderRef(ctx context.Context, providerRef string) (*domain.DeliveryAttempt, error) {
+	if providerRef == "" {
+		return nil, domain.ErrAttemptNotFound
+	}
+
+	query := `SELECT id, delivery_id, channel_id, channel_type, step_order, status,
+		provider_ref, cost, currency, error_message, sent_at, result_at, created_at
+		FROM delivery_attempts WHERE provider_ref = $1
+		ORDER BY created_at DESC LIMIT 1`
+
+	a, err := r.scanAttempt(r.pool.QueryRow(ctx, query, providerRef))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, domain.ErrAttemptNotFound
+	}
+	return a, err
+}
+
 func (r *AttemptRepo) UpdateStatus(ctx context.Context, id uuid.UUID, status domain.AttemptStatus, providerRef string, errMsg string, resultAt *time.Time) error {
 	query := `UPDATE delivery_attempts
 		SET status = $1, provider_ref = $2, error_message = $3, result_at = $4

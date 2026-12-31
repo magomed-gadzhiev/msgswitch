@@ -11,18 +11,12 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/channel"
 )
 
-// deliveryContextKey — ключ для хранения Delivery в контексте
-type deliveryContextKey struct{}
-
-// WithDelivery добавляет Delivery в контекст
-func WithDelivery(ctx context.Context, d *domain.Delivery) context.Context {
-	return context.WithValue(ctx, deliveryContextKey{}, d)
-}
-
-// Adapter — Flash Call адаптер, инициирует звонок через HTTP провайдера
+// Adapter — Flash Call адаптер, инициирует звонок через HTTP провайдера.
+// Реализует SPI модуля канала (pkg/module/channel, ADR-0005 Д4): Delivery
+// передаётся явным параметром, а не через context value.
 type Adapter struct {
 	httpClient *http.Client
 	logger     zerolog.Logger
@@ -36,30 +30,16 @@ func NewAdapter(logger zerolog.Logger) *Adapter {
 	}
 }
 
-// Type возвращает тип канала
-func (a *Adapter) Type() domain.ChannelType {
-	return domain.ChannelFlashCall
-}
-
 // Send инициирует flash call через HTTP провайдера.
 // Результат доставки приходит асинхронно через webhook.
-func (a *Adapter) Send(ctx context.Context, attempt *domain.DeliveryAttempt, cfg *domain.ChannelConfig) error {
-	if cfg == nil {
-		return fmt.Errorf("flash call channel config is required")
-	}
-
-	delivery, ok := ctx.Value(deliveryContextKey{}).(*domain.Delivery)
-	if !ok || delivery == nil {
-		return fmt.Errorf("delivery not found in context")
-	}
-
-	providerURL, _ := cfg.Config["provider_url"].(string)
+func (a *Adapter) Send(ctx context.Context, attempt *channel.Attempt, delivery *channel.Delivery, cfg channel.Config) (channel.SendResult, error) {
+	providerURL, _ := cfg.String("provider_url")
 	if providerURL == "" {
-		return fmt.Errorf("flash_call provider_url not configured")
+		return channel.SendResult{}, fmt.Errorf("flash_call provider_url not configured")
 	}
 
 	payload := map[string]interface{}{
-		"attempt_id": attempt.ID.String(),
+		"attempt_id": attempt.ID,
 		"msisdn":     delivery.Recipient,
 		"text":       delivery.Text,
 		"request_id": delivery.RequestID,
@@ -67,36 +47,36 @@ func (a *Adapter) Send(ctx context.Context, attempt *domain.DeliveryAttempt, cfg
 
 	body, err := json.Marshal(payload)
 	if err != nil {
-		return fmt.Errorf("marshal flash call payload: %w", err)
+		return channel.SendResult{}, fmt.Errorf("marshal flash call payload: %w", err)
 	}
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, providerURL, bytes.NewReader(body))
 	if err != nil {
-		return fmt.Errorf("create flash call request: %w", err)
+		return channel.SendResult{}, fmt.Errorf("create flash call request: %w", err)
 	}
 	req.Header.Set("Content-Type", "application/json")
 
-	if apiKey, ok := cfg.Config["api_key"].(string); ok && apiKey != "" {
+	if apiKey, ok := cfg.String("api_key"); ok && apiKey != "" {
 		req.Header.Set("Authorization", "Bearer "+apiKey)
 	}
 
 	resp, err := a.httpClient.Do(req)
 	if err != nil {
-		return fmt.Errorf("flash call provider request: %w", err)
+		return channel.SendResult{}, fmt.Errorf("flash call provider request: %w", err)
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode >= 400 {
 		respBody, _ := io.ReadAll(resp.Body)
-		return fmt.Errorf("flash call provider error %d: %s", resp.StatusCode, string(respBody))
+		return channel.SendResult{}, fmt.Errorf("flash call provider error %d: %s", resp.StatusCode, string(respBody))
 	}
 
 	a.logger.Debug().
-		Str("attempt_id", attempt.ID.String()).
-		Str("delivery_id", attempt.DeliveryID.String()).
+		Str("attempt_id", attempt.ID).
+		Str("delivery_id", attempt.DeliveryID).
 		Str("recipient", delivery.Recipient).
 		Int("status_code", resp.StatusCode).
 		Msg("flash call инициирован")
 
-	return nil
+	return channel.SendResult{}, nil
 }

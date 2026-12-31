@@ -9,11 +9,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 
-	flashchannel "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/flashcall"
-	maxchannel "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/maxmessenger"
-	smschannel "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/sms"
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/channel"
 )
 
 // CascadeProducer — интерфейс Kafka producer для каскадного сервиса
@@ -31,15 +29,15 @@ type ReachabilityChecker interface {
 
 // CascadeService управляет жизненным циклом каскадной доставки
 type CascadeService struct {
-	deliveries    domain.DeliveryRepository
-	attempts      domain.AttemptRepository
-	strategies    domain.StrategyRepository
-	channels      domain.ChannelRepository
-	producer      CascadeProducer
-	channelAdapters map[domain.ChannelType]domain.Channel
-	reachability  ReachabilityChecker
-	metrics       *CascadeMetrics
-	logger        zerolog.Logger
+	deliveries      domain.DeliveryRepository
+	attempts        domain.AttemptRepository
+	strategies      domain.StrategyRepository
+	channels        domain.ChannelRepository
+	producer        CascadeProducer
+	channelRegistry *channel.Registry
+	reachability    ReachabilityChecker
+	metrics         *CascadeMetrics
+	logger          zerolog.Logger
 }
 
 func NewCascadeService(
@@ -48,7 +46,7 @@ func NewCascadeService(
 	strategies domain.StrategyRepository,
 	channels domain.ChannelRepository,
 	producer CascadeProducer,
-	channelAdapters map[domain.ChannelType]domain.Channel,
+	channelRegistry *channel.Registry,
 	logger zerolog.Logger,
 ) *CascadeService {
 	return &CascadeService{
@@ -57,7 +55,7 @@ func NewCascadeService(
 		strategies:      strategies,
 		channels:        channels,
 		producer:        producer,
-		channelAdapters: channelAdapters,
+		channelRegistry: channelRegistry,
 		metrics:         NewCascadeMetrics(),
 		logger:          logger.With().Str("component", "cascade_service").Logger(),
 	}
@@ -301,29 +299,40 @@ func (s *CascadeService) executeNextStep(ctx context.Context, delivery *domain.D
 		s.logger.Warn().Err(err).Str("delivery_id", delivery.ID.String()).Msg("ошибка обновления шага доставки")
 	}
 
-	// Получаем адаптер канала
-	adapter, ok := s.channelAdapters[nextStep.ChannelType]
-	if !ok {
-		return fmt.Errorf("no adapter for channel type: %s", nextStep.ChannelType)
+	// Получаем отправителя канала из реестра (ADR-0005, Д4): множество каналов
+	// открыто, валидация типа = lookup в реестре.
+	sender, err := s.channelSender(string(nextStep.ChannelType))
+	if err != nil {
+		return fmt.Errorf("get channel %s: %w", nextStep.ChannelType, err)
 	}
 
-	// Добавляем delivery в контекст для адаптеров, которые используют context-based contract.
-	switch nextStep.ChannelType {
-	case domain.ChannelSMS:
-		ctx = smschannel.WithDelivery(ctx, delivery)
-	case domain.ChannelFlashCall:
-		ctx = flashchannel.WithDelivery(ctx, delivery)
-	case domain.ChannelMaxMessenger:
-		ctx = maxchannel.WithDelivery(ctx, delivery)
-	}
-
-	if err := adapter.Send(ctx, attempt, channelCfg); err != nil {
+	// Delivery передаётся каналу явным параметром (ADR-0005 Consequences:
+	// context value каскада не становится частью публичного SPI).
+	result, err := sender.Send(ctx, spiAttempt(attempt), spiDelivery(delivery), spiConfig(channelCfg))
+	if err != nil {
 		s.logger.Error().Err(err).
 			Str("delivery_id", delivery.ID.String()).
 			Str("attempt_id", attempt.ID.String()).
 			Str("channel_type", string(nextStep.ChannelType)).
 			Msg("ошибка отправки через канал")
 		// Не фатально - будет таймаут или следующая попытка
+	} else {
+		if result.ProviderRef != "" {
+			// Платформа вернула id сообщения (например wamid WhatsApp Cloud
+			// API): сохраняем в provider_ref БЕЗ смены статуса — попытка
+			// остаётся pending (семантика FindPendingTimedOut не ломается),
+			// а webhook статусов резолвит попытку по provider_ref.
+			if err := s.attempts.UpdateStatus(ctx, attempt.ID, attempt.Status, result.ProviderRef, "", nil); err != nil {
+				s.logger.Warn().Err(err).
+					Str("attempt_id", attempt.ID.String()).
+					Str("provider_ref", result.ProviderRef).
+					Msg("не удалось сохранить provider ref попытки")
+			}
+		}
+		s.logger.Debug().
+			Str("attempt_id", attempt.ID.String()).
+			Str("provider_ref", result.ProviderRef).
+			Msg("канал обработал отправку")
 	}
 
 	s.logger.Info().
@@ -336,6 +345,56 @@ func (s *CascadeService) executeNextStep(ctx context.Context, delivery *domain.D
 	s.metrics.AttemptsTotal.WithLabelValues(string(nextStep.ChannelType), "sent").Inc()
 
 	return nil
+}
+
+// channelSender возвращает отправителя канала из реестра.
+func (s *CascadeService) channelSender(channelType string) (channel.Sender, error) {
+	if s.channelRegistry == nil {
+		return nil, fmt.Errorf("реестр каналов не инициализирован (нет модуля для канала %q)", channelType)
+	}
+	return s.channelRegistry.Get(channelType)
+}
+
+// spiAttempt мостит доменную попытку в SPI-тип (ADR-0005: адаптеры мостят
+// минимальные типы SPI в доменные, SPI не зависит от internal/).
+func spiAttempt(a *domain.DeliveryAttempt) *channel.Attempt {
+	if a == nil {
+		return &channel.Attempt{}
+	}
+	return &channel.Attempt{
+		ID:          a.ID.String(),
+		DeliveryID:  a.DeliveryID.String(),
+		ChannelID:   a.ChannelID.String(),
+		ChannelType: a.ChannelType,
+		StepOrder:   a.StepOrder,
+	}
+}
+
+// spiDelivery мостит доменную доставку в SPI-тип: Delivery идёт в канал
+// явным параметром.
+func spiDelivery(d *domain.Delivery) *channel.Delivery {
+	if d == nil {
+		return &channel.Delivery{}
+	}
+	return &channel.Delivery{
+		ID:        d.ID.String(),
+		ClientID:  d.ClientID.String(),
+		Recipient: d.Recipient,
+		Text:      d.Text,
+		RequestID: d.RequestID,
+	}
+}
+
+// spiConfig мостит доменную конфигурацию канала в SPI-тип.
+func spiConfig(c *domain.ChannelConfig) channel.Config {
+	if c == nil {
+		return channel.Config{}
+	}
+	return channel.Config{
+		ChannelID:   c.ID.String(),
+		ChannelType: string(c.ChannelType),
+		Values:      channel.ConfigValues(c.Config),
+	}
 }
 
 func (s *CascadeService) publishBillingForDelivery(ctx context.Context, delivery *domain.Delivery, successAttempt *domain.DeliveryAttempt) {

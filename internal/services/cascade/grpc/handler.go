@@ -16,6 +16,7 @@ import (
 	cascadev1 "github.com/magomed-gadzhiev/msgswitch/api/proto/cascadev1"
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/application"
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/channel"
 )
 
 // Server реализует все три gRPC сервиса каскада
@@ -29,6 +30,9 @@ type Server struct {
 	strategies *application.StrategyService
 	deliveries *application.DeliveryService
 	ocs        domain.OperatorSupportRepository
+	// channelTypes — реестр каналов (ADR-0005, Д4) для edge-валидации типов
+	// на границе gRPC, до обращения к application-сервисам.
+	channelTypes *channel.Registry
 }
 
 func NewServer(
@@ -37,14 +41,23 @@ func NewServer(
 	strategies *application.StrategyService,
 	deliveries *application.DeliveryService,
 	ocs domain.OperatorSupportRepository,
+	channelTypes *channel.Registry,
 ) *Server {
 	return &Server{
-		cascade:    cascade,
-		channels:   channels,
-		strategies: strategies,
-		deliveries: deliveries,
-		ocs:        ocs,
+		cascade:      cascade,
+		channels:     channels,
+		strategies:   strategies,
+		deliveries:   deliveries,
+		ocs:          ocs,
+		channelTypes: channelTypes,
 	}
+}
+
+// knownChannelType — edge-валидация типа канала: с открытым множеством
+// каналов (ADR-0005, Д4) тип валиден, если в реестре зарегистрирован модуль.
+// nil-реестр (пустой Server в тестах) означает «типы не известны».
+func (s *Server) knownChannelType(ct domain.ChannelType) bool {
+	return s.channelTypes != nil && s.channelTypes.Has(string(ct))
 }
 
 // Register регистрирует все три сервиса на gRPC сервере
@@ -263,9 +276,11 @@ func (s *Server) GetChannel(ctx context.Context, req *cascadev1.GetChannelReques
 }
 
 func (s *Server) CreateChannel(ctx context.Context, req *cascadev1.CreateChannelRequest) (*cascadev1.ChannelResponse, error) {
-	ct, err := domain.ChannelTypeFromString(req.ChannelType)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "invalid channel_type: %v", err)
+	ct := domain.ChannelType(req.ChannelType)
+	if !s.knownChannelType(ct) {
+		// Множество каналов открыто (ADR-0005, Д4): тип валиден, если для него
+		// зарегистрирован модуль в реестре каналов.
+		return nil, status.Errorf(codes.InvalidArgument, "unknown channel_type: %s", req.ChannelType)
 	}
 
 	var config map[string]interface{}
@@ -442,9 +457,11 @@ func (s *Server) UpdateOperatorChannelSupport(ctx context.Context, req *cascadev
 	if err != nil {
 		return nil, status.Error(codes.InvalidArgument, "invalid operator_id format")
 	}
-	ct, err := domain.ChannelTypeFromString(req.ChannelType)
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "invalid channel_type: %v", err)
+	ct := domain.ChannelType(req.ChannelType)
+	if !s.knownChannelType(ct) {
+		// Множество каналов открыто (ADR-0005, Д4): тип валиден, если для него
+		// зарегистрирован модуль в реестре каналов.
+		return nil, status.Errorf(codes.InvalidArgument, "unknown channel_type: %s", req.ChannelType)
 	}
 
 	ocs := &domain.OperatorChannelSupport{

@@ -36,6 +36,8 @@ import (
 	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 	routinginfra "github.com/magomed-gadzhiev/msgswitch/internal/services/routing/infrastructure"
 	maxmessenger "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/maxmessenger"
+	telegram "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/telegram"
+	whatsapp "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/channels/whatsapp"
 	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
 	cascadepg "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/postgres"
 	portalschedules "github.com/magomed-gadzhiev/msgswitch/internal/gateway/portal/schedules"
@@ -252,6 +254,8 @@ func main() {
 	// Создание cascade webhook handler
 	var cascadeWebhookHandlers *handlers.CascadeWebhookHandlers
 	var maxMessengerWebhookHandler http.HandlerFunc
+	var telegramWebhookHandler http.HandlerFunc
+	var whatsappWebhookHandler http.HandlerFunc
 	if kafkaProducer != nil {
 		cascadeTopics := cascadekafka.CascadeTopics{
 			Start:         config.EnvOrDefault("CASCADE_TOPIC_START", "cascade.start"),
@@ -269,6 +273,17 @@ func main() {
 			maxMessengerMetrics := maxmessenger.NewMaxMessengerMetrics()
 			maxMessengerWebhook := maxmessenger.NewWebhookHandler(channelRepo, attemptRepo, cascadeProducer, maxMessengerMetrics, logger)
 			maxMessengerWebhookHandler = maxMessengerWebhook.Handle
+
+			// Telegram webhook (updates с подтверждением доставки; auth —
+			// X-Telegram-Bot-Api-Secret-Token против webhook_secret из конфига канала).
+			telegramWebhook := telegram.NewWebhookHandler(channelRepo, attemptRepo, cascadeProducer, logger)
+			telegramWebhookHandler = telegramWebhook.Handle
+
+			// WhatsApp webhook (статусы по wamid = attempts.provider_ref; auth —
+			// X-Hub-Signature-256 против app_secret из конфига канала; GET —
+			// handshake подписки Meta с verify_token).
+			whatsappWebhook := whatsapp.NewWebhookHandler(channelRepo, attemptRepo, cascadeProducer, logger)
+			whatsappWebhookHandler = whatsappWebhook.Handle
 		}
 	}
 
@@ -387,6 +402,12 @@ func main() {
 	}
 	if maxMessengerWebhookHandler != nil {
 		portalrouter.RegisterMaxMessengerWebhookRoute(router, maxMessengerWebhookHandler)
+	}
+	if telegramWebhookHandler != nil {
+		portalrouter.RegisterTelegramWebhookRoute(router, telegramWebhookHandler)
+	}
+	if whatsappWebhookHandler != nil {
+		portalrouter.RegisterWhatsAppWebhookRoute(router, whatsappWebhookHandler)
 	}
 
 	// Регистрируем маршруты cascade

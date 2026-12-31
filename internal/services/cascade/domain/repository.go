@@ -85,6 +85,12 @@ type ChannelStat struct {
 type AttemptRepository interface {
 	Create(ctx context.Context, a *DeliveryAttempt) error
 	Get(ctx context.Context, id uuid.UUID) (*DeliveryAttempt, error)
+	// GetByProviderRef находит попытку по идентификатору сообщения на стороне
+	// провайдера (provider_ref; для WhatsApp Cloud API — wamid из webhook
+	// статусов). Пустой providerRef — ErrAttemptNotFound без запроса.
+	// (ADR-0005: каналы, платформа которых не эхо-возвращает attempt_id,
+	// сопоставляют webhook-статусы по provider_ref.)
+	GetByProviderRef(ctx context.Context, providerRef string) (*DeliveryAttempt, error)
 	UpdateStatus(ctx context.Context, id uuid.UUID, status AttemptStatus, providerRef string, errMsg string, resultAt *time.Time) error
 	UpdateCost(ctx context.Context, id uuid.UUID, cost float64) error
 	ListByDelivery(ctx context.Context, deliveryID uuid.UUID) ([]*DeliveryAttempt, error)

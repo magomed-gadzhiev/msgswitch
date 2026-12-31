@@ -2,10 +2,10 @@ package sms
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/domain"
 	cascadekafka "github.com/magomed-gadzhiev/msgswitch/internal/services/cascade/infrastructure/kafka"
+	"github.com/magomed-gadzhiev/msgswitch/pkg/module/channel"
 )
 
 // CascadeProducer — минимальный интерфейс producer для SMS адаптера
@@ -13,7 +13,9 @@ type CascadeProducer interface {
 	PublishAttemptSend(ctx context.Context, cmd cascadekafka.CascadeAttemptSendCommand) error
 }
 
-// Adapter — SMS адаптер, публикует команду на отправку в Kafka
+// Adapter — SMS адаптер, публикует команду на отправку в Kafka.
+// Реализует SPI модуля канала (pkg/module/channel, ADR-0005 Д4): Delivery
+// передаётся явным параметром, а не через context value.
 type Adapter struct {
 	producer CascadeProducer
 }
@@ -23,50 +25,23 @@ func NewAdapter(producer CascadeProducer) *Adapter {
 	return &Adapter{producer: producer}
 }
 
-// Type возвращает тип канала
-func (a *Adapter) Type() domain.ChannelType {
-	return domain.ChannelSMS
-}
-
-// Send публикует команду на отправку SMS через Kafka
-func (a *Adapter) Send(ctx context.Context, attempt *domain.DeliveryAttempt, cfg *domain.ChannelConfig) error {
-	var channelConfig map[string]interface{}
-	if cfg != nil {
-		channelConfig = cfg.Config
-	}
-
-	delivery, ok := ctx.Value(deliveryContextKey{}).(*domain.Delivery)
-	if !ok || delivery == nil {
-		return fmt.Errorf("delivery not found in context")
-	}
-
+// Send публикует команду на отправку SMS через Kafka.
+func (a *Adapter) Send(ctx context.Context, attempt *channel.Attempt, delivery *channel.Delivery, cfg channel.Config) (channel.SendResult, error) {
 	timeoutS := 30
-	if cfg != nil {
-		if v, ok := cfg.Config["timeout_s"]; ok {
-			if t, ok := v.(float64); ok {
-				timeoutS = int(t)
-			}
-		}
+	if v, ok := cfg.Int("timeout_s"); ok {
+		timeoutS = v
 	}
 
 	cmd := cascadekafka.NewCascadeAttemptSendCommand(
-		attempt.ID.String(),
-		attempt.DeliveryID.String(),
-		string(domain.ChannelSMS),
-		channelConfig,
+		attempt.ID,
+		attempt.DeliveryID,
+		domain.ChannelSMS.String(),
+		cfg.Values,
 		delivery.Recipient,
 		delivery.Text,
 		timeoutS,
 		delivery.RequestID,
 	)
 
-	return a.producer.PublishAttemptSend(ctx, cmd)
-}
-
-// deliveryContextKey — ключ для хранения Delivery в контексте
-type deliveryContextKey struct{}
-
-// WithDelivery добавляет Delivery в контекст
-func WithDelivery(ctx context.Context, d *domain.Delivery) context.Context {
-	return context.WithValue(ctx, deliveryContextKey{}, d)
+	return channel.SendResult{}, a.producer.PublishAttemptSend(ctx, cmd)
 }
