@@ -493,6 +493,6 @@ Presets позволяют создать предустановленные ф�
 
 - [Официальная документация Directus](https://docs.directus.io/)
 - [Data Model Guide](https://directus.com/docs/getting-started/data-model)
-- [Permissions Guide](https://directus.com/docs/api/permissions)
-- [Relationships Guide](https://directus.com/docs/api/relations)
+- [Permissions Guide](https://github.com/directus/docs/blob/main/content/guides/03.auth/2.access-control.md)
+- [Relationships Guide](https://github.com/directus/docs/blob/main/content/guides/01.data-model/5.relationships.md)
 - [Развертывание Directus](../deployment/directus.md)

@@ -16,6 +16,7 @@ and are unmaintained; Russian remains the language of the product UI.
 | [`how-to/operate.md`](how-to/operate.md) | Operate: health, logs, metrics, common failures |
 | [`how-to/contribute-code.md`](how-to/contribute-code.md) | Add a service / change the pipeline (contributor guide) |
 | [`how-to/customize.md`](how-to/customize.md) | Customize your deployment: providers, routing, pricing |
+| [`how-to/integrate-zabbix.md`](how-to/integrate-zabbix.md) · [`how-to/integrate-bitrix24.md`](how-to/integrate-bitrix24.md) | Send SMS from Zabbix / Bitrix24 over the public Client API (integrations, not modules) |
 | [`development/testing.md`](development/testing.md) | Test tiers and how to run them |
 | [`reference/ports.md`](reference/ports.md) · [`reference/env-vars.md`](reference/env-vars.md) | Ports and configuration reference |
 | [`reference/api/client-api.md`](reference/api/client-api.md) · [`smpp.md`](reference/api/smpp.md) · [`admin-api.md`](reference/api/admin-api.md) | API references |
