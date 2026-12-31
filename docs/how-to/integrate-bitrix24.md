@@ -127,7 +127,7 @@ inbound webhook (`crm.*.get`) — deliberately out of this sample's scope.
 
 `bash scripts/demo-up.sh` brings up a disposable hub: Client API on
 `http://localhost:28080`, quickstart key `demo-main-key-001`, and the
-built-in simulator provider delivering in ~50 ms.
+built-in simulator provider answering submit and receipts.
 
 Run the receiver against it (both modes on, so the two curls below work):
 
@@ -156,12 +156,14 @@ curl -s -X POST http://localhost:8088/b24-event/devtoken \
   --data-urlencode "auth[application_token]=devtoken"
 ```
 
-Both messages land in the platform as `queued`, then the pipeline walks
-them `sent → delivered` (see the portal or
+Both messages land in the platform as `queued` and reach `sent` within a
+second or two (see the portal or
 [track them via the API](integrate-zabbix.md#delivery-status-polling-not-callbacks)).
-The simulator provider answers receipts in ~50 ms, but a freshly seeded
-demo stand has a large backlog to chew through first — give it seconds to
-a minute.
+`delivered` follows within seconds on a warmed stand; the **very first
+message on a freshly seeded stand** can stay at `sent` for good — under
+the 75 000-message seed backlog a late `sent` status event can overwrite
+the delivery receipt. Send a second message to see a full
+`sent → delivered` walk.
 Workflow mode returns the Client API response verbatim — `200` with
 `{"message_id": "…", "status": "queued", "segment_count": 1, "created_at": "…"}`;
 event mode answers `200 {"ok": true}` (Bitrix24 only reads the HTTP code)

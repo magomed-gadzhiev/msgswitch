@@ -130,11 +130,16 @@ Response `200`:
 {"message_id": "b48f955f-…", "status": "queued", "segment_count": 1, "created_at": "…"}
 ```
 
-`status` starts at `queued`; the demo's built-in simulator provider
-answers delivery receipts in ~50 ms (a freshly seeded stand chews through
-its seed backlog first, so the first message may take a few seconds). On a
-real hub the same request works against your Client API base URL with your
-own key — no demo values in production configs.
+`status` starts at `queued` and reaches `sent` within a second or two.
+`delivered` follows within seconds **on a warmed stand** — but the very
+first message on a freshly seeded demo stand (75 000 seed messages in the
+backlog) can stay at `sent` for good: a late `sent` status event can
+overwrite the delivery receipt in the status pipeline, and the
+dlr-delivery log shows `failed to process StatusUpdate error="key not
+found"` for that message. That is a demo-backlog race, not a contract of
+the API — send a second message and it walks to `delivered` in seconds.
+On a real hub the same request works against your Client API base URL
+with your own key — no demo values in production configs.
 
 Errors are stable JSON codes (`INVALID_TOKEN`, `MISSING_CREDENTIALS`, …)
 with 4xx/5xx HTTP codes — the script throws on any of them and Zabbix
@@ -157,8 +162,11 @@ curl -s http://localhost:28080/api/v1/sms/status/b48f955f-… \
 
 Right after the send the status endpoint may briefly answer
 `404 {"error":{"code":"NOT_FOUND", …}}` until the first pipeline stage has
-persisted the message — poll again after a second. Statuses walk
-`pending → queued → sent → delivered | failed | expired | rejected`;
+persisted the message — poll again after a second. Statuses are drawn
+from the vocabulary `pending → queued → sent → delivered | failed |
+expired | rejected`; on a freshly seeded stand a message can stop at
+`sent` (the first-message race above), on a warmed stand `delivered`
+follows in seconds.
 `GET /api/v1/sms/history?limit=20` lists recent messages if you lost the
 id. There is **no callback in this direction**: the platform's DLR webhook
 (`/webhooks/dlr/http/{provider_id}`) carries *provider* delivery receipts
