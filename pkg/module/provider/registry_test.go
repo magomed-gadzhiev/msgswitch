@@ -3,7 +3,9 @@ package provider_test
 import (
 	"context"
 	"errors"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -142,4 +144,73 @@ func TestRegistry_FactoryErrorPropagates(t *testing.T) {
 
 	_, err := reg.Get("smpp")
 	require.ErrorIs(t, err, boom, "ошибка фабрики должна пробрасываться из Get")
+}
+
+// TestRegistry_GetDoesNotHoldLockDuringBuild — хвост ревью фундамента (б):
+// Get не должен держать mutex на время вызова factory. Фабрика, которая
+// реентрантно вызывает обратно в реестр (Names, или Get другого транспорта),
+// обязана работать — под «толстым» локом такой вызов дедлочит.
+func TestRegistry_GetDoesNotHoldLockDuringBuild(t *testing.T) {
+	t.Parallel()
+
+	reg := provider.NewRegistry()
+	var insideNames []string
+	require.NoError(t, reg.Register("a", func() (provider.Transport, error) {
+		// Реентрантный вызов в реестр из фабрики: если Get держит mutex
+		// во время factory() — здесь дедлок.
+		insideNames = reg.Names()
+		return &fakeTransport{name: "a"}, nil
+	}))
+
+	done := make(chan error, 1)
+	go func() {
+		tr, gerr := reg.Get("a")
+		if gerr != nil {
+			done <- gerr
+			return
+		}
+		if tr == nil {
+			done <- errors.New("Get вернул nil транспорт без ошибки")
+			return
+		}
+		done <- nil
+	}()
+	select {
+	case err := <-done:
+		require.NoError(t, err)
+	case <-time.After(5 * time.Second):
+		t.Fatal("Get дедлочит: фабрика вызывается под mutex, реентрантный Names() не возвращается")
+	}
+	assert.NotNil(t, insideNames, "Names() внутри фабрики должен вернуть имена")
+}
+
+// TestRegistry_ConcurrentGetSameInstance — параллельные Get одного транспорта
+// должны вернуть один и тот же построенный экземпляр (даже если фабрика
+// выполнена дважды из-за гонки — наружу уходит единственный кешированный).
+func TestRegistry_ConcurrentGetSameInstance(t *testing.T) {
+	t.Parallel()
+
+	reg := provider.NewRegistry()
+	require.NoError(t, reg.Register("a", func() (provider.Transport, error) {
+		return &fakeTransport{name: "a"}, nil
+	}))
+
+	const n = 16
+	results := make([]provider.Transport, n)
+	var wg sync.WaitGroup
+	for i := 0; i < n; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			tr, err := reg.Get("a")
+			require.NoError(t, err)
+			results[i] = tr
+		}(i)
+	}
+	wg.Wait()
+
+	for i := 1; i < n; i++ {
+		assert.Same(t, results[0], results[i],
+			"все горутины должны получить один и тот же экземпляр транспорта")
+	}
 }

@@ -2,6 +2,7 @@ package sender
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -496,14 +497,7 @@ func (s *Stage) processMessage(ctx context.Context, msg *sarama.ConsumerMessage,
 		usedConnID = res.ConnectionID
 	}
 
-	if errors.Is(sendErr, provider.ErrProviderUnavailable) {
-		trace.Log(s.logger, traceID, routedMsg.MessageID.String(), "sender.connect", "unreachable").
-			Err(sendErr).
-			Str("provider_id", routedMsg.ProviderID.String()).
-			Str("provider_name", providerRow.Name).
-			Msg("SMPP connection unavailable — surfacing as failed send")
-		monitoring.PipelineMessagesProcessed.WithLabelValues("sender", "provider_unreachable").Inc()
-	}
+	s.reportProviderUnavailable(traceID, routedMsg.MessageID.String(), routedMsg.ProviderID.String(), providerRow.Name, sendErr)
 
 	usedProviderID := routedMsg.ProviderID
 
@@ -823,6 +817,25 @@ func buildDLRMessage(ctx context.Context, repo dlrMessageLookup, data *smsc.Deli
 	return dlrMsg, true
 }
 
+// reportProviderUnavailable классифицирует ошибку отправки как недоступность
+// провайдера (provider.UnavailableError / ErrProviderUnavailable): пишет
+// трейс-событие и инкрементирует метрику provider_unreachable. Вынесено из
+// processMessage отдельно, чтобы ветка ErrProviderUnavailable была покрыта
+// юнит-тестом без Kafka/DB (хвост ревью фундамента (в)). Возвращает true,
+// если ошибка классифицирована как недоступность.
+func (s *Stage) reportProviderUnavailable(traceID, messageID, providerID, providerName string, sendErr error) bool {
+	if !errors.Is(sendErr, provider.ErrProviderUnavailable) {
+		return false
+	}
+	trace.Log(s.logger, traceID, messageID, "sender.connect", "unreachable").
+		Err(sendErr).
+		Str("provider_id", providerID).
+		Str("provider_name", providerName).
+		Msg("provider connection unavailable — surfacing as failed send")
+	monitoring.PipelineMessagesProcessed.WithLabelValues("sender", "provider_unreachable").Inc()
+	return true
+}
+
 // transportFor выбирает транспорт провайдера из реестра по providers.transport
 // (system_type — источник совместимости, см. smsc.ResolveTransport). Отдельный
 // метод — шов диспетчера для тестов и будущих политик выбора (ADR-0005, Д2).
@@ -833,13 +846,15 @@ func (s *Stage) transportFor(p *shared.Provider) (string, provider.Transport, er
 }
 
 // providerConfigFromShared проецирует провайдера из БД в SPI-конфиг
-// pkg/module/provider.Config.
+// pkg/module/provider.Config. providers.config (JSONB, миграция 000147)
+// передаётся как есть — transporter парсит его по своей схеме.
 func providerConfigFromShared(p *shared.Provider) provider.Config {
 	return provider.Config{
 		ProviderID:       p.ID.String(),
 		ProviderName:     p.Name,
 		Transport:        p.Transport,
 		SystemType:       p.SystemType,
+		ConfigJSON:       json.RawMessage(p.Config),
 		Host:             p.Host,
 		Port:             p.Port,
 		SystemID:         p.SystemID,

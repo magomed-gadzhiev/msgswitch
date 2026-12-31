@@ -207,6 +207,46 @@ func TestRoutedToProviderMessage_ZeroValues(t *testing.T) {
 	assert.Equal(t, 0, msg.PriorityFlag)
 }
 
+// TestProviderConfigFromShared_CopiesConfigAndConfigJSON проверяет проекцию
+// провайдера из БД в SPI-конфиг: transport и сырой providers.config
+// (json.RawMessage, миграция 000147) должны доезжать до транспорта —
+// transporter парсит ConfigJSON по своей схеме (для http — см.
+// internal/module/httptransport).
+func TestProviderConfigFromShared_CopiesConfigAndConfigJSON(t *testing.T) {
+	t.Parallel()
+
+	raw := shared.NullJSON(`{"base_url":"https://api.example.com"}`)
+	p := &shared.Provider{
+		ID:        uuid.New(),
+		Name:      "twilio-like",
+		Transport: "http",
+		Config:    raw,
+	}
+
+	cfg := providerConfigFromShared(p)
+
+	assert.Equal(t, "http", cfg.Transport)
+	assert.JSONEq(t, string(raw), string(cfg.ConfigJSON))
+}
+
+// TestProviderConfigFromShared_EmptyConfigJSON — провайдер без config
+// (NULL JSONB) проецируется с nil ConfigJSON: транспорт обязан считать это
+// ошибкой конфигурации при Submit, а не паникой.
+func TestProviderConfigFromShared_EmptyConfigJSON(t *testing.T) {
+	t.Parallel()
+
+	p := &shared.Provider{
+		ID:        uuid.New(),
+		Name:      "smpp-legacy",
+		Transport: provider.TransportSMPP,
+	}
+
+	cfg := providerConfigFromShared(p)
+
+	assert.Equal(t, provider.TransportSMPP, cfg.Transport)
+	assert.Nil(t, cfg.ConfigJSON)
+}
+
 // ---------------------------------------------------------------------------
 // transportFor — выбор транспорта из реестра по providers.transport с
 // совместимостью по system_type (ADR-0005 Д2, миграция 000146).

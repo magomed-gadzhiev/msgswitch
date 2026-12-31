@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -12,23 +13,25 @@ import (
 	"time"
 
 	"github.com/IBM/sarama"
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/redis/go-redis/v9"
-	"github.com/rs/zerolog/log"
 	"github.com/magomed-gadzhiev/msgswitch/internal/config"
+	"github.com/magomed-gadzhiev/msgswitch/internal/module/httptransport"
 	"github.com/magomed-gadzhiev/msgswitch/internal/monitoring"
 	pipelinepersist "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/persist"
 	pipelinerouter "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/router"
 	pipelinesender "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/sender"
 	pipelinestatus "github.com/magomed-gadzhiev/msgswitch/internal/pipeline/status"
 	"github.com/magomed-gadzhiev/msgswitch/internal/queue"
-	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
-	"github.com/magomed-gadzhiev/msgswitch/internal/smsc"
 	maintenancesvc "github.com/magomed-gadzhiev/msgswitch/internal/services/maintenance"
 	networksvc "github.com/magomed-gadzhiev/msgswitch/internal/services/network"
+	"github.com/magomed-gadzhiev/msgswitch/internal/shared"
+	"github.com/magomed-gadzhiev/msgswitch/internal/smsc"
 	"github.com/magomed-gadzhiev/msgswitch/internal/storage"
 	"github.com/magomed-gadzhiev/msgswitch/pkg/module/provider"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"github.com/redis/go-redis/v9"
+	"github.com/rs/zerolog/log"
 )
 
 func main() {
@@ -131,6 +134,44 @@ func main() {
 		metricsMux.Handle(cfg.Monitoring.Prometheus.Path, promhttp.Handler())
 	}
 
+	// Generic HTTP-транспорт (ADR-0005, Д3): строится до старта metrics-сервера,
+	// чтобы его DLR-вебхук был смонтирован вместе с /health|/metrics. Транспорт
+	// передаётся в sender stage, который регистрирует его в реестре как
+	// singleton (transport='http'). На остальных стадиях вебхук не монтируется:
+	// DLRCallback регистрируется только в sender.
+	var httpTransport *httptransport.Transport
+	if cfg.Pipeline.Stage == "sender" {
+		providerRepo := storage.NewProviderRepository(db)
+		httpTransport, err = httptransport.New(httptransport.Options{
+			Logger: &log.Logger,
+			// Вебхуку нужен конфиг провайдера (секрет auth и маппинг статусов
+			// DLR живут в providers.config): резолвим по provider_id из пути.
+			ResolveConfig: func(ctx context.Context, providerID string) (provider.Config, error) {
+				id, parseErr := uuid.Parse(providerID)
+				if parseErr != nil {
+					return provider.Config{}, fmt.Errorf("provider_id в пути вебхука не UUID: %w", parseErr)
+				}
+				p, getErr := providerRepo.GetByID(ctx, id)
+				if getErr != nil {
+					return provider.Config{}, getErr
+				}
+				return provider.Config{
+					ProviderID:   p.ID.String(),
+					ProviderName: p.Name,
+					Transport:    p.Transport,
+					ConfigJSON:   json.RawMessage(p.Config),
+				}, nil
+			},
+		})
+		if err != nil {
+			log.Fatal().Err(err).Msg("ошибка создания HTTP-транспорта провайдеров")
+		}
+		metricsMux.Handle(httptransport.WebhookPathPrefix, httpTransport.WebhookHandler())
+		log.Info().
+			Str("path", httptransport.WebhookPathPrefix+"{provider_id}").
+			Msg("DLR-вебхук HTTP-транспорта смонтирован на metrics-сервере")
+	}
+
 	metricsServer := &http.Server{
 		Addr:         fmt.Sprintf(":%d", cfg.Monitoring.MetricsPort),
 		Handler:      metricsMux,
@@ -169,7 +210,7 @@ func main() {
 		case "router":
 			stageErr = runRouterStage(ctx, cfg, db)
 		case "sender":
-			stageErr = runSenderStage(ctx, cfg, db, rdb)
+			stageErr = runSenderStage(ctx, cfg, db, rdb, httpTransport)
 		case "status":
 			stageErr = runStatusStage(ctx, cfg, db, pgxPool)
 		case "persist":
@@ -224,7 +265,7 @@ func runRouterStage(ctx context.Context, cfg *config.Config, db *storage.DB) err
 	return stage.Run(ctx)
 }
 
-func runSenderStage(ctx context.Context, cfg *config.Config, db *storage.DB, rdb *redis.Client) error {
+func runSenderStage(ctx context.Context, cfg *config.Config, db *storage.DB, rdb *redis.Client, httpTransport *httptransport.Transport) error {
 	// Инфраструктура send-пути создаётся в композиционном корне и передаётся
 	// и в stage, и в фабрики транспортов.
 	pool := smsc.NewPool(&cfg.Worker)
@@ -251,6 +292,17 @@ func runSenderStage(ctx context.Context, cfg *config.Config, db *storage.DB, rdb
 		producer.Close()
 		pool.Close()
 		return fmt.Errorf("ошибка регистрации транспорта simulator: %w", err)
+	}
+	// Generic HTTP-транспорт (ADR-0005, Д3): singleton построен в main до
+	// старта metrics-сервера — тот же экземпляр обслуживает DLR-вебхук.
+	if httpTransport != nil {
+		if err := transports.Register(provider.TransportHTTP, func() (provider.Transport, error) {
+			return httpTransport, nil
+		}); err != nil {
+			producer.Close()
+			pool.Close()
+			return fmt.Errorf("ошибка регистрации транспорта http: %w", err)
+		}
 	}
 
 	stage, err := pipelinesender.NewStage(cfg, db, rdb, pool, producer, transports)

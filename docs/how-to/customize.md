@@ -16,6 +16,12 @@ configuration level first (no code), then the code seams if you need more.
    (configurable delays/failure rates via the `stub_provider_config` table,
    admin-editable), and delivery receipts come back automatically. The demo
    stack runs exactly this provider.
+4. For HTTP-API aggregators (Twilio, SMSC.ru, …) you don't write code:
+   create the provider with `transport = "http"` and a declarative config
+   in `providers.config` — auth, request template, response parsing and the
+   authenticated DLR webhook are all configuration. See
+   [connect-http-provider.md](connect-http-provider.md) for the config
+   vocabulary and first-party Twilio / SMSC.ru examples.
 
 ## Change routing
 
@@ -51,12 +57,13 @@ application layer), not poke balances from flow code.
 
 ## Beyond configuration — code seams
 
-- **New provider transport** (e.g. an HTTP aggregator API): ship a
-  **Provider Module** — the submit/DLR seam of the send pipeline
-  (ADR-0005). Today the seam is the provider factory in `internal/smsc/`
-  (`SIMULATOR` system_type shows it: the factory returns a stub sender
-  instead of an SMPP one); the wave plan moves it to a registry selected
-  by the provider's `transport` field.
+- **New provider transport**: if the aggregator is a plain HTTP API, it is
+  already configuration — `transport = "http"` with `providers.config`
+  ([connect-http-provider.md](connect-http-provider.md)). Otherwise ship a
+  **Provider Module**: implement the submit/DLR seam of the send pipeline
+  (`pkg/module/provider` SPI, ADR-0005) in an `internal/module/...`
+  package and register it in the transport registry
+  (`cmd/pipeline-worker`) selected by the provider's `transport` field.
 - **New channel** (telegram/whatsapp/viber…): ship a **Channel Module**
   that registers its channel type with the cascade registry — the Channel
   set is open (ADR-0005); cascade delivery (`internal/services/cascade`)

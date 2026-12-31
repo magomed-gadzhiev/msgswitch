@@ -53,24 +53,39 @@ func (r *Registry) Register(transport string, factory Factory) error {
 // Get возвращает транспорт по имени, строя его фабрикой при первом обращении
 // (и переиспользуя построенный экземпляр дальше). Неизвестное имя — ошибка со
 // списком зарегистрированных транспортов.
+//
+// Построение выполняется ВНЕ mutex'а (double-checked locking): фабрика может
+// быть тяжёлой (пул соединений, очереди) и может реентрантно обращаться в
+// реестр — под «толстым» локом это дедлочило (хвост ревью фундамента).
+// Гонка «двое построили параллельно» разрешается при повторном взятии лока:
+// кеш остаётся за первым построенным, оба вызывающих получают один экземпляр.
 func (r *Registry) Get(transport string) (Transport, error) {
 	r.mu.Lock()
-	defer r.mu.Unlock()
+	tr, ok := r.instances[transport]
+	factory, hasFactory := r.factories[transport]
+	names := r.namesLocked()
+	r.mu.Unlock()
 
-	if tr, ok := r.instances[transport]; ok {
+	if ok {
 		return tr, nil
 	}
-
-	factory, ok := r.factories[transport]
-	if !ok {
-		return nil, fmt.Errorf("реестр транспортов: транспорт %q не зарегистрирован (зарегистрированы: %v)", transport, r.namesLocked())
+	if !hasFactory {
+		return nil, fmt.Errorf("реестр транспортов: транспорт %q не зарегистрирован (зарегистрированы: %v)", transport, names)
 	}
 
 	tr, err := factory()
 	if err != nil {
 		return nil, fmt.Errorf("реестр транспортов: ошибка построения транспорта %q: %w", transport, err)
 	}
+
+	r.mu.Lock()
+	if existing, exists := r.instances[transport]; exists {
+		r.mu.Unlock()
+		return existing, nil
+	}
 	r.instances[transport] = tr
+	r.mu.Unlock()
+
 	return tr, nil
 }
 

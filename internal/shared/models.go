@@ -3,6 +3,7 @@ package shared
 import (
 	"database/sql/driver"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"time"
 
@@ -140,6 +141,49 @@ func (a StringArray) Value() (driver.Value, error) {
 	return pq.Array([]string(a)).Value()
 }
 
+// NullJSON — json.RawMessage с устойчивым к NULL сканом и корректным JSON-
+// маршалингом, для nullable JSONB колонок (providers.config, миграция 000147).
+// Голый json.RawMessage падает на «unsupported Scan ... <nil>» при чтении NULL.
+type NullJSON json.RawMessage
+
+// Scan реализует sql.Scanner: NULL → nil, иначе копия байтов.
+func (j *NullJSON) Scan(value interface{}) error {
+	if value == nil {
+		*j = nil
+		return nil
+	}
+	switch v := value.(type) {
+	case []byte:
+		*j = append((*j)[:0], v...)
+		return nil
+	case string:
+		*j = NullJSON(v)
+		return nil
+	default:
+		return fmt.Errorf("NullJSON: неподдерживаемый тип из БД: %T", value)
+	}
+}
+
+// Value реализует driver.Valuer: пустой/nil → SQL NULL, иначе строка
+// (текст → jsonb — тот же путь записи, что у routing_rules).
+func (j NullJSON) Value() (driver.Value, error) {
+	if len(j) == 0 {
+		return nil, nil
+	}
+	return string(j), nil
+}
+
+// MarshalJSON делегирует json.RawMessage — NullJSON в JSON API остаётся
+// JSON-значением, а не base64-строкой []byte.
+func (j NullJSON) MarshalJSON() ([]byte, error) {
+	return json.RawMessage(j).MarshalJSON()
+}
+
+// UnmarshalJSON делегирует json.RawMessage.
+func (j *NullJSON) UnmarshalJSON(data []byte) error {
+	return (*json.RawMessage)(j).UnmarshalJSON(data)
+}
+
 // Provider представляет SMSC провайдера
 type Provider struct {
 	ID               uuid.UUID `json:"id" db:"id"`
@@ -152,6 +196,10 @@ type Provider struct {
 	// Transport — имя транспорта из реестра модулей провайдеров
 	// (pkg/module/provider; ADR-0005 Д2, миграция 000146). Дефолт DDL — 'smpp'.
 	Transport        string    `json:"transport" db:"transport"`
+	// Config — декларативный конфиг транспорта (JSONB, миграция 000147;
+	// ADR-0005 Д3). Для transport='http' схема — internal/module/httptransport.
+	// NULL читается как nil (NullJSON — устойчивый к NULL скан/маршал).
+	Config           NullJSON   `json:"config,omitempty" db:"config"`
 	BindType         string    `json:"bind_type" db:"bind_type"` // transceiver, transmitter, receiver
 	BindTON          int       `json:"bind_ton" db:"bind_ton"`
 	BindNPI          int       `json:"bind_npi" db:"bind_npi"`
