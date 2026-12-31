@@ -55,7 +55,7 @@ layout (getting-started / how-to / reference / explanation) follows this.
 | Odoo | demo data is a database-creation choice (`--with-demo`); "never access demo data outside of the demo data declaration" | <https://www.odoo.com/documentation/20.0/developer/tutorials/define_module_data.html> |
 | Superset | quickstart ships examples and self-labels non-production | <https://superset.apache.org/docs/quickstart/> |
 | Metabase | bundled Sample Database + wizard-created admin (no default password) | <https://www.metabase.com/docs/latest/configuring-metabase/setting-up-metabase> |
-| Directus | bootstrap-only env credentials (`ADMIN_EMAIL`/`ADMIN_PASSWORD` apply at first bootstrap) | <https://directus.com/docs/configuration/general> |
+| Directus | bootstrap-only env credentials (`ADMIN_EMAIL`/`ADMIN_PASSWORD` apply at first bootstrap) | <https://github.com/directus/docs/blob/main/content/configuration/1.general.md> |
 | Chatwoot | one explicit idempotent prepare command (`db:chatwoot_prepare`), re-run after upgrades | <https://developers.chatwoot.com/self-hosted/deployment/docker> |
 | Cal.com | dev-only seeded dataset with printed credentials (`yarn dx`) | <https://github.com/calcom/cal.com> |
 
@@ -92,7 +92,9 @@ environment (drop the compose project), not in-place demo removal.
   (Go/Node), `postCreateCommand` — <https://containers.dev/implementors/json_reference/>, <https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers>
 - Semantic PR titles: the original app is unmaintained; successor is
   `amannn/action-semantic-pull-request` — <https://github.com/probot/semantic-pull-requests>
-- All Contributors bot: comment-driven README table — <https://allcontributors.org/docs/en/bot/usage>
+- All Contributors bot: comment-driven README table —
+  <https://github.com/all-contributors/all-contributors/blob/main/src/content/docs/en/app/guides/usage.mdx>
+  (source of the allcontributors.org page, whose site redirect-loops)
 - CODEOWNERS lookup order `.github/` → root → `docs/`; last matching
   pattern wins — <https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners>
 
